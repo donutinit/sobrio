@@ -64,7 +64,11 @@ test('embed styling is isolated from watch, navigation and feed styling', () => 
 test('theater mode leaves only the video over black and the search bar', () => {
   const ui = require('../youtube-ui.js');
   const css = ui.stylesheet(mergeSettings({ youtube: { theater: true } }).youtube);
-  assert.match(css, /ytd-watch-flexy\[theater\]:not\(\[fullscreen\]\) #columns \{ display: none/);
+  assert.match(css, /ytd-watch-flexy\[theater\]:not\(\[fullscreen\], \[hidden\]\) #columns \{ display: none/);
   assert.match(css, /ytd-masthead :is\(#start, #end\) \{ visibility: hidden/);
   assert.doesNotMatch(ui.stylesheet(mergeSettings({}).youtube), /theater/);
+  // A video left in YouTube stays in the page, hidden but still [theater]: Home must not inherit its theater.
+  assert.equal(css.match(/ytd-watch-flexy\[theater\]/g).length, css.match(/ytd-watch-flexy\[theater\]:not\(\[fullscreen\], \[hidden\]\)/g).length);
+  const header = ui.stylesheet(mergeSettings({ youtube: { theaterHeader: true } }).youtube);
+  assert.match(header, /ytd-watch-flexy\[theater\]:not\(\[fullscreen\], \[hidden\]\)/);
 });

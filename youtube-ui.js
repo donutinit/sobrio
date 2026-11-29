@@ -53,7 +53,8 @@
   };
 
   // Theater: the video centered over black under the search bar, nothing else on the page.
-  const theater = 'ytd-watch-flexy[theater]:not([fullscreen])';
+  // Leaving a video in YouTube keeps its page, hidden and still [theater]: only the shown one counts.
+  const theater = 'ytd-watch-flexy[theater]:not([fullscreen], [hidden])';
   const inTheater = `html:has(${theater})`;
 
   const rules = {
@@ -89,7 +90,7 @@
       ytd-watch-grid #secondary { flex: 0 0 min(28vw, 420px); }
     }`,
     wideTheater: 'ytd-watch-flexy[theater]:not([fullscreen]) #player-theater-container { height: calc(100dvh - var(--ytd-toolbar-height, 56px)); max-height: none; }',
-    theaterHeader: 'html:has(ytd-watch-flexy[theater]:not([fullscreen])) #masthead-container:not(:hover, :focus-within) #masthead { opacity: 0; }',
+    theaterHeader: `${inTheater} #masthead-container:not(:hover, :focus-within) #masthead { opacity: 0; }`,
     compactTheater: 'ytd-watch-flexy[theater] .ytp-large-width-mode .ytp-chrome-bottom { font-size: 12px; } ytd-watch-flexy[theater] .ytp-large-width-mode .ytp-button { width: 42px; }',
     plainProgress: '.ytp-play-progress, .ytp-swatch-background-color, .ytp-progress-bar .ytp-scrubber-button { background: #f00 !important; }',
     classicControls: `${player} :is(.ytp-left-controls, .ytp-right-controls) { border-radius: 0 !important; gap: 0 !important; }
