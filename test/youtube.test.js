@@ -72,3 +72,9 @@ test('theater mode leaves only the video over black and the search bar', () => {
   const header = ui.stylesheet(mergeSettings({ youtube: { theaterHeader: true } }).youtube);
   assert.match(header, /ytd-watch-flexy\[theater\]:not\(\[fullscreen\], \[hidden\]\)/);
 });
+
+test('hiding the home chips also shortens the header glass that was sized for them', () => {
+  const css = stylesheet(mergeSettings({ youtube: { hideCategories: true } }).youtube);
+  assert.match(css, /#frosted-glass:is\(\.with-chipbar, \.loading-with-chipbar\) \{ height: var\(--ytd-masthead-height/);
+  assert.doesNotMatch(stylesheet(mergeSettings().youtube), /frosted-glass/);
+});

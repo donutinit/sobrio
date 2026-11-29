@@ -160,8 +160,8 @@
     feedFrame = 0;
     resetFeed();
     if (!current.limitFeeds || !['/', SUBSCRIPTIONS].includes(location.pathname)) return;
-    const pageType = location.pathname === '/' ? 'home' : 'subscriptions';
-    feedRoot = [...document.querySelectorAll(`ytd-browse[page-subtype="${pageType}"], ytd-browse:not([page-subtype]), ytm-browse`)]
+    // The path already says it is a feed: YouTube can leave another page-subtype ("trending") on home.
+    feedRoot = [...document.querySelectorAll(browse)]
       .find((view) => !view.closest('[hidden], [aria-hidden="true"]') && getComputedStyle(view).display !== 'none');
     if (!feedRoot) return;
 

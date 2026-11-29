@@ -112,6 +112,10 @@
       css.push('[data-sobrio-yt-tools] { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: .5rem; }');
       css.push(':is([data-sobrio-yt-tools] button, [data-sobrio-yt-channel-button]) { font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; padding: .25em .5em; cursor: pointer; }');
     }
+    // YouTube's header glass on the home page is tall enough for the chips: without them it veils the feed.
+    if (settings.hideCategories) {
+      css.push(`${home} #frosted-glass:is(.with-chipbar, .loading-with-chipbar) { height: var(--ytd-masthead-height, var(--ytd-toolbar-height, 56px)) !important; }`);
+    }
     if (settings.ambientOff || settings.stableVolumeOff) css.push('html[data-sobrio-yt-reading-menu] .ytp-settings-menu { visibility: hidden !important; }');
     const columns = settings.gridColumns;
     if (Number.isInteger(columns) && columns >= 2 && columns <= 8) {
