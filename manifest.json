@@ -36,6 +36,11 @@
       "matches": ["<all_urls>"],
       "js": ["stats.js", "match.js", "icons.js", "switcher-css.js", "switcher.js"],
       "run_at": "document_start"
+    },
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["youtube.js"],
+      "run_at": "document_start"
     }
   ],
   "web_accessible_resources": [

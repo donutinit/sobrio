@@ -14,6 +14,7 @@
     shortcuts: [['rect', { x: 1.5, y: 3.5, width: 13, height: 9 }], ['rect', { x: 5, y: 9, width: 6, height: 1, fill: true }]],
     newtab: [['rect', BOX], ['rect', { x: 1, y: 1, width: 14, height: 4, fill: true }]],
     media: [['path', { d: 'M1 3 L7 8 L1 13 Z M8 3 L14 8 L8 13 Z', fill: true }]],
+    youtube: [['rect', { x: 1.5, y: 3.5, width: 13, height: 9 }], ['path', { d: 'M6 5 L11 8 L6 11 Z', fill: true }]],
     stats: [
       ['path', { d: 'M1 14.5 H15' }],
       ['rect', { x: 2, y: 9, width: 2, height: 5, fill: true }],

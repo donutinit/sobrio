@@ -756,5 +756,41 @@
   },
   "blockLimit": {
     "message": "Максимум за один доступ"
+  },
+  "tab_youtube": {
+    "message": "YouTube"
+  },
+  "youtubeHideShorts": {
+    "message": "Приховати Shorts"
+  },
+  "youtubeWatchShorts": {
+    "message": "Відкрити Shorts у звичайному програвачі"
+  },
+  "youtubeFullTitles": {
+    "message": "Показувати повні назви відео"
+  },
+  "youtubeSubscriptionsLogo": {
+    "message": "Відкривати підписки з логотипа YouTube"
+  },
+  "youtubeHideMerch": {
+    "message": "Приховати товари й покупки"
+  },
+  "youtubeHideHome": {
+    "message": "Приховати стрічку «Головна»"
+  },
+  "youtubeHideRelated": {
+    "message": "Приховати схожі відео"
+  },
+  "youtubeHideEndScreen": {
+    "message": "Приховати кінцеві заставки й картки відео"
+  },
+  "youtubeCleanSearch": {
+    "message": "Приховати додаткові рекомендації в пошуку"
+  },
+  "youtubeHidePrompts": {
+    "message": "Приховати коментарі, підказки й чат"
+  },
+  "youtubePausePreviews": {
+    "message": "Приховати вбудовані попередні перегляди відео"
   }
 }

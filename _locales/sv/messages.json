@@ -756,5 +756,41 @@
   },
   "blockLimit": {
     "message": "Maximalt per tillfälle"
+  },
+  "tab_youtube": {
+    "message": "YouTube"
+  },
+  "youtubeHideShorts": {
+    "message": "Dölj Shorts"
+  },
+  "youtubeWatchShorts": {
+    "message": "Öppna Shorts i den vanliga spelaren"
+  },
+  "youtubeFullTitles": {
+    "message": "Visa hela videotitlar"
+  },
+  "youtubeSubscriptionsLogo": {
+    "message": "Öppna prenumerationer från YouTube-logotypen"
+  },
+  "youtubeHideMerch": {
+    "message": "Dölj produkter och shopping"
+  },
+  "youtubeHideHome": {
+    "message": "Dölj startsidans flöde"
+  },
+  "youtubeHideRelated": {
+    "message": "Dölj relaterade videor"
+  },
+  "youtubeHideEndScreen": {
+    "message": "Dölj slutskärmar och videokort"
+  },
+  "youtubeCleanSearch": {
+    "message": "Dölj extra rekommendationer i sökresultaten"
+  },
+  "youtubeHidePrompts": {
+    "message": "Dölj kommentarer, frågor och chatt"
+  },
+  "youtubePausePreviews": {
+    "message": "Dölj videoförhandsvisningar i flödet"
   }
 }

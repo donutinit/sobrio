@@ -26,6 +26,11 @@
     },
     speed: { enabled: true, speed: 1, step: 0.1, shortcuts: true, rules: [] },
     media: { pauseAutoplay: false },
+    youtube: {
+      hideShorts: false, watchShorts: false, fullTitles: false, subscriptionsLogo: false,
+      hideMerch: false, hideHome: false, hideRelated: false, hideEndScreen: false,
+      cleanSearch: false, hidePrompts: false, pausePreviews: false,
+    },
     exceptions: { local: true },
     shortcuts: [],
   };
@@ -82,6 +87,7 @@
     },
     speed: { enabled: bool, speed: range(0.25, 4), step: oneOf(0.05, 0.1, 0.25), shortcuts: bool, rules: Array.isArray },
     media: { pauseAutoplay: bool },
+    youtube: Object.fromEntries(Object.keys(DEFAULTS.youtube).map((key) => [key, bool])),
     exceptions: { local: bool },
     shortcuts: Array.isArray,
   };

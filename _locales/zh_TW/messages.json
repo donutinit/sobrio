@@ -756,5 +756,41 @@
   },
   "blockLimit": {
     "message": "每次通行上限"
+  },
+  "tab_youtube": {
+    "message": "YouTube"
+  },
+  "youtubeHideShorts": {
+    "message": "隱藏 Shorts"
+  },
+  "youtubeWatchShorts": {
+    "message": "在一般播放器中開啟 Shorts"
+  },
+  "youtubeFullTitles": {
+    "message": "顯示完整影片標題"
+  },
+  "youtubeSubscriptionsLogo": {
+    "message": "從 YouTube 標誌開啟訂閱內容"
+  },
+  "youtubeHideMerch": {
+    "message": "隱藏商品和購物內容"
+  },
+  "youtubeHideHome": {
+    "message": "隱藏首頁動態"
+  },
+  "youtubeHideRelated": {
+    "message": "隱藏相關影片"
+  },
+  "youtubeHideEndScreen": {
+    "message": "隱藏片尾畫面和影片資訊卡"
+  },
+  "youtubeCleanSearch": {
+    "message": "隱藏搜尋結果中的額外推薦"
+  },
+  "youtubeHidePrompts": {
+    "message": "隱藏留言、提示和聊天室"
+  },
+  "youtubePausePreviews": {
+    "message": "隱藏影片內嵌預覽"
   }
 }

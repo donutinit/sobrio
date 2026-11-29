@@ -36,7 +36,7 @@
   <a href="README.zh-TW.md">繁體中文</a>
 </sub></p>
 
-sobrio takes one small part of [Stylus](https://github.com/openstyles/stylus), [Dark Reader](https://github.com/darkreader/darkreader), [Search Bookmarks, History and Tabs](https://github.com/Fannon/search-bookmarks-history-and-tabs), [Tabliss](https://github.com/joelshepherd/tabliss) and [Global Speed](https://github.com/polywock/globalSpeed), and nothing else. One extension for Firefox, LibreWolf and Chrome, two colors, and no rounded corners.
+sobrio takes one small part of [Stylus](https://github.com/openstyles/stylus), [Dark Reader](https://github.com/darkreader/darkreader), [Search Bookmarks, History and Tabs](https://github.com/Fannon/search-bookmarks-history-and-tabs), [Tabliss](https://github.com/joelshepherd/tabliss) and [Global Speed](https://github.com/polywock/globalSpeed). One extension for Firefox, LibreWolf and Chrome, two colors, and no rounded corners.
 
 ![The switcher open over Wikipedia, which sobrio turned black: typing "ru" lists Rust bookmarks with the matched letters in bold.](docs/screens/switcher.png)
 
@@ -84,6 +84,12 @@ Four commands, typed in the switcher. They work from the toolbar button too, on 
 The date and the time, set with care, and the switcher under them. Six layouts: classic, just the time, one line, stacked (hours over minutes), corner and a minimal analog clock. Four typographic styles: Editorial (Instrument Serif and Inter), Swiss (Inter), Machine (IBM Plex Mono) and Book (EB Garamond), or fonts of your own installed on the machine. An optional greeting with your name. Give it a list of languages and every new tab says the date in one of them, at random. In Firefox and LibreWolf the new tab is also the home page: the browser starts on it, and so does every new window.
 
 Browsers keep the focus in the address bar on a new tab, and no extension can take it from there. So that you can type into the switcher right away, the tab is replaced by a new one in the same place, which starts with the page focused; the address bar then shows the page's address instead of staying empty. In a Firefox container tab it stays as it is. Turn off *Take the focus from the address bar* to keep the browser's way.
+
+### A quieter YouTube
+
+Under Settings › YouTube, you can hide Shorts, open shared Shorts in the regular player, show full video titles, and make the logo open Subscriptions. Separate switches hide shopping, the Home feed, related videos, end screens and cards, extra suggestions in search, comments and chat, and inline previews. With Hide Shorts enabled, the Shorts feed opens Subscriptions. Enable the regular player option as well to watch an individual Short from a direct link. All YouTube controls are off by default and also apply during a temporary site pass when enabled.
+
+Thanks to [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) and its creator, insin, for inspiring these controls.
 
 ### Media speed
 
@@ -164,4 +170,4 @@ The brand (the isotype, the two colors, the type and the icons) is in [docs/bran
 
 ## License
 
-MIT. Bundles Dark Reader (MIT) and four fonts under the SIL Open Font License: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+sobrio is under the [MIT License](LICENSE). Bundled Dark Reader code and fonts retain their own licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

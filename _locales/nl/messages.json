@@ -756,5 +756,41 @@
   },
   "blockLimit": {
     "message": "Maximum per toegang"
+  },
+  "tab_youtube": {
+    "message": "YouTube"
+  },
+  "youtubeHideShorts": {
+    "message": "Shorts verbergen"
+  },
+  "youtubeWatchShorts": {
+    "message": "Shorts openen in de gewone speler"
+  },
+  "youtubeFullTitles": {
+    "message": "Volledige videotitels tonen"
+  },
+  "youtubeSubscriptionsLogo": {
+    "message": "Abonnementen openen via het YouTube-logo"
+  },
+  "youtubeHideMerch": {
+    "message": "Merchandise en winkelen verbergen"
+  },
+  "youtubeHideHome": {
+    "message": "De startfeed verbergen"
+  },
+  "youtubeHideRelated": {
+    "message": "Gerelateerde video's verbergen"
+  },
+  "youtubeHideEndScreen": {
+    "message": "Eindschermen en videokaarten verbergen"
+  },
+  "youtubeCleanSearch": {
+    "message": "Extra aanbevelingen in zoekresultaten verbergen"
+  },
+  "youtubeHidePrompts": {
+    "message": "Reacties, meldingen en chat verbergen"
+  },
+  "youtubePausePreviews": {
+    "message": "Videovoorbeelden in de pagina verbergen"
   }
 }

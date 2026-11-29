@@ -756,5 +756,41 @@
   },
   "blockLimit": {
     "message": "통과당 최대 시간"
+  },
+  "tab_youtube": {
+    "message": "YouTube"
+  },
+  "youtubeHideShorts": {
+    "message": "Shorts 숨기기"
+  },
+  "youtubeWatchShorts": {
+    "message": "일반 플레이어에서 Shorts 열기"
+  },
+  "youtubeFullTitles": {
+    "message": "동영상 제목 전체 표시"
+  },
+  "youtubeSubscriptionsLogo": {
+    "message": "YouTube 로고에서 구독 열기"
+  },
+  "youtubeHideMerch": {
+    "message": "상품과 쇼핑 숨기기"
+  },
+  "youtubeHideHome": {
+    "message": "홈 피드 숨기기"
+  },
+  "youtubeHideRelated": {
+    "message": "관련 동영상 숨기기"
+  },
+  "youtubeHideEndScreen": {
+    "message": "엔드 화면과 동영상 카드 숨기기"
+  },
+  "youtubeCleanSearch": {
+    "message": "검색 결과의 추가 추천 숨기기"
+  },
+  "youtubeHidePrompts": {
+    "message": "댓글, 안내 및 채팅 숨기기"
+  },
+  "youtubePausePreviews": {
+    "message": "인라인 동영상 미리보기 숨기기"
   }
 }

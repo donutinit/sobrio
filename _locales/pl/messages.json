@@ -756,5 +756,41 @@
   },
   "blockLimit": {
     "message": "Maksymalny czas na jedno wejście"
+  },
+  "tab_youtube": {
+    "message": "YouTube"
+  },
+  "youtubeHideShorts": {
+    "message": "Ukryj Shorts"
+  },
+  "youtubeWatchShorts": {
+    "message": "Otwieraj Shorts w zwykłym odtwarzaczu"
+  },
+  "youtubeFullTitles": {
+    "message": "Pokazuj pełne tytuły filmów"
+  },
+  "youtubeSubscriptionsLogo": {
+    "message": "Otwieraj Subskrypcje po kliknięciu logo YouTube"
+  },
+  "youtubeHideMerch": {
+    "message": "Ukryj gadżety i zakupy"
+  },
+  "youtubeHideHome": {
+    "message": "Ukryj kanał główny"
+  },
+  "youtubeHideRelated": {
+    "message": "Ukryj powiązane filmy"
+  },
+  "youtubeHideEndScreen": {
+    "message": "Ukryj ekrany końcowe i karty filmów"
+  },
+  "youtubeCleanSearch": {
+    "message": "Ukryj dodatkowe rekomendacje w wynikach wyszukiwania"
+  },
+  "youtubeHidePrompts": {
+    "message": "Ukryj komentarze, podpowiedzi i czat"
+  },
+  "youtubePausePreviews": {
+    "message": "Ukryj podglądy filmów odtwarzane w miejscu"
   }
 }

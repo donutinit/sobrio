@@ -722,6 +722,42 @@
   "tab_blocking": {
     "message": "Blocco dei siti"
   },
+  "tab_youtube": {
+    "message": "YouTube"
+  },
+  "youtubeHideShorts": {
+    "message": "Nascondi Shorts"
+  },
+  "youtubeWatchShorts": {
+    "message": "Apri gli Shorts nel player normale"
+  },
+  "youtubeFullTitles": {
+    "message": "Mostra i titoli completi dei video"
+  },
+  "youtubeSubscriptionsLogo": {
+    "message": "Apri le iscrizioni dal logo di YouTube"
+  },
+  "youtubeHideMerch": {
+    "message": "Nascondi prodotti e shopping"
+  },
+  "youtubeHideHome": {
+    "message": "Nascondi il feed Home"
+  },
+  "youtubeHideRelated": {
+    "message": "Nascondi i video correlati"
+  },
+  "youtubeHideEndScreen": {
+    "message": "Nascondi schermate finali e schede video"
+  },
+  "youtubeCleanSearch": {
+    "message": "Nascondi i suggerimenti extra nella ricerca"
+  },
+  "youtubeHidePrompts": {
+    "message": "Nascondi commenti, suggerimenti e chat"
+  },
+  "youtubePausePreviews": {
+    "message": "Nascondi le anteprime video in linea"
+  },
   "blockSite": {
     "message": "Sito bloccato"
   },

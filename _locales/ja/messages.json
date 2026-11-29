@@ -756,5 +756,41 @@
   },
   "blockLimit": {
     "message": "1回あたりの最大時間"
+  },
+  "tab_youtube": {
+    "message": "YouTube"
+  },
+  "youtubeHideShorts": {
+    "message": "ショート動画を非表示"
+  },
+  "youtubeWatchShorts": {
+    "message": "ショート動画を通常のプレーヤーで開く"
+  },
+  "youtubeFullTitles": {
+    "message": "動画タイトルを最後まで表示"
+  },
+  "youtubeSubscriptionsLogo": {
+    "message": "YouTubeのロゴから登録チャンネルを開く"
+  },
+  "youtubeHideMerch": {
+    "message": "グッズとショッピングを非表示"
+  },
+  "youtubeHideHome": {
+    "message": "ホームのフィードを非表示"
+  },
+  "youtubeHideRelated": {
+    "message": "関連動画を非表示"
+  },
+  "youtubeHideEndScreen": {
+    "message": "終了画面と動画カードを非表示"
+  },
+  "youtubeCleanSearch": {
+    "message": "検索結果の追加おすすめを非表示"
+  },
+  "youtubeHidePrompts": {
+    "message": "コメント、案内、チャットを非表示"
+  },
+  "youtubePausePreviews": {
+    "message": "動画内のプレビューを非表示"
   }
 }

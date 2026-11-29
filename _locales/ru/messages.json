@@ -756,5 +756,41 @@
   },
   "blockLimit": {
     "message": "Максимум за один проход"
+  },
+  "tab_youtube": {
+    "message": "YouTube"
+  },
+  "youtubeHideShorts": {
+    "message": "Скрыть Shorts"
+  },
+  "youtubeWatchShorts": {
+    "message": "Открывать Shorts в обычном проигрывателе"
+  },
+  "youtubeFullTitles": {
+    "message": "Показывать полные названия видео"
+  },
+  "youtubeSubscriptionsLogo": {
+    "message": "Открывать подписки по нажатию на логотип YouTube"
+  },
+  "youtubeHideMerch": {
+    "message": "Скрыть мерч и покупки"
+  },
+  "youtubeHideHome": {
+    "message": "Скрыть ленту главной страницы"
+  },
+  "youtubeHideRelated": {
+    "message": "Скрыть похожие видео"
+  },
+  "youtubeHideEndScreen": {
+    "message": "Скрыть конечные заставки и карточки видео"
+  },
+  "youtubeCleanSearch": {
+    "message": "Скрыть дополнительные рекомендации в поиске"
+  },
+  "youtubeHidePrompts": {
+    "message": "Скрыть комментарии, подсказки и чат"
+  },
+  "youtubePausePreviews": {
+    "message": "Скрыть встроенные предпросмотры видео"
   }
 }

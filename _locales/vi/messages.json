@@ -329,6 +329,42 @@
   "tab_media": {
     "message": "Phương tiện"
   },
+  "tab_youtube": {
+    "message": "YouTube"
+  },
+  "youtubeHideShorts": {
+    "message": "Ẩn Shorts"
+  },
+  "youtubeWatchShorts": {
+    "message": "Mở Shorts trong trình phát thông thường"
+  },
+  "youtubeFullTitles": {
+    "message": "Hiện đầy đủ tiêu đề video"
+  },
+  "youtubeSubscriptionsLogo": {
+    "message": "Mở mục Đăng ký từ logo YouTube"
+  },
+  "youtubeHideMerch": {
+    "message": "Ẩn hàng hóa và mua sắm"
+  },
+  "youtubeHideHome": {
+    "message": "Ẩn bảng tin Trang chủ"
+  },
+  "youtubeHideRelated": {
+    "message": "Ẩn video liên quan"
+  },
+  "youtubeHideEndScreen": {
+    "message": "Ẩn màn hình kết thúc và thẻ video"
+  },
+  "youtubeCleanSearch": {
+    "message": "Ẩn đề xuất bổ sung trong kết quả tìm kiếm"
+  },
+  "youtubeHidePrompts": {
+    "message": "Ẩn bình luận, lời nhắc và trò chuyện"
+  },
+  "youtubePausePreviews": {
+    "message": "Ẩn bản xem trước video trong trang"
+  },
   "tab_stats": {
     "message": "Thống kê"
   },

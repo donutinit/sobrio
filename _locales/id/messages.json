@@ -756,5 +756,41 @@
   },
   "blockLimit": {
     "message": "Maksimum per sesi"
+  },
+  "tab_youtube": {
+    "message": "YouTube"
+  },
+  "youtubeHideShorts": {
+    "message": "Sembunyikan Shorts"
+  },
+  "youtubeWatchShorts": {
+    "message": "Buka Shorts di pemutar biasa"
+  },
+  "youtubeFullTitles": {
+    "message": "Tampilkan judul video lengkap"
+  },
+  "youtubeSubscriptionsLogo": {
+    "message": "Buka Subscription dari logo YouTube"
+  },
+  "youtubeHideMerch": {
+    "message": "Sembunyikan merchandise dan belanja"
+  },
+  "youtubeHideHome": {
+    "message": "Sembunyikan feed Beranda"
+  },
+  "youtubeHideRelated": {
+    "message": "Sembunyikan video terkait"
+  },
+  "youtubeHideEndScreen": {
+    "message": "Sembunyikan layar akhir dan kartu video"
+  },
+  "youtubeCleanSearch": {
+    "message": "Sembunyikan rekomendasi tambahan di penelusuran"
+  },
+  "youtubeHidePrompts": {
+    "message": "Sembunyikan komentar, prompt, dan chat"
+  },
+  "youtubePausePreviews": {
+    "message": "Sembunyikan pratinjau video di halaman"
   }
 }

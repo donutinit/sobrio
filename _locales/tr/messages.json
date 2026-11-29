@@ -756,5 +756,41 @@
   },
   "blockLimit": {
     "message": "Geçiş başına en fazla süre"
+  },
+  "tab_youtube": {
+    "message": "YouTube"
+  },
+  "youtubeHideShorts": {
+    "message": "Shorts videolarını gizle"
+  },
+  "youtubeWatchShorts": {
+    "message": "Shorts videolarını normal oynatıcıda aç"
+  },
+  "youtubeFullTitles": {
+    "message": "Video başlıklarının tamamını göster"
+  },
+  "youtubeSubscriptionsLogo": {
+    "message": "Abonelikleri YouTube logosundan aç"
+  },
+  "youtubeHideMerch": {
+    "message": "Ürün ve alışveriş önerilerini gizle"
+  },
+  "youtubeHideHome": {
+    "message": "Ana sayfa akışını gizle"
+  },
+  "youtubeHideRelated": {
+    "message": "İlgili videoları gizle"
+  },
+  "youtubeHideEndScreen": {
+    "message": "Bitiş ekranlarını ve video kartlarını gizle"
+  },
+  "youtubeCleanSearch": {
+    "message": "Aramadaki ek önerileri gizle"
+  },
+  "youtubeHidePrompts": {
+    "message": "Yorumları, istemleri ve sohbeti gizle"
+  },
+  "youtubePausePreviews": {
+    "message": "Satır içi video önizlemelerini gizle"
   }
 }

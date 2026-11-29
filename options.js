@@ -685,7 +685,7 @@
       status, details);
   }
 
-  const TABS = ['style', 'dark', 'exceptions', 'switcher', 'shortcuts', 'newtab', 'media', 'blocking', 'stats'];
+  const TABS = ['style', 'dark', 'exceptions', 'switcher', 'shortcuts', 'newtab', 'media', 'youtube', 'blocking', 'stats'];
 
   function magnetSettings() {
     const { qbitConfig, magnetData } = sobrio.guard;
@@ -904,6 +904,9 @@
         switchRow('media.pauseAutoplay', 'mediaPauseAutoplay'),
         speedRules(),
         magnetSettings()),
+      panel('youtube',
+        ...Object.keys(sobrio.settings.DEFAULTS.youtube).map((key) =>
+          switchRow(`youtube.${key}`, `youtube${key[0].toUpperCase() + key.slice(1)}`))),
       panel('blocking', blockingEditor()),
       panel('stats', statsTable()),
     ];

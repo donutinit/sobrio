@@ -1,5 +1,7 @@
 # Third-party notices
 
+The [MIT license for sobrio](LICENSE) covers sobrio’s own code. The bundled code and fonts listed here retain their original licenses.
+
 ## Dark Reader
 
 - `darkreader.js` is the `darkreader` npm package, version 4.9.135, with the changes of
@@ -47,3 +49,7 @@ subsets only, unchanged. All are under the SIL Open Font License 1.1; each licen
 - Inter (`fonts/inter-LICENSE.txt`)
 - IBM Plex Mono (`fonts/ibm-plex-mono-LICENSE.txt`)
 - EB Garamond (`fonts/eb-garamond-LICENSE.txt`)
+
+## Acknowledgment
+
+[Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) by insin inspired sobrio’s YouTube settings. The implementation is original to sobrio.

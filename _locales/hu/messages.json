@@ -756,5 +756,41 @@
   },
   "blockLimit": {
     "message": "Alkalmankénti maximum"
+  },
+  "tab_youtube": {
+    "message": "YouTube"
+  },
+  "youtubeHideShorts": {
+    "message": "Shorts-videók elrejtése"
+  },
+  "youtubeWatchShorts": {
+    "message": "A Shorts-videók megnyitása a normál lejátszóban"
+  },
+  "youtubeFullTitles": {
+    "message": "Teljes videócímek megjelenítése"
+  },
+  "youtubeSubscriptionsLogo": {
+    "message": "Az előfizetések megnyitása a YouTube logójáról"
+  },
+  "youtubeHideMerch": {
+    "message": "Termékek és vásárlás elrejtése"
+  },
+  "youtubeHideHome": {
+    "message": "A kezdőlap feedjének elrejtése"
+  },
+  "youtubeHideRelated": {
+    "message": "Kapcsolódó videók elrejtése"
+  },
+  "youtubeHideEndScreen": {
+    "message": "Záróképernyők és videókártyák elrejtése"
+  },
+  "youtubeCleanSearch": {
+    "message": "További ajánlások elrejtése a keresésben"
+  },
+  "youtubeHidePrompts": {
+    "message": "Hozzászólások, kérdések és chat elrejtése"
+  },
+  "youtubePausePreviews": {
+    "message": "Beágyazott videóelőnézetek elrejtése"
   }
 }

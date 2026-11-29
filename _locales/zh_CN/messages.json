@@ -756,5 +756,41 @@
   },
   "blockLimit": {
     "message": "每次通行的最长时间"
+  },
+  "tab_youtube": {
+    "message": "YouTube"
+  },
+  "youtubeHideShorts": {
+    "message": "隐藏 Shorts"
+  },
+  "youtubeWatchShorts": {
+    "message": "在常规播放器中打开 Shorts"
+  },
+  "youtubeFullTitles": {
+    "message": "显示完整的视频标题"
+  },
+  "youtubeSubscriptionsLogo": {
+    "message": "点击 YouTube 标志打开订阅内容"
+  },
+  "youtubeHideMerch": {
+    "message": "隐藏商品和购物内容"
+  },
+  "youtubeHideHome": {
+    "message": "隐藏首页动态"
+  },
+  "youtubeHideRelated": {
+    "message": "隐藏相关视频"
+  },
+  "youtubeHideEndScreen": {
+    "message": "隐藏片尾画面和视频卡片"
+  },
+  "youtubeCleanSearch": {
+    "message": "隐藏搜索结果中的额外推荐"
+  },
+  "youtubeHidePrompts": {
+    "message": "隐藏评论、提示和聊天"
+  },
+  "youtubePausePreviews": {
+    "message": "隐藏视频内嵌预览"
   }
 }

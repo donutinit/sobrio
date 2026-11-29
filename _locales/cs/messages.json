@@ -756,5 +756,41 @@
   },
   "blockLimit": {
     "message": "Maximum na jeden průchod"
+  },
+  "tab_youtube": {
+    "message": "YouTube"
+  },
+  "youtubeHideShorts": {
+    "message": "Skrýt Shorts"
+  },
+  "youtubeWatchShorts": {
+    "message": "Otevírat sdílená Shorts v běžném přehrávači"
+  },
+  "youtubeFullTitles": {
+    "message": "Zobrazovat celé názvy videí"
+  },
+  "youtubeSubscriptionsLogo": {
+    "message": "Otevírat odběry kliknutím na logo YouTube"
+  },
+  "youtubeHideMerch": {
+    "message": "Skrýt zboží a nakupování"
+  },
+  "youtubeHideHome": {
+    "message": "Skrýt domovskou stránku"
+  },
+  "youtubeHideRelated": {
+    "message": "Skrýt související videa"
+  },
+  "youtubeHideEndScreen": {
+    "message": "Skrýt závěrečné obrazovky a karty videí"
+  },
+  "youtubeCleanSearch": {
+    "message": "Skrýt další doporučení ve výsledcích hledání"
+  },
+  "youtubeHidePrompts": {
+    "message": "Skrýt komentáře, výzvy a chat"
+  },
+  "youtubePausePreviews": {
+    "message": "Skrýt náhledy videí přímo na stránce"
   }
 }

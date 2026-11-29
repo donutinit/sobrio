@@ -756,5 +756,41 @@
   },
   "blockLimit": {
     "message": "Maximum per acces"
+  },
+  "tab_youtube": {
+    "message": "YouTube"
+  },
+  "youtubeHideShorts": {
+    "message": "Ascunde Shorts"
+  },
+  "youtubeWatchShorts": {
+    "message": "Deschide Shorts în playerul obișnuit"
+  },
+  "youtubeFullTitles": {
+    "message": "Afișează titlurile complete ale videoclipurilor"
+  },
+  "youtubeSubscriptionsLogo": {
+    "message": "Deschide Abonamente din logo-ul YouTube"
+  },
+  "youtubeHideMerch": {
+    "message": "Ascunde produsele și cumpărăturile"
+  },
+  "youtubeHideHome": {
+    "message": "Ascunde fluxul Acasă"
+  },
+  "youtubeHideRelated": {
+    "message": "Ascunde videoclipurile asociate"
+  },
+  "youtubeHideEndScreen": {
+    "message": "Ascunde ecranele de final și cardurile video"
+  },
+  "youtubeCleanSearch": {
+    "message": "Ascunde recomandările suplimentare din căutare"
+  },
+  "youtubeHidePrompts": {
+    "message": "Ascunde comentariile, sugestiile și chatul"
+  },
+  "youtubePausePreviews": {
+    "message": "Ascunde previzualizările video din pagină"
   }
 }
