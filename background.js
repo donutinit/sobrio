@@ -69,6 +69,10 @@ const handlers = {
     const bookmark = bookmarks.find(({ id }) => id === message.id);
     const host = match.siteHost(bookmark?.url);
     if (!host) return { status: 'missing' };
+    if (message.comments === true) {
+      if (!/(^|\.)youtube\.com$/.test(host)) return { status: 'missing' };
+      return grantYouTubeComments(bookmark, message, sender);
+    }
     const result = await sobrio.blockingBackground.grant(host, message.seconds);
     if (result.status === 'ok') {
       await openUrl(bookmark.url, message.newTab, sender.tab);
@@ -105,6 +109,29 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   handler(message, sender).then(sendResponse, (error) => sendResponse({ ok: false, error: String(error) }));
   return true;
 });
+
+let commentsWork = Promise.resolve();
+
+function grantYouTubeComments(bookmark, message, sender) {
+  const task = commentsWork.then(async () => {
+    const duration = 5 * 60000;
+    // Keep the current video open when the switcher is invoked from a YouTube tab.
+    const tab = sender.tab ?? (await chrome.tabs.query({ active: true, lastFocusedWindow: true }))[0];
+    const site = match.siteHost(tab?.url);
+    const current = !message.newTab && /(^|\.)youtube\.com$/.test(site);
+    const result = await sobrio.blockingBackground.grant(current ? site : match.siteHost(bookmark.url), duration / 1000, true);
+    if (result.status !== 'ok' && result.status !== 'missing') return result;
+    const { youtubeCommentsUntil } = await chrome.storage.local.get('youtubeCommentsUntil');
+    const now = Date.now();
+    if (!(youtubeCommentsUntil > now && youtubeCommentsUntil <= now + duration)) {
+      await chrome.storage.local.set({ youtubeCommentsUntil: now + duration });
+    }
+    if (!current) await openUrl(bookmark.url, message.newTab, sender.tab);
+    return { status: 'ok' };
+  });
+  commentsWork = task.catch(() => {});
+  return task;
+}
 
 async function sendMagnet(url, sender) {
   if (!sender.tab || !guard.magnetLink(url)) return { ok: false };

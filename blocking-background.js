@@ -58,14 +58,16 @@
     queue(async () => reconcile(await read())).catch(() => {});
   }
 
-  async function grant(host, seconds) {
+  async function grant(host, seconds, onlyWhenBlocked = false) {
     return queue(async () => {
       const state = await read();
       const rule = blocking.forHost(state.rules, host);
       if (!rule) return { status: 'missing' };
-      if (!Number.isInteger(seconds) || seconds < 1 || seconds > rule.max) return { status: 'limit', max: rule.max };
       const now = Date.now();
-      if (blocking.scheduled(rule, new Date(now)) && !blocking.passUntil(rule, state.passes, now)) {
+      const needsPass = blocking.scheduled(rule, new Date(now)) && !blocking.passUntil(rule, state.passes, now);
+      if (onlyWhenBlocked && !needsPass) return { status: 'ok' };
+      if (!Number.isInteger(seconds) || seconds < 1 || seconds > rule.max) return { status: 'limit', max: rule.max };
+      if (needsPass) {
         state.passes = Object.fromEntries(state.rules
           .filter((item) => blocking.passUntil(item, state.passes, now))
           .map((item) => [item.id, state.passes[item.id]]));

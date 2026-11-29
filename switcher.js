@@ -257,12 +257,12 @@
       };
     }
 
-    function passRow(bookmark, seconds) {
+    function passRow(bookmark, { seconds, comments }) {
       const pass = { key: `pass:${bookmark.id}`, title: match.displayTitle(bookmark),
         sub: `${t('blockPass')} · ${seconds ? sobrio.blocking.format(seconds) + ' · ' : ''}${match.shortUrl(bookmark.url)}` };
       pass.run = async (newTab) => {
         const response = await send({
-          sobrio: 'block-pass', id: bookmark.id, seconds, newTab, record: settings.switcher.memory,
+          sobrio: 'block-pass', id: bookmark.id, seconds, comments, newTab, record: settings.switcher.memory,
         }).catch(() => null);
         if (response?.status === 'ok') return true;
         pass.sub = response?.status === 'limit'
@@ -339,7 +339,8 @@
       const pass = settings.switcher.bookmarks && settings.switcher.commands && sobrio.blocking.command(query);
       const passRows = pass && lists ? lists.bookmarks
         .filter((bookmark) => bookmark.title.trim().toLowerCase() === pass.title.toLowerCase() && match.siteHost(bookmark.url))
-        .map((bookmark) => passRow(bookmark, pass.seconds)) : [];
+        .filter((bookmark) => !pass.comments || /(^|\.)youtube\.com$/.test(match.siteHost(bookmark.url)))
+        .map((bookmark) => passRow(bookmark, pass)) : [];
       const results = !pass && settings.switcher.bookmarks && lists
         ? match.searchBookmarks(lists.bookmarks, query, undefined, settings.switcher.precision, boost)
         : [];

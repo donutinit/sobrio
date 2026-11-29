@@ -11,8 +11,9 @@
   }
 
   function command(query) {
-    const parts = /^(.+)\$\s*(\d{1,6}['"]?)$/.exec(query.trim());
+    const parts = /^(.+)\$\s*(\d{1,6}['"]?|comments)$/i.exec(query.trim());
     if (!parts) return null;
+    if (parts[2].toLowerCase() === 'comments') return { title: parts[1].trim(), seconds: 300, comments: true };
     const seconds = duration(parts[2]);
     return { title: parts[1].trim(), seconds };
   }

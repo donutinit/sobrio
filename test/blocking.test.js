@@ -16,6 +16,7 @@ test('passes use an exact bookmark title with minutes or seconds', () => {
   assert.deepEqual(blocking.command('ig$30"'), { title: 'ig', seconds: 30 });
   assert.deepEqual(blocking.command('my bookmark$1"'), { title: 'my bookmark', seconds: 1 });
   assert.equal(blocking.command('yt'), null);
+  assert.deepEqual(blocking.command('yt$comments'), { title: 'yt', seconds: 300, comments: true });
   assert.equal(blocking.command('yt$0').seconds, null);
 });
 

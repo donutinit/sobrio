@@ -35,6 +35,8 @@
   const capped = 'data-sobrio-feed-capped';
   const subscriptions = 'data-sobrio-youtube-subscriptions';
   const feedLimit = 16;
+  const commentsPass = 'data-sobrio-youtube-comments';
+  const descriptionExpand = 'ytd-watch-metadata #description-inline-expander #expand, ytd-watch-metadata ytd-text-inline-expander #expand, ytd-expander#description #more, ytm-expandable-video-description-renderer button[aria-expanded="false"]';
   const CSS = {
     hideShorts: `
       ytd-reel-shelf-renderer, ytd-reel-item-renderer, ytd-shorts-lockup-view-model,
@@ -77,9 +79,12 @@
       ytd-reel-shelf-renderer, ytd-guide-signin-promo-renderer, ytd-search-refinement-card-renderer,
       ytm-shelf-renderer, ytm-reel-shelf-renderer) { display: none !important; }`,
     hidePrompts: `
-      :is(ytd-watch-flexy, ytd-watch-grid) :is(ytd-comments, #chat-container, ytd-live-chat-frame,
-      ytd-engagement-panel-section-list-renderer[target-id*="comments"]),
-      ytm-watch :is(ytm-comment-section-renderer, ytm-comments-entry-point-header-renderer, ytm-live-chat-renderer),
+      html:not([${commentsPass}]) :is(ytd-comments, ytd-engagement-panel-section-list-renderer[target-id*="comments"],
+      ytm-comment-section-renderer, ytm-comments-entry-point-header-renderer,
+      ytm-engagement-panel-section-list-renderer[target-id*="comments"]),
+      :is(#chat, #chat-container, #chat-replay, ytd-live-chat-frame, ytm-live-chat-renderer,
+      iframe[src*="/live_chat"], ytd-engagement-panel-section-list-renderer[target-id*="chat"],
+      ytm-engagement-panel-section-list-renderer[target-id*="chat"]),
       ytd-survey, ytd-inline-survey-renderer, ytd-feed-nudge-renderer,
       ytd-statement-banner-renderer, ytd-single-option-survey-renderer,
       ytd-mealbar-promo-renderer, ytd-background-promo-renderer { display: none !important; }`,
@@ -92,7 +97,14 @@
       { display: none !important; }`,
     limitFeeds: `
       [${overflow}], [${capped}] :is(ytd-continuation-item-renderer, ytm-continuation-item-renderer)
-      { display: none !important; }`,
+      { display: none !important; }
+      @media (min-width: 1100px) {
+        ytd-browse[data-sobrio-feed-grid] ytd-rich-grid-renderer {
+          --ytd-rich-grid-items-per-row: 4 !important;
+          --ytd-rich-grid-posts-per-row: 4 !important;
+          --ytd-rich-grid-slim-items-per-row: 4 !important;
+        }
+      }`,
     pausePreviews: `
       ytd-video-preview, ytd-moving-thumbnail-renderer, ytd-thumbnail-overlay-inline-unplayable-renderer,
       .ytThumbnailViewModelImageHover, ytm-video-preview { display: none !important; }`,
@@ -107,6 +119,11 @@
 
   const root = document.documentElement;
   let current;
+  let commentsUntil = 0;
+  let commentsTimer;
+  let expandedVideo;
+  let descriptionObserver;
+  let descriptionTimer;
   let style;
   let logo;
   let originalHref;
@@ -121,6 +138,7 @@
     for (const card of hiddenCards) card.removeAttribute(overflow);
     hiddenCards = [];
     feedRoot?.removeAttribute(capped);
+    feedRoot?.removeAttribute('data-sobrio-feed-grid');
     feedRoot = null;
   }
 
@@ -141,6 +159,7 @@
     hiddenCards = cards.slice(feedLimit);
     for (const card of hiddenCards) card.setAttribute(overflow, '');
     feedRoot.toggleAttribute(capped, cards.length >= feedLimit);
+    feedRoot.setAttribute('data-sobrio-feed-grid', '');
   }
 
   function scheduleFeed() {
@@ -255,7 +274,47 @@
     link.setAttribute('href', SUBSCRIPTIONS);
   }
 
-  sobrio.onSettings((settings) => {
+  function refreshComments() {
+    clearTimeout(commentsTimer);
+    const left = commentsUntil - Date.now();
+    root.toggleAttribute(commentsPass, left > 0 && left <= 300000);
+    if (left > 0 && left <= 300000) commentsTimer = setTimeout(refreshComments, left);
+  }
+
+  function expandDescription() {
+    const video = location.pathname === '/watch' && new URL(location.href).searchParams.get('v');
+    if (!video || video === expandedVideo) return true;
+    const watch = document.querySelector('ytd-watch-flexy[video-id], ytd-watch-grid[video-id]');
+    if (watch && watch.getAttribute('video-id') !== video) return false;
+    const button = document.querySelector(descriptionExpand);
+    const expanded = document.querySelector('ytd-watch-metadata ytd-text-inline-expander:is([is-expanded], [expanded])');
+    if (!expanded && !button?.checkVisibility()) return false;
+    expandedVideo = video;
+    if (!expanded) button.click();
+    return true;
+  }
+
+  function watchDescription() {
+    descriptionObserver?.disconnect();
+    clearTimeout(descriptionTimer);
+    if (location.pathname !== '/watch') {
+      expandedVideo = null;
+      return;
+    }
+    if (expandDescription()) return;
+    descriptionObserver ??= new MutationObserver(() => {
+      if (expandDescription()) descriptionObserver.disconnect();
+    });
+    descriptionObserver.observe(document.querySelector('ytd-watch-flexy, ytd-watch-grid, #page-manager') ?? root,
+      { childList: true, subtree: true, attributes: true, attributeFilter: ['video-id', 'hidden'] });
+    descriptionTimer = setTimeout(() => descriptionObserver.disconnect(), 10000);
+  }
+
+  window.addEventListener('visibilitychange', refreshComments, true);
+
+  sobrio.onSettings((settings, stored) => {
+    commentsUntil = stored?.youtubeCommentsUntil ?? 0;
+    refreshComments();
     const next = settings.youtube;
     const enablingPreviews = next.pausePreviews && !current?.pausePreviews;
     if (current && Object.keys(next).every((key) => next[key] === current[key])) return;
@@ -273,7 +332,7 @@
       window[changesLinks ? 'addEventListener' : 'removeEventListener'](name, navigation, true);
     }
     for (const name of routeEvents) {
-      window[changesLinks || current.limitFeeds || current.tidyGuide ? 'addEventListener' : 'removeEventListener'](name, onRoute, true);
+      window.addEventListener(name, onRoute, true);
     }
     window[current.limitFeeds ? 'addEventListener' : 'removeEventListener']('resize', watchFeed);
     document[current.pausePreviews ? 'addEventListener' : 'removeEventListener']('play', pausePreview, true);
@@ -285,6 +344,7 @@
     route();
     root.toggleAttribute(subscriptions, current.tidyGuide && location.pathname === SUBSCRIPTIONS);
     watchFeed();
+    watchDescription();
     if (current.subscriptionsLogo) updateLogo();
   }
 })();
