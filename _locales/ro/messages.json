@@ -798,5 +798,275 @@
   },
   "youtubeTidyGuide": {
     "message": "Aranjează bara laterală și Abonamente"
+  },
+  "youtubePrioritizeSubscriptions": {
+    "message": "Restaurează Abonamente în meniul principal"
+  },
+  "youtubeCleanFeeds": {
+    "message": "Ascunde sugestiile și postările din fluxuri"
+  },
+  "youtubeHideAsk": {
+    "message": "Ascunde Întreabă YouTube"
+  },
+  "youtubeHideLive": {
+    "message": "Ascunde videoclipurile live"
+  },
+  "youtubeHideStreamed": {
+    "message": "Ascunde înregistrările transmisiunilor live"
+  },
+  "youtubeHideMixes": {
+    "message": "Ascunde mixurile"
+  },
+  "youtubeHidePlaylists": {
+    "message": "Ascunde playlisturile"
+  },
+  "youtubeHideMovies": {
+    "message": "Ascunde filmele și serialele TV"
+  },
+  "youtubeHideUpcoming": {
+    "message": "Ascunde videoclipurile viitoare"
+  },
+  "youtubeHideMembers": {
+    "message": "Ascunde videoclipurile doar pentru membri"
+  },
+  "youtubeHideCollaborations": {
+    "message": "Ascunde colaborările din Abonamente"
+  },
+  "youtubeHideLowViews": {
+    "message": "Ascunde videoclipurile asociate cu mai puțin de 1.000 de vizualizări"
+  },
+  "youtubeHideDubbed": {
+    "message": "Ascunde videoclipurile marcate ca dublate automat"
+  },
+  "youtubeWatchedPercent": {
+    "message": "Ascunde videoclipurile vizionate până la acest procent"
+  },
+  "youtubeHideDismissed": {
+    "message": "Elimină videoclipurile marcate ca Neinteresant"
+  },
+  "youtubeHideChannels": {
+    "message": "Afișează comenzile pentru ascunderea sau restaurarea canalelor"
+  },
+  "youtubeHiddenChannels": {
+    "message": "Căile canalelor ascunse, câte una pe rând"
+  },
+  "youtubeListHome": {
+    "message": "Folosește vizualizarea listă în Acasă"
+  },
+  "youtubeListSubscriptions": {
+    "message": "Folosește vizualizarea listă în Abonamente"
+  },
+  "youtubeGridColumns": {
+    "message": "Videoclipuri pe rând"
+  },
+  "youtubeShortsColumns": {
+    "message": "Shorts pe rând"
+  },
+  "youtubeMobileGrid": {
+    "message": "Folosește o grilă în Abonamente și căutare pe mobil"
+  },
+  "youtubeSmallSearch": {
+    "message": "Folosește miniaturi mai mici în căutare"
+  },
+  "youtubeHidePlaceholders": {
+    "message": "Ascunde spațiile goale din grilă"
+  },
+  "youtubeHideBadges": {
+    "message": "Ascunde insignele miniaturilor"
+  },
+  "youtubeHideCategories": {
+    "message": "Ascunde categoriile din Acasă"
+  },
+  "youtubeHideViewsIcon": {
+    "message": "Ascunde pictograma vizualizărilor"
+  },
+  "youtubeSeparateViews": {
+    "message": "Afișează vizualizările pe un rând separat"
+  },
+  "youtubeHideVoice": {
+    "message": "Ascunde căutarea vocală"
+  },
+  "youtubeHideNotifications": {
+    "message": "Ascunde notificările"
+  },
+  "youtubeNativeTheme": {
+    "message": "Aspectul YouTube"
+  },
+  "youtubeHideAiSummary": {
+    "message": "Ascunde rezumatele AI"
+  },
+  "youtubeHideAiChapters": {
+    "message": "Ascunde capitolele generate automat când sunt identificate"
+  },
+  "youtubeHideGifs": {
+    "message": "Ascunde imaginile animate din comentarii"
+  },
+  "youtubeHideInfo": {
+    "message": "Ascunde panourile informative"
+  },
+  "youtubeQuietHover": {
+    "message": "Elimină efectele tematice la trecerea cursorului"
+  },
+  "youtubeHideOpenApp": {
+    "message": "Ascunde linkurile pentru deschiderea aplicației mobile"
+  },
+  "youtubeBackgroundPlayback": {
+    "message": "Continuă redarea când fila mobilă este ascunsă"
+  },
+  "youtubeStopNext": {
+    "message": "Dezactivează redarea automată a videoclipului următor"
+  },
+  "youtubeStableVolumeOff": {
+    "message": "Dezactivează volumul stabil"
+  },
+  "youtubeAmbientOff": {
+    "message": "Dezactivează modul ambiental"
+  },
+  "youtubeOriginalAudio": {
+    "message": "Preferă pista audio originală"
+  },
+  "youtubeHideNext": {
+    "message": "Ascunde butonul Următorul"
+  },
+  "youtubeHideWatermark": {
+    "message": "Ascunde sigla canalului"
+  },
+  "youtubeTrimMetadata": {
+    "message": "Afișează doar detaliile esențiale ale videoclipului"
+  },
+  "youtubeTheater": {
+    "message": "Deschide videoclipurile în modul teatru, centrate pe negru, doar cu bara de căutare"
+  },
+  "youtubeWideTheater": {
+    "message": "Umple fereastra în modul teatru"
+  },
+  "youtubeTheaterHeader": {
+    "message": "Afișează antetul teatrului la trecerea cursorului sau la focalizare"
+  },
+  "youtubeCompactTheater": {
+    "message": "Folosește comenzi mai mici în modul teatru"
+  },
+  "youtubeRestoreWatch": {
+    "message": "Păstrează videoclipurile asociate lângă player"
+  },
+  "youtubeCollapseSidebar": {
+    "message": "Restrânge bara laterală când este goală"
+  },
+  "youtubePlainProgress": {
+    "message": "Folosește o bară de progres simplă"
+  },
+  "youtubeClassicControls": {
+    "message": "Folosește comenzile compacte ale playerului"
+  },
+  "youtubeFullscreenControls": {
+    "message": "Ascunde comenzile suplimentare în ecran complet"
+  },
+  "youtubeFullscreenMore": {
+    "message": "Ascunde Mai multe videoclipuri în ecran complet"
+  },
+  "youtubeRestoreMini": {
+    "message": "Afișează butonul mini playerului"
+  },
+  "youtubeCornerFullscreen": {
+    "message": "Folosește colțul playerului pentru ecran complet"
+  },
+  "youtubeCompactPlay": {
+    "message": "Folosește un buton Redare compact"
+  },
+  "youtubeControlsBackdrop": {
+    "message": "Întunecă fundalul comenzilor playerului"
+  },
+  "youtubeFullscreenTitle": {
+    "message": "Ascunde titlul în ecran complet"
+  },
+  "youtubeFullscreenLikes": {
+    "message": "Ascunde comenzile de apreciere și dezaprobare în ecran complet"
+  },
+  "youtubeFullscreenActions": {
+    "message": "Ascunde meniul de acțiuni în ecran complet"
+  },
+  "youtubeHideJumpAhead": {
+    "message": "Ascunde butonul Înainte rapidă"
+  },
+  "youtubeNoNumberSeek": {
+    "message": "Dezactivează căutarea cu tastele numerice"
+  },
+  "youtubeHideInterruptions": {
+    "message": "Ascunde mesajul despre întreruperile redării"
+  },
+  "youtubeContinuePlayback": {
+    "message": "Închide mesajul de inactivitate și continuă redarea"
+  },
+  "youtubeFullscreenChat": {
+    "message": "Ascunde chatul doar în ecran complet"
+  },
+  "youtubeSnapshot": {
+    "message": "Afișează un buton pentru salvarea unui cadru video"
+  },
+  "youtubeTranscript": {
+    "message": "Afișează un buton pentru salvarea transcrierii"
+  },
+  "youtubeSaveFrame": {
+    "message": "Salvează cadrul"
+  },
+  "youtubeSaveTranscript": {
+    "message": "Salvează transcrierea"
+  },
+  "youtubeSaveUnavailable": {
+    "message": "Această resursă video nu este disponibilă."
+  },
+  "youtubeHideChannelBanner": {
+    "message": "Ascunde bannerele canalelor"
+  },
+  "youtubeChannelVideos": {
+    "message": "Deschide canalele în fila Videoclipuri"
+  },
+  "youtubeWideChannel": {
+    "message": "Folosește toată lățimea pe paginile canalelor"
+  },
+  "youtubePauseChannelTrailer": {
+    "message": "Întrerupe trailerele canalelor"
+  },
+  "youtubeShortsActions": {
+    "message": "Ascunde acțiunile sugerate în Shorts"
+  },
+  "youtubeShortsRelated": {
+    "message": "Ascunde clipul Shorts asociat de pe același canal"
+  },
+  "youtubeShortsMusic": {
+    "message": "Ascunde linkurile muzicale din Shorts"
+  },
+  "youtubeShortsNoLoop": {
+    "message": "Dezactivează reluarea în buclă în Shorts"
+  },
+  "youtubeShortsHover": {
+    "message": "Afișează detaliile Shorts la trecerea cursorului sau la focalizare"
+  },
+  "youtubeShortsRemix": {
+    "message": "Ascunde Remix în Shorts"
+  },
+  "youtubeEmbedShare": {
+    "message": "Ascunde Distribuie în playerele încorporate"
+  },
+  "youtubeEmbedPause": {
+    "message": "Ascunde sugestiile când videoclipurile încorporate sunt întrerupte"
+  },
+  "youtubeGroupFeeds": {
+    "message": "Liste de videoclipuri"
+  },
+  "youtubeGroupNavigation": {
+    "message": "Navigare și aspect"
+  },
+  "youtubeGroupWatch": {
+    "message": "Pagina videoclipului"
+  },
+  "youtubeGroupPlayer": {
+    "message": "Comenzile playerului"
+  },
+  "youtubeGroupMobile": {
+    "message": "Playere mobile și încorporate"
+  },
+  "youtubeHideChannel": {
+    "message": "Ascunde canalul"
   }
 }

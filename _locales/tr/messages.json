@@ -798,5 +798,275 @@
   },
   "youtubeTidyGuide": {
     "message": "Kenar çubuğunu ve Abonelikler'i sadeleştir"
+  },
+  "youtubePrioritizeSubscriptions": {
+    "message": "Ana menüde Abonelikler'i yeniden göster"
+  },
+  "youtubeCleanFeeds": {
+    "message": "Akışlardaki önerileri ve gönderileri gizle"
+  },
+  "youtubeHideAsk": {
+    "message": "YouTube'a Sor'u gizle"
+  },
+  "youtubeHideLive": {
+    "message": "Canlı videoları gizle"
+  },
+  "youtubeHideStreamed": {
+    "message": "Canlı yayın kayıtlarını gizle"
+  },
+  "youtubeHideMixes": {
+    "message": "Mix'leri gizle"
+  },
+  "youtubeHidePlaylists": {
+    "message": "Oynatma listelerini gizle"
+  },
+  "youtubeHideMovies": {
+    "message": "Filmleri ve dizileri gizle"
+  },
+  "youtubeHideUpcoming": {
+    "message": "Yaklaşan videoları gizle"
+  },
+  "youtubeHideMembers": {
+    "message": "Yalnızca üyelere özel videoları gizle"
+  },
+  "youtubeHideCollaborations": {
+    "message": "Abonelikler'deki ortak çalışmaları gizle"
+  },
+  "youtubeHideLowViews": {
+    "message": "1.000'den az görüntülenen ilgili videoları gizle"
+  },
+  "youtubeHideDubbed": {
+    "message": "Otomatik dublajlı olarak işaretlenen videoları gizle"
+  },
+  "youtubeWatchedPercent": {
+    "message": "Bu yüzdeye kadar izlenen videoları gizle"
+  },
+  "youtubeHideDismissed": {
+    "message": "İlgilenmiyorum olarak işaretlenen videoları kaldır"
+  },
+  "youtubeHideChannels": {
+    "message": "Kanalları gizleme veya geri getirme kontrollerini göster"
+  },
+  "youtubeHiddenChannels": {
+    "message": "Gizli kanal yolları, her satıra bir tane"
+  },
+  "youtubeListHome": {
+    "message": "Ana Sayfa'da liste görünümünü kullan"
+  },
+  "youtubeListSubscriptions": {
+    "message": "Abonelikler'de liste görünümünü kullan"
+  },
+  "youtubeGridColumns": {
+    "message": "Satır başına video sayısı"
+  },
+  "youtubeShortsColumns": {
+    "message": "Satır başına Shorts sayısı"
+  },
+  "youtubeMobileGrid": {
+    "message": "Mobil Abonelikler ve aramada ızgara kullan"
+  },
+  "youtubeSmallSearch": {
+    "message": "Aramada daha küçük küçük resimler kullan"
+  },
+  "youtubeHidePlaceholders": {
+    "message": "Boş ızgara yer tutucularını gizle"
+  },
+  "youtubeHideBadges": {
+    "message": "Küçük resim rozetlerini gizle"
+  },
+  "youtubeHideCategories": {
+    "message": "Ana Sayfa'daki kategorileri gizle"
+  },
+  "youtubeHideViewsIcon": {
+    "message": "Görüntüleme simgesini gizle"
+  },
+  "youtubeSeparateViews": {
+    "message": "Görüntüleme sayısını ayrı satırda göster"
+  },
+  "youtubeHideVoice": {
+    "message": "Sesli aramayı gizle"
+  },
+  "youtubeHideNotifications": {
+    "message": "Bildirimleri gizle"
+  },
+  "youtubeNativeTheme": {
+    "message": "YouTube görünümü"
+  },
+  "youtubeHideAiSummary": {
+    "message": "Yapay zeka özetlerini gizle"
+  },
+  "youtubeHideAiChapters": {
+    "message": "Tanımlandığında otomatik oluşturulan bölümleri gizle"
+  },
+  "youtubeHideGifs": {
+    "message": "Yorumlardaki hareketli görselleri gizle"
+  },
+  "youtubeHideInfo": {
+    "message": "Bilgi panellerini gizle"
+  },
+  "youtubeQuietHover": {
+    "message": "Temalı vurgulama efektlerini kaldır"
+  },
+  "youtubeHideOpenApp": {
+    "message": "Mobil uygulamayı açma bağlantılarını gizle"
+  },
+  "youtubeBackgroundPlayback": {
+    "message": "Mobil sekme gizliyken oynatmayı sürdür"
+  },
+  "youtubeStopNext": {
+    "message": "Sonraki video için otomatik oynatmayı kapat"
+  },
+  "youtubeStableVolumeOff": {
+    "message": "Sabit ses düzeyini kapat"
+  },
+  "youtubeAmbientOff": {
+    "message": "Ortam modunu kapat"
+  },
+  "youtubeOriginalAudio": {
+    "message": "Orijinal ses parçasını tercih et"
+  },
+  "youtubeHideNext": {
+    "message": "Sonraki düğmesini gizle"
+  },
+  "youtubeHideWatermark": {
+    "message": "Kanal filigranını gizle"
+  },
+  "youtubeTrimMetadata": {
+    "message": "Yalnızca gerekli video bilgilerini göster"
+  },
+  "youtubeTheater": {
+    "message": "Videoları siyahın ortasında, üstünde yalnızca arama çubuğu olan sinema modunda aç"
+  },
+  "youtubeWideTheater": {
+    "message": "Sinema modunda pencerenin tamamını kapla"
+  },
+  "youtubeTheaterHeader": {
+    "message": "Üzerine gelince veya odaklanınca sinema başlığını göster"
+  },
+  "youtubeCompactTheater": {
+    "message": "Daha küçük sinema kontrolleri kullan"
+  },
+  "youtubeRestoreWatch": {
+    "message": "İlgili videoları oynatıcının yanında tut"
+  },
+  "youtubeCollapseSidebar": {
+    "message": "Boş olduğunda kenar çubuğunu daralt"
+  },
+  "youtubePlainProgress": {
+    "message": "Düz ilerleme çubuğu kullan"
+  },
+  "youtubeClassicControls": {
+    "message": "Kompakt oynatıcı kontrolleri kullan"
+  },
+  "youtubeFullscreenControls": {
+    "message": "Tam ekrandaki ek kontrolleri gizle"
+  },
+  "youtubeFullscreenMore": {
+    "message": "Tam ekranda Diğer videolar'ı gizle"
+  },
+  "youtubeRestoreMini": {
+    "message": "Mini oynatıcı düğmesini göster"
+  },
+  "youtubeCornerFullscreen": {
+    "message": "Tam ekran için oynatıcı köşesini kullan"
+  },
+  "youtubeCompactPlay": {
+    "message": "Kompakt Oynat düğmesi kullan"
+  },
+  "youtubeControlsBackdrop": {
+    "message": "Oynatıcı kontrollerinin arka planını koyulaştır"
+  },
+  "youtubeFullscreenTitle": {
+    "message": "Tam ekran başlığını gizle"
+  },
+  "youtubeFullscreenLikes": {
+    "message": "Tam ekranda beğenme ve beğenmeme kontrollerini gizle"
+  },
+  "youtubeFullscreenActions": {
+    "message": "Tam ekran işlem menüsünü gizle"
+  },
+  "youtubeHideJumpAhead": {
+    "message": "İleri sar düğmesini gizle"
+  },
+  "youtubeNoNumberSeek": {
+    "message": "Sayı tuşlarıyla sarma özelliğini kapat"
+  },
+  "youtubeHideInterruptions": {
+    "message": "Oynatma kesintisi mesajını gizle"
+  },
+  "youtubeContinuePlayback": {
+    "message": "Etkin olmama uyarısını kapat ve oynatmayı sürdür"
+  },
+  "youtubeFullscreenChat": {
+    "message": "Sohbeti yalnızca tam ekranda gizle"
+  },
+  "youtubeSnapshot": {
+    "message": "Video karesi kaydetme düğmesi göster"
+  },
+  "youtubeTranscript": {
+    "message": "Transkript kaydetme düğmesi göster"
+  },
+  "youtubeSaveFrame": {
+    "message": "Kareyi kaydet"
+  },
+  "youtubeSaveTranscript": {
+    "message": "Transkripti kaydet"
+  },
+  "youtubeSaveUnavailable": {
+    "message": "Bu video kaynağı kullanılamıyor."
+  },
+  "youtubeHideChannelBanner": {
+    "message": "Kanal bannerlarını gizle"
+  },
+  "youtubeChannelVideos": {
+    "message": "Kanalları Videolar sekmesinde aç"
+  },
+  "youtubeWideChannel": {
+    "message": "Kanal sayfalarında tam genişliği kullan"
+  },
+  "youtubePauseChannelTrailer": {
+    "message": "Kanal tanıtım videolarını duraklat"
+  },
+  "youtubeShortsActions": {
+    "message": "Shorts'taki önerilen işlemleri gizle"
+  },
+  "youtubeShortsRelated": {
+    "message": "Aynı kanaldaki ilgili Short'u gizle"
+  },
+  "youtubeShortsMusic": {
+    "message": "Shorts'taki müzik bağlantılarını gizle"
+  },
+  "youtubeShortsNoLoop": {
+    "message": "Shorts videolarının döngüsünü kapat"
+  },
+  "youtubeShortsHover": {
+    "message": "Üzerine gelince veya odaklanınca Shorts ayrıntılarını göster"
+  },
+  "youtubeShortsRemix": {
+    "message": "Shorts'taki Remix'i gizle"
+  },
+  "youtubeEmbedShare": {
+    "message": "Gömülü oynatıcılarda Paylaş'ı gizle"
+  },
+  "youtubeEmbedPause": {
+    "message": "Gömülü videolar duraklatıldığında önerileri gizle"
+  },
+  "youtubeGroupFeeds": {
+    "message": "Video listeleri"
+  },
+  "youtubeGroupNavigation": {
+    "message": "Gezinme ve görünüm"
+  },
+  "youtubeGroupWatch": {
+    "message": "Video sayfası"
+  },
+  "youtubeGroupPlayer": {
+    "message": "Oynatıcı kontrolleri"
+  },
+  "youtubeGroupMobile": {
+    "message": "Mobil ve gömülü oynatıcılar"
+  },
+  "youtubeHideChannel": {
+    "message": "Kanalı gizle"
   }
 }

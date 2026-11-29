@@ -84,6 +84,14 @@ Ngày và giờ, được sắp đặt cẩn thận, với switcher ở bên dư
 
 Trình duyệt giữ tiêu điểm ở thanh địa chỉ trên thẻ mới, và không tiện ích nào có thể lấy nó khỏi đó. Để bạn gõ vào switcher ngay, thẻ được thay bằng một thẻ mới ở cùng vị trí, bắt đầu với trang đã có tiêu điểm; khi đó thanh địa chỉ hiển thị địa chỉ của trang thay vì để trống. Trong thẻ container của Firefox, nó giữ nguyên như cũ. Tắt *Lấy tiêu điểm khỏi thanh địa chỉ* để giữ cách làm của trình duyệt.
 
+### YouTube yên tĩnh hơn
+
+Trong Cài đặt › YouTube, bạn có thể ẩn Shorts, mở các Shorts được chia sẻ trong trình phát thông thường, hiện đầy đủ tiêu đề video và khiến logo mở mục Đăng ký. Các công tắc riêng ẩn mua sắm, video liên quan, màn hình kết thúc và thẻ, đề xuất bổ sung trong tìm kiếm, bình luận và trò chuyện, cùng bản xem trước nội tuyến. Khi bật Ẩn bảng tin Trang chủ, mở YouTube sẽ vào mục Đăng ký. Nút Trang chủ vẫn mở toàn bộ bảng tin. Khi bật Ẩn Shorts, bảng tin Shorts sẽ mở mục Đăng ký. Hãy bật cả tùy chọn mở Shorts trong trình phát thông thường để xem một Short riêng lẻ từ liên kết trực tiếp. Bạn có thể giới hạn Trang chủ và Đăng ký ở 16 video hiển thị trong lưới bốn cột trên màn hình rộng, và dọn dẹp thanh bên cùng bảng tin đăng ký. Mô tả mở rộng khi bạn mở một video. Khi bình luận bị ẩn, gõ `yt$comments` trong switcher để hiện chúng trong năm phút, và thay `yt` bằng tiêu đề dấu trang YouTube của bạn. Trò chuyện trực tiếp và bản phát lại vẫn bị ẩn. Mọi điều khiển YouTube đều tắt mặc định, và cũng áp dụng trong lượt tạm thời cho trang khi được bật.
+
+Thẻ YouTube cũng có bộ lọc theo video đã xem, kênh và loại video, bố cục lưới và danh sách, điều khiển giao diện và trình phát gốc, chế độ rạp phim căn giữa video trên nền đen chỉ với thanh tìm kiếm phía trên, âm thanh gốc, các chỉnh sửa cho kênh và Shorts, cùng công cụ lưu một khung hình hoặc bản chép lời của video. YouTube đưa ra các điều khiển trình phát và siêu dữ liệu khác nhau tùy thiết bị, ngôn ngữ và loại tài khoản. Các tùy chọn dùng điều khiển và nhãn có trên trang hiện tại. Để khôi phục một kênh, xóa đường dẫn của nó khỏi danh sách kênh bị ẩn trong cài đặt.
+
+Cảm ơn [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) và tác giả của nó, insin, đã truyền cảm hứng cho các điều khiển này.
+
 ### Tốc độ phương tiện
 
 Mọi video và âm thanh đều phát ở tốc độ bạn đặt, hoặc theo quy tắc riêng của trang. <kbd>]</kbd> nhanh hơn, <kbd>[</kbd> chậm hơn, <kbd>\\</kbd> về 1×. Mọi tốc độ từ 0.91× đến 1.09× đều là 1×. Nếu bạn đổi tốc độ bằng điều khiển của chính trang, sobrio sẽ không can thiệp trên trang đó. Tùy chọn: video và âm thanh bắt đầu phát có tiếng trước khi bạn chạm vào trang sẽ bị tạm dừng; các mục tắt tiếng vẫn phát.

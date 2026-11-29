@@ -118,9 +118,8 @@ Código y documentación: https://github.com/donutinit/sobrio
 sobrio has no build step: every file in the package is the source as written, except:
 
 1. darkreader.js is the "darkreader" npm package, version 4.9.135, file package/darkreader.js,
-   not minified, plus tools/darkreader.patch (its changes are marked "sobrio:"): it goes
-   through a page's stylesheets in slices, so the page keeps answering; light mode tints
-   grays lightly.
+   not minified, plus tools/darkreader.patch (its changes are marked "sobrio:"): it reads
+   stylesheets in slices and tints grays lightly in light mode.
    Tarball: https://registry.npmjs.org/darkreader/-/darkreader-4.9.135.tgz
    Registry integrity: sha512-h/gmS/KzY8HgmsgOSFh7ssJnsC5ymuhIwZqxksPKCS1K400OUJyjDPZN1L2YIrzX+oezhVUNnCDZPfmPUvdJNA==
    sha256 of the npm file: 6bc5cb7bc3dd4014902a73898cfad95e07474755d64abbfe9e7bac02c2f59937
@@ -135,32 +134,35 @@ sobrio has no build step: every file in the package is the source as written, ex
    every stylesheet on every frame. It only wraps the CSSOM methods it needs.
 
 3. fonts/*.woff2 and fonts.css are Instrument Serif, Inter, IBM Plex Mono and EB Garamond from
-   Fontsource, unchanged, under the SIL Open Font License (licenses in fonts/).
+   Fontsource, unchanged (SIL Open Font License, in fonts/).
 
 Permissions:
 - <all_urls> and the content scripts: the stylesheet and dark mode apply to every site; the
   switcher waits in each top frame for Ctrl+Space.
-- scripting: opens the switcher when the shortcut comes from outside the page (address bar,
-  iframe) and in tabs older than the install; registers light.js for a light theme.
+- scripting: opens the switcher from the address bar, iframes and tabs older than the
+  install; registers light.js for a light theme.
 - bookmarks: the switcher searches the person's bookmarks.
-- storage: settings, per-site exceptions, the switcher's memory and the hosts seen with a dark
-  theme of their own in storage.local; the bookmark list in storage.session (in memory).
+- storage: settings, exceptions, the switcher's memory and hosts seen with their own dark
+  theme (storage.local); the bookmark list (storage.session).
 
 Network: guard.js limits Dark Reader fetches to CSS and images over HTTP(S), 5 MB, no cookies,
 and redirects to public HTTPS hosts. User CSS can request URLs. Opt-in magnet forwarding
 (Settings > Media) sends a clicked link and optional key to the user's HTTPS qBittorrent server.
-No cookies or redirects. The key stays out of backups.
+No cookies or redirects.
 
-On a real install (management.getSelf() tells it from a temporary one) sobrio opens
-welcome.html once.
+On a real install (not a temporary one, per management.getSelf()) sobrio opens welcome.html
+once.
 
-The new tab page is also Firefox's home page (chrome_settings_overrides.homepage). That key,
-added by scripts/pack.sh, is the only difference from the repository's manifest.json.
+scripts/pack.sh adds chrome_settings_overrides.homepage (the new tab as home page), the only
+difference from the repository's manifest.json.
 
-Site shortcuts pressed in an iframe go to the tab's top frame (tabs.sendMessage, frameId 0),
-which looks them up again.
+youtube-player.js runs in the page's world on youtube.com for opt-in settings: it calls the
+site's player methods (setOption, setAudioTrack) for stable volume, ambient mode and original
+audio, and keeps m.youtube.com playing when hidden. No network.
 
-To try it: open any site (it turns black), press Ctrl+Space, type a bookmark's name or pz, px
-or pd, open a new tab and the settings.
+Site shortcuts pressed in an iframe run in the top frame (tabs.sendMessage, frameId 0).
+
+To try it: open any site (it turns black), press Ctrl+Space, type a bookmark's name or pz, open
+a new tab and the settings.
 Source and tests: https://github.com/donutinit/sobrio (node --test).
 ```

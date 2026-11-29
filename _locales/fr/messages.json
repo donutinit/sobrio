@@ -798,5 +798,275 @@
   },
   "youtubeTidyGuide": {
     "message": "Épurer la barre latérale et les abonnements"
+  },
+  "youtubePrioritizeSubscriptions": {
+    "message": "Remettre les abonnements dans le menu principal"
+  },
+  "youtubeCleanFeeds": {
+    "message": "Masquer les suggestions et les publications dans les fils"
+  },
+  "youtubeHideAsk": {
+    "message": "Masquer Ask YouTube"
+  },
+  "youtubeHideLive": {
+    "message": "Masquer les vidéos en direct"
+  },
+  "youtubeHideStreamed": {
+    "message": "Masquer les enregistrements des diffusions en direct"
+  },
+  "youtubeHideMixes": {
+    "message": "Masquer les mixes"
+  },
+  "youtubeHidePlaylists": {
+    "message": "Masquer les playlists"
+  },
+  "youtubeHideMovies": {
+    "message": "Masquer les films et les séries"
+  },
+  "youtubeHideUpcoming": {
+    "message": "Masquer les vidéos à venir"
+  },
+  "youtubeHideMembers": {
+    "message": "Masquer les vidéos réservées aux membres"
+  },
+  "youtubeHideCollaborations": {
+    "message": "Masquer les collaborations dans les abonnements"
+  },
+  "youtubeHideLowViews": {
+    "message": "Masquer les vidéos associées ayant moins de 1 000 vues"
+  },
+  "youtubeHideDubbed": {
+    "message": "Masquer les vidéos signalées comme doublées automatiquement"
+  },
+  "youtubeWatchedPercent": {
+    "message": "Masquer les vidéos regardées jusqu’à ce pourcentage"
+  },
+  "youtubeHideDismissed": {
+    "message": "Retirer les vidéos marquées « Pas intéressé »"
+  },
+  "youtubeHideChannels": {
+    "message": "Afficher les commandes pour masquer ou rétablir des chaînes"
+  },
+  "youtubeHiddenChannels": {
+    "message": "Chemins des chaînes masquées, un par ligne"
+  },
+  "youtubeListHome": {
+    "message": "Afficher l’Accueil en liste"
+  },
+  "youtubeListSubscriptions": {
+    "message": "Afficher les abonnements en liste"
+  },
+  "youtubeGridColumns": {
+    "message": "Vidéos par ligne"
+  },
+  "youtubeShortsColumns": {
+    "message": "Shorts par ligne"
+  },
+  "youtubeMobileGrid": {
+    "message": "Utiliser une grille dans les abonnements mobiles et la recherche"
+  },
+  "youtubeSmallSearch": {
+    "message": "Utiliser des miniatures plus petites dans la recherche"
+  },
+  "youtubeHidePlaceholders": {
+    "message": "Masquer les emplacements vides de la grille"
+  },
+  "youtubeHideBadges": {
+    "message": "Masquer les badges des miniatures"
+  },
+  "youtubeHideCategories": {
+    "message": "Masquer les catégories sur l’Accueil"
+  },
+  "youtubeHideViewsIcon": {
+    "message": "Masquer l’icône des vues"
+  },
+  "youtubeSeparateViews": {
+    "message": "Afficher les vues sur une ligne séparée"
+  },
+  "youtubeHideVoice": {
+    "message": "Masquer la recherche vocale"
+  },
+  "youtubeHideNotifications": {
+    "message": "Masquer les notifications"
+  },
+  "youtubeNativeTheme": {
+    "message": "Apparence de YouTube"
+  },
+  "youtubeHideAiSummary": {
+    "message": "Masquer les résumés par IA"
+  },
+  "youtubeHideAiChapters": {
+    "message": "Masquer les chapitres générés automatiquement lorsqu’ils sont détectés"
+  },
+  "youtubeHideGifs": {
+    "message": "Masquer les images animées dans les commentaires"
+  },
+  "youtubeHideInfo": {
+    "message": "Masquer les panneaux d’informations"
+  },
+  "youtubeQuietHover": {
+    "message": "Supprimer les effets de survol personnalisés"
+  },
+  "youtubeHideOpenApp": {
+    "message": "Masquer les liens vers l’application mobile"
+  },
+  "youtubeBackgroundPlayback": {
+    "message": "Continuer la lecture lorsque l’onglet mobile est masqué"
+  },
+  "youtubeStopNext": {
+    "message": "Désactiver la lecture automatique de la vidéo suivante"
+  },
+  "youtubeStableVolumeOff": {
+    "message": "Désactiver le volume stable"
+  },
+  "youtubeAmbientOff": {
+    "message": "Désactiver le mode ambiant"
+  },
+  "youtubeOriginalAudio": {
+    "message": "Privilégier la piste audio originale"
+  },
+  "youtubeHideNext": {
+    "message": "Masquer le bouton Suivant"
+  },
+  "youtubeHideWatermark": {
+    "message": "Masquer le filigrane de la chaîne"
+  },
+  "youtubeTrimMetadata": {
+    "message": "Afficher uniquement les informations essentielles de la vidéo"
+  },
+  "youtubeTheater": {
+    "message": "Ouvrir les vidéos en mode cinéma, centrées sur fond noir, avec seulement la barre de recherche"
+  },
+  "youtubeWideTheater": {
+    "message": "Remplir la fenêtre en mode cinéma"
+  },
+  "youtubeTheaterHeader": {
+    "message": "Afficher l’en-tête du mode cinéma au survol ou au focus"
+  },
+  "youtubeCompactTheater": {
+    "message": "Utiliser des commandes plus compactes en mode cinéma"
+  },
+  "youtubeRestoreWatch": {
+    "message": "Garder les vidéos associées à côté du lecteur"
+  },
+  "youtubeCollapseSidebar": {
+    "message": "Réduire la barre latérale lorsqu’elle est vide"
+  },
+  "youtubePlainProgress": {
+    "message": "Utiliser une barre de progression unie"
+  },
+  "youtubeClassicControls": {
+    "message": "Utiliser des commandes de lecteur compactes"
+  },
+  "youtubeFullscreenControls": {
+    "message": "Masquer les commandes supplémentaires en plein écran"
+  },
+  "youtubeFullscreenMore": {
+    "message": "Masquer « Plus de vidéos » en plein écran"
+  },
+  "youtubeRestoreMini": {
+    "message": "Afficher le bouton du mini lecteur"
+  },
+  "youtubeCornerFullscreen": {
+    "message": "Utiliser le coin du lecteur pour passer en plein écran"
+  },
+  "youtubeCompactPlay": {
+    "message": "Utiliser un bouton Lecture compact"
+  },
+  "youtubeControlsBackdrop": {
+    "message": "Assombrir l’arrière-plan des commandes du lecteur"
+  },
+  "youtubeFullscreenTitle": {
+    "message": "Masquer le titre en plein écran"
+  },
+  "youtubeFullscreenLikes": {
+    "message": "Masquer les commandes J’aime et Je n’aime pas en plein écran"
+  },
+  "youtubeFullscreenActions": {
+    "message": "Masquer le menu d’actions en plein écran"
+  },
+  "youtubeHideJumpAhead": {
+    "message": "Masquer le bouton Avancer"
+  },
+  "youtubeNoNumberSeek": {
+    "message": "Désactiver la recherche avec les touches numériques"
+  },
+  "youtubeHideInterruptions": {
+    "message": "Masquer le message d’interruption de lecture"
+  },
+  "youtubeContinuePlayback": {
+    "message": "Fermer le message d’inactivité et continuer la lecture"
+  },
+  "youtubeFullscreenChat": {
+    "message": "Masquer le chat uniquement en plein écran"
+  },
+  "youtubeSnapshot": {
+    "message": "Afficher un bouton pour enregistrer une image de la vidéo"
+  },
+  "youtubeTranscript": {
+    "message": "Afficher un bouton pour enregistrer la transcription"
+  },
+  "youtubeSaveFrame": {
+    "message": "Enregistrer l’image"
+  },
+  "youtubeSaveTranscript": {
+    "message": "Enregistrer la transcription"
+  },
+  "youtubeSaveUnavailable": {
+    "message": "Cette ressource vidéo est indisponible."
+  },
+  "youtubeHideChannelBanner": {
+    "message": "Masquer les bannières des chaînes"
+  },
+  "youtubeChannelVideos": {
+    "message": "Ouvrir les chaînes dans l’onglet Vidéos"
+  },
+  "youtubeWideChannel": {
+    "message": "Utiliser toute la largeur sur les pages de chaîne"
+  },
+  "youtubePauseChannelTrailer": {
+    "message": "Mettre en pause les bandes-annonces des chaînes"
+  },
+  "youtubeShortsActions": {
+    "message": "Masquer les actions suggérées dans les Shorts"
+  },
+  "youtubeShortsRelated": {
+    "message": "Masquer le Short associé de la même chaîne"
+  },
+  "youtubeShortsMusic": {
+    "message": "Masquer les liens musicaux dans les Shorts"
+  },
+  "youtubeShortsNoLoop": {
+    "message": "Désactiver la répétition des Shorts"
+  },
+  "youtubeShortsHover": {
+    "message": "Afficher les détails des Shorts au survol ou au focus"
+  },
+  "youtubeShortsRemix": {
+    "message": "Masquer Remix dans les Shorts"
+  },
+  "youtubeEmbedShare": {
+    "message": "Masquer le bouton Partager dans les lecteurs intégrés"
+  },
+  "youtubeEmbedPause": {
+    "message": "Masquer les suggestions lorsque les vidéos intégrées sont en pause"
+  },
+  "youtubeGroupFeeds": {
+    "message": "Listes de vidéos"
+  },
+  "youtubeGroupNavigation": {
+    "message": "Navigation et apparence"
+  },
+  "youtubeGroupWatch": {
+    "message": "Page vidéo"
+  },
+  "youtubeGroupPlayer": {
+    "message": "Commandes du lecteur"
+  },
+  "youtubeGroupMobile": {
+    "message": "Lecteurs mobiles et intégrés"
+  },
+  "youtubeHideChannel": {
+    "message": "Masquer la chaîne"
   }
 }

@@ -798,5 +798,275 @@
   },
   "youtubeTidyGuide": {
     "message": "整理侧边栏和订阅内容"
+  },
+  "youtubePrioritizeSubscriptions": {
+    "message": "在主菜单中恢复订阅内容"
+  },
+  "youtubeCleanFeeds": {
+    "message": "隐藏动态中的推荐和帖子"
+  },
+  "youtubeHideAsk": {
+    "message": "隐藏 Ask YouTube"
+  },
+  "youtubeHideLive": {
+    "message": "隐藏直播视频"
+  },
+  "youtubeHideStreamed": {
+    "message": "隐藏直播回放"
+  },
+  "youtubeHideMixes": {
+    "message": "隐藏 Mix 合集"
+  },
+  "youtubeHidePlaylists": {
+    "message": "隐藏播放列表"
+  },
+  "youtubeHideMovies": {
+    "message": "隐藏电影和电视节目"
+  },
+  "youtubeHideUpcoming": {
+    "message": "隐藏即将播放的视频"
+  },
+  "youtubeHideMembers": {
+    "message": "隐藏仅限会员观看的视频"
+  },
+  "youtubeHideCollaborations": {
+    "message": "隐藏订阅内容中的合作视频"
+  },
+  "youtubeHideLowViews": {
+    "message": "隐藏观看次数少于 1,000 的相关视频"
+  },
+  "youtubeHideDubbed": {
+    "message": "隐藏标记为自动配音的视频"
+  },
+  "youtubeWatchedPercent": {
+    "message": "隐藏观看进度达到此百分比的视频"
+  },
+  "youtubeHideDismissed": {
+    "message": "移除标记为不感兴趣的视频"
+  },
+  "youtubeHideChannels": {
+    "message": "显示隐藏或恢复频道的控件"
+  },
+  "youtubeHiddenChannels": {
+    "message": "隐藏的频道路径，每行一个"
+  },
+  "youtubeListHome": {
+    "message": "首页使用列表视图"
+  },
+  "youtubeListSubscriptions": {
+    "message": "订阅内容使用列表视图"
+  },
+  "youtubeGridColumns": {
+    "message": "每行视频数"
+  },
+  "youtubeShortsColumns": {
+    "message": "每行 Shorts 数"
+  },
+  "youtubeMobileGrid": {
+    "message": "手机端的订阅内容和搜索使用网格视图"
+  },
+  "youtubeSmallSearch": {
+    "message": "搜索中使用较小的缩略图"
+  },
+  "youtubeHidePlaceholders": {
+    "message": "隐藏空白网格占位符"
+  },
+  "youtubeHideBadges": {
+    "message": "隐藏缩略图徽标"
+  },
+  "youtubeHideCategories": {
+    "message": "隐藏首页的分类"
+  },
+  "youtubeHideViewsIcon": {
+    "message": "隐藏观看次数图标"
+  },
+  "youtubeSeparateViews": {
+    "message": "将观看次数单独显示一行"
+  },
+  "youtubeHideVoice": {
+    "message": "隐藏语音搜索"
+  },
+  "youtubeHideNotifications": {
+    "message": "隐藏通知"
+  },
+  "youtubeNativeTheme": {
+    "message": "YouTube 外观"
+  },
+  "youtubeHideAiSummary": {
+    "message": "隐藏 AI 摘要"
+  },
+  "youtubeHideAiChapters": {
+    "message": "识别到自动生成的章节时将其隐藏"
+  },
+  "youtubeHideGifs": {
+    "message": "隐藏评论中的动图"
+  },
+  "youtubeHideInfo": {
+    "message": "隐藏信息面板"
+  },
+  "youtubeQuietHover": {
+    "message": "移除主题化悬停效果"
+  },
+  "youtubeHideOpenApp": {
+    "message": "隐藏打开移动应用的链接"
+  },
+  "youtubeBackgroundPlayback": {
+    "message": "移动版标签页隐藏后继续播放"
+  },
+  "youtubeStopNext": {
+    "message": "关闭下一部视频的自动播放"
+  },
+  "youtubeStableVolumeOff": {
+    "message": "关闭稳定音量"
+  },
+  "youtubeAmbientOff": {
+    "message": "关闭环境模式"
+  },
+  "youtubeOriginalAudio": {
+    "message": "优先使用原始音轨"
+  },
+  "youtubeHideNext": {
+    "message": "隐藏下一部按钮"
+  },
+  "youtubeHideWatermark": {
+    "message": "隐藏频道水印"
+  },
+  "youtubeTrimMetadata": {
+    "message": "仅显示视频的必要信息"
+  },
+  "youtubeTheater": {
+    "message": "以影院模式打开视频：居中于黑色背景，只保留搜索栏"
+  },
+  "youtubeWideTheater": {
+    "message": "影院模式下铺满窗口"
+  },
+  "youtubeTheaterHeader": {
+    "message": "悬停或聚焦时显示影院模式标题栏"
+  },
+  "youtubeCompactTheater": {
+    "message": "使用较小的影院模式控件"
+  },
+  "youtubeRestoreWatch": {
+    "message": "在播放器旁保留相关视频"
+  },
+  "youtubeCollapseSidebar": {
+    "message": "侧边栏为空时将其折叠"
+  },
+  "youtubePlainProgress": {
+    "message": "使用纯色进度条"
+  },
+  "youtubeClassicControls": {
+    "message": "使用紧凑的播放器控件"
+  },
+  "youtubeFullscreenControls": {
+    "message": "隐藏额外的全屏控件"
+  },
+  "youtubeFullscreenMore": {
+    "message": "全屏时隐藏更多视频"
+  },
+  "youtubeRestoreMini": {
+    "message": "显示迷你播放器按钮"
+  },
+  "youtubeCornerFullscreen": {
+    "message": "使用播放器角落按钮切换全屏"
+  },
+  "youtubeCompactPlay": {
+    "message": "使用紧凑的播放按钮"
+  },
+  "youtubeControlsBackdrop": {
+    "message": "调暗播放器控件背景"
+  },
+  "youtubeFullscreenTitle": {
+    "message": "隐藏全屏标题"
+  },
+  "youtubeFullscreenLikes": {
+    "message": "全屏时隐藏赞和踩按钮"
+  },
+  "youtubeFullscreenActions": {
+    "message": "隐藏全屏操作菜单"
+  },
+  "youtubeHideJumpAhead": {
+    "message": "隐藏快进按钮"
+  },
+  "youtubeNoNumberSeek": {
+    "message": "停用数字键跳转进度"
+  },
+  "youtubeHideInterruptions": {
+    "message": "隐藏播放中断提示"
+  },
+  "youtubeContinuePlayback": {
+    "message": "关闭闲置提示并继续播放"
+  },
+  "youtubeFullscreenChat": {
+    "message": "仅在全屏时隐藏聊天"
+  },
+  "youtubeSnapshot": {
+    "message": "显示保存视频画面的按钮"
+  },
+  "youtubeTranscript": {
+    "message": "显示保存字幕稿的按钮"
+  },
+  "youtubeSaveFrame": {
+    "message": "保存画面"
+  },
+  "youtubeSaveTranscript": {
+    "message": "保存字幕稿"
+  },
+  "youtubeSaveUnavailable": {
+    "message": "此视频资源不可用。"
+  },
+  "youtubeHideChannelBanner": {
+    "message": "隐藏频道横幅"
+  },
+  "youtubeChannelVideos": {
+    "message": "打开频道时进入视频标签页"
+  },
+  "youtubeWideChannel": {
+    "message": "频道页面使用全部宽度"
+  },
+  "youtubePauseChannelTrailer": {
+    "message": "暂停频道预告片"
+  },
+  "youtubeShortsActions": {
+    "message": "隐藏 Shorts 中的推荐操作"
+  },
+  "youtubeShortsRelated": {
+    "message": "隐藏同一频道的相关 Shorts"
+  },
+  "youtubeShortsMusic": {
+    "message": "隐藏 Shorts 中的音乐链接"
+  },
+  "youtubeShortsNoLoop": {
+    "message": "关闭 Shorts 循环播放"
+  },
+  "youtubeShortsHover": {
+    "message": "悬停或聚焦时显示 Shorts 详情"
+  },
+  "youtubeShortsRemix": {
+    "message": "隐藏 Shorts 中的 Remix"
+  },
+  "youtubeEmbedShare": {
+    "message": "隐藏嵌入式播放器中的分享按钮"
+  },
+  "youtubeEmbedPause": {
+    "message": "嵌入的视频暂停时隐藏推荐内容"
+  },
+  "youtubeGroupFeeds": {
+    "message": "视频列表"
+  },
+  "youtubeGroupNavigation": {
+    "message": "导航和外观"
+  },
+  "youtubeGroupWatch": {
+    "message": "视频页面"
+  },
+  "youtubeGroupPlayer": {
+    "message": "播放器控件"
+  },
+  "youtubeGroupMobile": {
+    "message": "移动端和嵌入式播放器"
+  },
+  "youtubeHideChannel": {
+    "message": "隐藏频道"
   }
 }

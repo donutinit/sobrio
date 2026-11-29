@@ -38,9 +38,16 @@
       "run_at": "document_start"
     },
     {
-      "matches": ["*://*.youtube.com/*"],
-      "js": ["youtube.js"],
-      "run_at": "document_start"
+      "matches": ["*://*.youtube.com/*", "*://*.youtube-nocookie.com/embed/*"],
+      "js": ["youtube-ui.js", "youtube-tools.js", "youtube.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["*://youtube.com/*", "*://www.youtube.com/*", "*://m.youtube.com/*"],
+      "js": ["youtube-player.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
     }
   ],
   "web_accessible_resources": [

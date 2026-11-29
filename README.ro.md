@@ -85,6 +85,14 @@ Data și ora, compuse cu grijă, iar sub ele switcher-ul. Șase aspecte: clasic,
 
 Browserele păstrează focusul în bara de adrese pe o filă nouă, iar nicio extensie nu îl poate lua de acolo. Ca să poți scrie imediat în switcher, fila este înlocuită cu una nouă în același loc, care pornește cu pagina în focus; bara de adrese arată apoi adresa paginii în loc să rămână goală. Într-o filă de container Firefox rămâne cum este. Oprește *Scoate focusul din bara de adrese* ca să păstrezi felul browserului.
 
+### Un YouTube mai liniștit
+
+În Setări › YouTube poți ascunde Shorts, deschide Shorts partajate în playerul obișnuit, afișa titlurile complete ale videoclipurilor și face ca logo-ul să deschidă Abonamente. Comutatoare separate ascund produsele și cumpărăturile, videoclipurile asociate, ecranele de final și cardurile, sugestiile suplimentare din căutare, comentariile și chatul, și previzualizările video din pagină. Cu Ascunde fluxul Acasă activat, deschiderea YouTube ajunge la Abonamente. Butonul Acasă tot deschide fluxul complet. Cu Ascunde Shorts activat, fluxul de Shorts deschide Abonamente. Activează și opțiunea playerului obișnuit ca să vezi un Short individual dintr-un link direct. Poți limita Acasă și Abonamente la 16 videoclipuri vizibile, într-o grilă de patru coloane pe ecrane late, și să cureți bara laterală și fluxul de abonamente. Descrierile se extind când deschizi un videoclip. Când comentariile sunt ascunse, scrie `yt$comments` în switcher ca să le vezi timp de cinci minute, folosind titlul marcajului tău de YouTube în locul lui `yt`. Chatul live și reluările rămân ascunse. Toate comenzile YouTube sunt dezactivate implicit și se aplică și în timpul unei treceri temporare pe site, când sunt activate.
+
+Fila YouTube oferă și filtre pentru videoclipurile vizionate, canale și tipuri de videoclipuri, aspecte de grilă și listă, comenzi native pentru temă și player, modul teatru care centrează videoclipul pe negru cu doar bara de căutare deasupra, sunetul original, ajustări pentru canale și Shorts, și unelte ca să salvezi un cadru video sau transcrierea. YouTube oferă comenzi de player și metadate diferite pe dispozitive, limbi și variante de cont. Opțiunile folosesc comenzile și etichetele disponibile pe pagina curentă. Ca să restaurezi un canal, scoate-i calea din lista canalelor ascunse din setări.
+
+Mulțumiri pentru [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) și creatorului său, insin, care au inspirat aceste comenzi.
+
 ### Viteza media
 
 Fiecare video și audio se redă la viteza pe care o setezi sau la regula proprie a site-ului. <kbd>]</kbd> mai rapid, <kbd>[</kbd> mai lent, <kbd>\\</kbd> înapoi la 1×. Orice între 0,91× și 1,09× este doar 1×. Dacă schimbi viteza cu comenzile proprii ale site-ului, sobrio nu se atinge de ea pe pagina respectivă. Opțional, video și audio care încep să sune înainte să atingi pagina sunt oprite; cele fără sunet se redau.

@@ -371,6 +371,276 @@
   "youtubeTidyGuide": {
     "message": "Dọn dẹp thanh bên và mục Đăng ký"
   },
+  "youtubePrioritizeSubscriptions": {
+    "message": "Khôi phục mục Đăng ký trong menu chính"
+  },
+  "youtubeCleanFeeds": {
+    "message": "Ẩn đề xuất và bài đăng trong các bảng tin"
+  },
+  "youtubeHideAsk": {
+    "message": "Ẩn Hỏi YouTube"
+  },
+  "youtubeHideLive": {
+    "message": "Ẩn video phát trực tiếp"
+  },
+  "youtubeHideStreamed": {
+    "message": "Ẩn bản ghi các buổi phát trực tiếp"
+  },
+  "youtubeHideMixes": {
+    "message": "Ẩn danh sách phối"
+  },
+  "youtubeHidePlaylists": {
+    "message": "Ẩn danh sách phát"
+  },
+  "youtubeHideMovies": {
+    "message": "Ẩn phim và chương trình truyền hình"
+  },
+  "youtubeHideUpcoming": {
+    "message": "Ẩn video sắp phát"
+  },
+  "youtubeHideMembers": {
+    "message": "Ẩn video chỉ dành cho hội viên"
+  },
+  "youtubeHideCollaborations": {
+    "message": "Ẩn video cộng tác trong mục Đăng ký"
+  },
+  "youtubeHideLowViews": {
+    "message": "Ẩn video liên quan có dưới 1.000 lượt xem"
+  },
+  "youtubeHideDubbed": {
+    "message": "Ẩn video được đánh dấu là tự động lồng tiếng"
+  },
+  "youtubeWatchedPercent": {
+    "message": "Ẩn video đã xem đến tỷ lệ này"
+  },
+  "youtubeHideDismissed": {
+    "message": "Xóa video được đánh dấu là Không quan tâm"
+  },
+  "youtubeHideChannels": {
+    "message": "Hiện điều khiển để ẩn hoặc khôi phục kênh"
+  },
+  "youtubeHiddenChannels": {
+    "message": "Đường dẫn kênh bị ẩn, mỗi dòng một đường dẫn"
+  },
+  "youtubeListHome": {
+    "message": "Dùng chế độ danh sách ở Trang chủ"
+  },
+  "youtubeListSubscriptions": {
+    "message": "Dùng chế độ danh sách trong mục Đăng ký"
+  },
+  "youtubeGridColumns": {
+    "message": "Số video mỗi hàng"
+  },
+  "youtubeShortsColumns": {
+    "message": "Số Shorts mỗi hàng"
+  },
+  "youtubeMobileGrid": {
+    "message": "Dùng dạng lưới trong mục Đăng ký và tìm kiếm trên di động"
+  },
+  "youtubeSmallSearch": {
+    "message": "Dùng hình thu nhỏ nhỏ hơn trong kết quả tìm kiếm"
+  },
+  "youtubeHidePlaceholders": {
+    "message": "Ẩn ô trống trong lưới"
+  },
+  "youtubeHideBadges": {
+    "message": "Ẩn nhãn trên hình thu nhỏ"
+  },
+  "youtubeHideCategories": {
+    "message": "Ẩn danh mục ở Trang chủ"
+  },
+  "youtubeHideViewsIcon": {
+    "message": "Ẩn biểu tượng lượt xem"
+  },
+  "youtubeSeparateViews": {
+    "message": "Hiện lượt xem trên một dòng riêng"
+  },
+  "youtubeHideVoice": {
+    "message": "Ẩn tìm kiếm bằng giọng nói"
+  },
+  "youtubeHideNotifications": {
+    "message": "Ẩn thông báo"
+  },
+  "youtubeNativeTheme": {
+    "message": "Giao diện YouTube"
+  },
+  "youtubeHideAiSummary": {
+    "message": "Ẩn phần tóm tắt bằng AI"
+  },
+  "youtubeHideAiChapters": {
+    "message": "Ẩn chương được tạo tự động khi nhận diện được"
+  },
+  "youtubeHideGifs": {
+    "message": "Ẩn ảnh động trong bình luận"
+  },
+  "youtubeHideInfo": {
+    "message": "Ẩn bảng thông tin"
+  },
+  "youtubeQuietHover": {
+    "message": "Bỏ hiệu ứng di chuột theo giao diện"
+  },
+  "youtubeHideOpenApp": {
+    "message": "Ẩn liên kết mở ứng dụng di động"
+  },
+  "youtubeBackgroundPlayback": {
+    "message": "Tiếp tục phát khi ẩn thẻ di động"
+  },
+  "youtubeStopNext": {
+    "message": "Tắt tự động phát video tiếp theo"
+  },
+  "youtubeStableVolumeOff": {
+    "message": "Tắt âm lượng ổn định"
+  },
+  "youtubeAmbientOff": {
+    "message": "Tắt chế độ ánh sáng xung quanh"
+  },
+  "youtubeOriginalAudio": {
+    "message": "Ưu tiên bản âm thanh gốc"
+  },
+  "youtubeHideNext": {
+    "message": "Ẩn nút Tiếp theo"
+  },
+  "youtubeHideWatermark": {
+    "message": "Ẩn hình mờ của kênh"
+  },
+  "youtubeTrimMetadata": {
+    "message": "Chỉ hiện thông tin video cần thiết"
+  },
+  "youtubeTheater": {
+    "message": "Mở video ở chế độ rạp phim, căn giữa trên nền đen và chỉ có thanh tìm kiếm"
+  },
+  "youtubeWideTheater": {
+    "message": "Mở rộng toàn cửa sổ ở chế độ rạp phim"
+  },
+  "youtubeTheaterHeader": {
+    "message": "Hiện tiêu đề chế độ rạp phim khi di chuột hoặc lấy tiêu điểm"
+  },
+  "youtubeCompactTheater": {
+    "message": "Dùng điều khiển rạp phim nhỏ gọn hơn"
+  },
+  "youtubeRestoreWatch": {
+    "message": "Giữ video liên quan bên cạnh trình phát"
+  },
+  "youtubeCollapseSidebar": {
+    "message": "Thu gọn thanh bên khi trống"
+  },
+  "youtubePlainProgress": {
+    "message": "Dùng thanh tiến trình liền màu"
+  },
+  "youtubeClassicControls": {
+    "message": "Dùng điều khiển trình phát gọn hơn"
+  },
+  "youtubeFullscreenControls": {
+    "message": "Ẩn điều khiển toàn màn hình bổ sung"
+  },
+  "youtubeFullscreenMore": {
+    "message": "Ẩn mục Xem thêm ở chế độ toàn màn hình"
+  },
+  "youtubeRestoreMini": {
+    "message": "Hiện nút trình phát thu nhỏ"
+  },
+  "youtubeCornerFullscreen": {
+    "message": "Dùng góc trình phát để bật toàn màn hình"
+  },
+  "youtubeCompactPlay": {
+    "message": "Dùng nút Phát nhỏ gọn"
+  },
+  "youtubeControlsBackdrop": {
+    "message": "Làm tối nền điều khiển trình phát"
+  },
+  "youtubeFullscreenTitle": {
+    "message": "Ẩn tiêu đề ở chế độ toàn màn hình"
+  },
+  "youtubeFullscreenLikes": {
+    "message": "Ẩn nút thích và không thích ở chế độ toàn màn hình"
+  },
+  "youtubeFullscreenActions": {
+    "message": "Ẩn menu thao tác ở chế độ toàn màn hình"
+  },
+  "youtubeHideJumpAhead": {
+    "message": "Ẩn nút Tua tới"
+  },
+  "youtubeNoNumberSeek": {
+    "message": "Tắt tua bằng các phím số"
+  },
+  "youtubeHideInterruptions": {
+    "message": "Ẩn thông báo gián đoạn phát lại"
+  },
+  "youtubeContinuePlayback": {
+    "message": "Đóng lời nhắc không hoạt động và tiếp tục phát"
+  },
+  "youtubeFullscreenChat": {
+    "message": "Chỉ ẩn trò chuyện ở chế độ toàn màn hình"
+  },
+  "youtubeSnapshot": {
+    "message": "Hiện nút lưu khung hình video"
+  },
+  "youtubeTranscript": {
+    "message": "Hiện nút lưu bản chép lời"
+  },
+  "youtubeSaveFrame": {
+    "message": "Lưu khung hình"
+  },
+  "youtubeSaveTranscript": {
+    "message": "Lưu bản chép lời"
+  },
+  "youtubeSaveUnavailable": {
+    "message": "Không có tài nguyên video này."
+  },
+  "youtubeHideChannelBanner": {
+    "message": "Ẩn biểu ngữ kênh"
+  },
+  "youtubeChannelVideos": {
+    "message": "Mở kênh ở thẻ Video"
+  },
+  "youtubeWideChannel": {
+    "message": "Dùng toàn bộ chiều rộng trên trang kênh"
+  },
+  "youtubePauseChannelTrailer": {
+    "message": "Tạm dừng đoạn giới thiệu kênh"
+  },
+  "youtubeShortsActions": {
+    "message": "Ẩn các thao tác được đề xuất trong Shorts"
+  },
+  "youtubeShortsRelated": {
+    "message": "Ẩn Shorts liên quan từ cùng kênh"
+  },
+  "youtubeShortsMusic": {
+    "message": "Ẩn liên kết nhạc trong Shorts"
+  },
+  "youtubeShortsNoLoop": {
+    "message": "Tắt phát lặp trong Shorts"
+  },
+  "youtubeShortsHover": {
+    "message": "Hiện chi tiết Shorts khi di chuột hoặc lấy tiêu điểm"
+  },
+  "youtubeShortsRemix": {
+    "message": "Ẩn Remix trong Shorts"
+  },
+  "youtubeEmbedShare": {
+    "message": "Ẩn nút Chia sẻ trong trình phát nhúng"
+  },
+  "youtubeEmbedPause": {
+    "message": "Ẩn đề xuất khi video nhúng bị tạm dừng"
+  },
+  "youtubeGroupFeeds": {
+    "message": "Danh sách video"
+  },
+  "youtubeGroupNavigation": {
+    "message": "Điều hướng và giao diện"
+  },
+  "youtubeGroupWatch": {
+    "message": "Trang video"
+  },
+  "youtubeGroupPlayer": {
+    "message": "Điều khiển trình phát"
+  },
+  "youtubeGroupMobile": {
+    "message": "Trình phát di động và nhúng"
+  },
+  "youtubeHideChannel": {
+    "message": "Ẩn kênh"
+  },
   "tab_stats": {
     "message": "Thống kê"
   },

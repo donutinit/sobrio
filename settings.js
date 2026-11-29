@@ -27,9 +27,29 @@
     speed: { enabled: true, speed: 1, step: 0.1, shortcuts: true, rules: [] },
     media: { pauseAutoplay: false },
     youtube: {
+      cleanFeeds: false, hideAsk: false, hideLive: false, hideStreamed: false, hideMixes: false,
+      hidePlaylists: false, hideMovies: false, hideUpcoming: false, hideMembers: false,
+      hideCollaborations: false, hideLowViews: false, hideDubbed: false, watchedPercent: 0,
+      hideDismissed: false, hideChannels: false, hiddenChannels: [], limitFeeds: false, listHome: false,
+      listSubscriptions: false, gridColumns: 0, smallSearch: false, hidePlaceholders: false,
       hideShorts: false, watchShorts: false, fullTitles: false, subscriptionsLogo: false,
-      hideMerch: false, hideHome: false, hideRelated: false, hideEndScreen: false,
-      cleanSearch: false, hidePrompts: false, pausePreviews: false, limitFeeds: false, tidyGuide: false,
+      hideHome: false, tidyGuide: false, prioritizeSubscriptions: false, hideCategories: false,
+      hideBadges: false, hideViewsIcon: false, separateViews: false, hideVoice: false,
+      hideNotifications: false, nativeTheme: "auto", quietHover: false, hideChannelBanner: false,
+      channelVideos: false, wideChannel: false, pauseChannelTrailer: false, hideMerch: false,
+      hideRelated: false, hideEndScreen: false, cleanSearch: false, hidePrompts: false,
+      hideAiSummary: false, hideAiChapters: false, hideGifs: false, hideInfo: false, trimMetadata: false,
+      restoreWatch: false, collapseSidebar: false, fullscreenChat: false, snapshot: false,
+      transcript: false, pausePreviews: false, stopNext: false, stableVolumeOff: false,
+      ambientOff: false, originalAudio: false, hideNext: false, hideWatermark: false, theater: false,
+      wideTheater: false, theaterHeader: false, compactTheater: false, plainProgress: false,
+      classicControls: false, fullscreenControls: false, fullscreenMore: false, restoreMini: false,
+      cornerFullscreen: false, compactPlay: false, controlsBackdrop: false, fullscreenTitle: false,
+      fullscreenLikes: false, fullscreenActions: false, hideJumpAhead: false, noNumberSeek: false,
+      hideInterruptions: false, continuePlayback: false, shortsActions: false, shortsRelated: false,
+      shortsMusic: false, shortsNoLoop: false, shortsColumns: 0, shortsHover: false, shortsRemix: false,
+      mobileGrid: false, hideOpenApp: false, backgroundPlayback: false, embedShare: false,
+      embedPause: false,
     },
     exceptions: { local: true },
     shortcuts: [],
@@ -87,7 +107,14 @@
     },
     speed: { enabled: bool, speed: range(0.25, 4), step: oneOf(0.05, 0.1, 0.25), shortcuts: bool, rules: Array.isArray },
     media: { pauseAutoplay: bool },
-    youtube: Object.fromEntries(Object.keys(DEFAULTS.youtube).map((key) => [key, bool])),
+    youtube: {
+      ...Object.fromEntries(Object.keys(DEFAULTS.youtube).map((key) => [key, bool])),
+      gridColumns: (value) => Number.isInteger(value) && value >= 0 && value !== 1 && value <= 8,
+      shortsColumns: (value) => Number.isInteger(value) && value >= 0 && value !== 1 && value <= 12,
+      watchedPercent: oneOf(0, 25, 50, 75, 90, 100),
+      hiddenChannels: Array.isArray,
+      nativeTheme: oneOf('auto', 'dark', 'light'),
+    },
     exceptions: { local: bool },
     shortcuts: Array.isArray,
   };
@@ -154,6 +181,9 @@
     settings.switcher.customEngines = mergeEngines(settings.switcher.customEngines);
     const engineIds = [...Object.keys(DEFAULTS.switcher.engines), ...settings.switcher.customEngines.map((e) => e.id)];
     if (!engineIds.includes(settings.switcher.defaultEngine)) settings.switcher.defaultEngine = 'google';
+    settings.youtube.hiddenChannels = [...new Set(settings.youtube.hiddenChannels.slice(0, 2000)
+      .filter((path) => typeof path === 'string' && path.length <= 250 && /^\/(?:@[^/?#\s]+|(?:channel|c|user)\/[^/?#\s]+)$/u.test(path))
+      .map((path) => path.startsWith('/@') ? path.toLowerCase() : path))].slice(0, 500);
     settings.newtab.name = settings.newtab.name.slice(0, 40);
     // The switcher's commands: one word each, lower case, and no two alike (else the defaults).
     const names = settings.switcher.commandNames;

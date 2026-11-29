@@ -798,5 +798,275 @@
   },
   "youtubeTidyGuide": {
     "message": "Limpiar la barra lateral y Suscripciones"
+  },
+  "youtubePrioritizeSubscriptions": {
+    "message": "Restaurar Suscripciones en el menú principal"
+  },
+  "youtubeCleanFeeds": {
+    "message": "Ocultar sugerencias y publicaciones en los feeds"
+  },
+  "youtubeHideAsk": {
+    "message": "Ocultar Pregunta a YouTube"
+  },
+  "youtubeHideLive": {
+    "message": "Ocultar videos en vivo"
+  },
+  "youtubeHideStreamed": {
+    "message": "Ocultar grabaciones de transmisiones en vivo"
+  },
+  "youtubeHideMixes": {
+    "message": "Ocultar mezclas"
+  },
+  "youtubeHidePlaylists": {
+    "message": "Ocultar playlists"
+  },
+  "youtubeHideMovies": {
+    "message": "Ocultar películas y series"
+  },
+  "youtubeHideUpcoming": {
+    "message": "Ocultar próximos videos"
+  },
+  "youtubeHideMembers": {
+    "message": "Ocultar videos exclusivos para miembros"
+  },
+  "youtubeHideCollaborations": {
+    "message": "Ocultar colaboraciones en Suscripciones"
+  },
+  "youtubeHideLowViews": {
+    "message": "Ocultar videos relacionados con menos de 1,000 vistas"
+  },
+  "youtubeHideDubbed": {
+    "message": "Ocultar videos marcados como doblados automáticamente"
+  },
+  "youtubeWatchedPercent": {
+    "message": "Ocultar videos vistos hasta este porcentaje"
+  },
+  "youtubeHideDismissed": {
+    "message": "Quitar videos marcados como No me interesa"
+  },
+  "youtubeHideChannels": {
+    "message": "Mostrar controles para ocultar o restaurar canales"
+  },
+  "youtubeHiddenChannels": {
+    "message": "Rutas de canales ocultos, una por línea"
+  },
+  "youtubeListHome": {
+    "message": "Usar vista de lista en Inicio"
+  },
+  "youtubeListSubscriptions": {
+    "message": "Usar vista de lista en Suscripciones"
+  },
+  "youtubeGridColumns": {
+    "message": "Videos por fila"
+  },
+  "youtubeShortsColumns": {
+    "message": "Shorts por fila"
+  },
+  "youtubeMobileGrid": {
+    "message": "Usar cuadrícula en Suscripciones y búsquedas en móviles"
+  },
+  "youtubeSmallSearch": {
+    "message": "Usar miniaturas más pequeñas en las búsquedas"
+  },
+  "youtubeHidePlaceholders": {
+    "message": "Ocultar espacios vacíos de la cuadrícula"
+  },
+  "youtubeHideBadges": {
+    "message": "Ocultar distintivos de las miniaturas"
+  },
+  "youtubeHideCategories": {
+    "message": "Ocultar categorías en Inicio"
+  },
+  "youtubeHideViewsIcon": {
+    "message": "Ocultar el ícono de vistas"
+  },
+  "youtubeSeparateViews": {
+    "message": "Mostrar las vistas en una línea aparte"
+  },
+  "youtubeHideVoice": {
+    "message": "Ocultar la búsqueda por voz"
+  },
+  "youtubeHideNotifications": {
+    "message": "Ocultar notificaciones"
+  },
+  "youtubeNativeTheme": {
+    "message": "Apariencia de YouTube"
+  },
+  "youtubeHideAiSummary": {
+    "message": "Ocultar resúmenes de IA"
+  },
+  "youtubeHideAiChapters": {
+    "message": "Ocultar capítulos generados automáticamente cuando se identifiquen"
+  },
+  "youtubeHideGifs": {
+    "message": "Ocultar imágenes animadas en los comentarios"
+  },
+  "youtubeHideInfo": {
+    "message": "Ocultar paneles de información"
+  },
+  "youtubeQuietHover": {
+    "message": "Quitar efectos temáticos al pasar el cursor"
+  },
+  "youtubeHideOpenApp": {
+    "message": "Ocultar enlaces para abrir la app móvil"
+  },
+  "youtubeBackgroundPlayback": {
+    "message": "Seguir reproduciendo cuando la pestaña móvil esté oculta"
+  },
+  "youtubeStopNext": {
+    "message": "Desactivar la reproducción automática del siguiente video"
+  },
+  "youtubeStableVolumeOff": {
+    "message": "Desactivar el volumen estable"
+  },
+  "youtubeAmbientOff": {
+    "message": "Desactivar el modo ambiente"
+  },
+  "youtubeOriginalAudio": {
+    "message": "Preferir la pista de audio original"
+  },
+  "youtubeHideNext": {
+    "message": "Ocultar el botón Siguiente"
+  },
+  "youtubeHideWatermark": {
+    "message": "Ocultar la marca de agua del canal"
+  },
+  "youtubeTrimMetadata": {
+    "message": "Mostrar solo los detalles esenciales del video"
+  },
+  "youtubeTheater": {
+    "message": "Abrir videos en modo cine, centrados sobre negro y solo con la barra de búsqueda"
+  },
+  "youtubeWideTheater": {
+    "message": "Ocupar toda la ventana en modo cine"
+  },
+  "youtubeTheaterHeader": {
+    "message": "Mostrar el encabezado del modo cine al pasar el cursor o enfocar"
+  },
+  "youtubeCompactTheater": {
+    "message": "Usar controles más pequeños en modo cine"
+  },
+  "youtubeRestoreWatch": {
+    "message": "Mantener los videos relacionados junto al reproductor"
+  },
+  "youtubeCollapseSidebar": {
+    "message": "Contraer la barra lateral cuando esté vacía"
+  },
+  "youtubePlainProgress": {
+    "message": "Usar una barra de progreso sólida"
+  },
+  "youtubeClassicControls": {
+    "message": "Usar controles compactos del reproductor"
+  },
+  "youtubeFullscreenControls": {
+    "message": "Ocultar controles adicionales en pantalla completa"
+  },
+  "youtubeFullscreenMore": {
+    "message": "Ocultar Más videos en pantalla completa"
+  },
+  "youtubeRestoreMini": {
+    "message": "Mostrar el botón del minirreproductor"
+  },
+  "youtubeCornerFullscreen": {
+    "message": "Usar la esquina del reproductor para pantalla completa"
+  },
+  "youtubeCompactPlay": {
+    "message": "Usar un botón Reproducir compacto"
+  },
+  "youtubeControlsBackdrop": {
+    "message": "Oscurecer el fondo de los controles del reproductor"
+  },
+  "youtubeFullscreenTitle": {
+    "message": "Ocultar el título en pantalla completa"
+  },
+  "youtubeFullscreenLikes": {
+    "message": "Ocultar los controles de Me gusta y No me gusta en pantalla completa"
+  },
+  "youtubeFullscreenActions": {
+    "message": "Ocultar el menú de acciones en pantalla completa"
+  },
+  "youtubeHideJumpAhead": {
+    "message": "Ocultar el botón Saltar adelante"
+  },
+  "youtubeNoNumberSeek": {
+    "message": "Desactivar la búsqueda con las teclas numéricas"
+  },
+  "youtubeHideInterruptions": {
+    "message": "Ocultar el aviso de interrupciones de reproducción"
+  },
+  "youtubeContinuePlayback": {
+    "message": "Cerrar el aviso de inactividad y continuar"
+  },
+  "youtubeFullscreenChat": {
+    "message": "Ocultar el chat solo en pantalla completa"
+  },
+  "youtubeSnapshot": {
+    "message": "Mostrar un botón para guardar un fotograma del video"
+  },
+  "youtubeTranscript": {
+    "message": "Mostrar un botón para guardar la transcripción"
+  },
+  "youtubeSaveFrame": {
+    "message": "Guardar fotograma"
+  },
+  "youtubeSaveTranscript": {
+    "message": "Guardar transcripción"
+  },
+  "youtubeSaveUnavailable": {
+    "message": "Este recurso de video no está disponible."
+  },
+  "youtubeHideChannelBanner": {
+    "message": "Ocultar banners de canales"
+  },
+  "youtubeChannelVideos": {
+    "message": "Abrir los canales en la pestaña Videos"
+  },
+  "youtubeWideChannel": {
+    "message": "Usar todo el ancho en los canales"
+  },
+  "youtubePauseChannelTrailer": {
+    "message": "Pausar los avances de los canales"
+  },
+  "youtubeShortsActions": {
+    "message": "Ocultar acciones sugeridas en Shorts"
+  },
+  "youtubeShortsRelated": {
+    "message": "Ocultar el Short relacionado del mismo canal"
+  },
+  "youtubeShortsMusic": {
+    "message": "Ocultar enlaces a música en Shorts"
+  },
+  "youtubeShortsNoLoop": {
+    "message": "Desactivar la repetición en Shorts"
+  },
+  "youtubeShortsHover": {
+    "message": "Mostrar detalles de Shorts al pasar el cursor o enfocar"
+  },
+  "youtubeShortsRemix": {
+    "message": "Ocultar Remix en Shorts"
+  },
+  "youtubeEmbedShare": {
+    "message": "Ocultar Compartir en reproductores incrustados"
+  },
+  "youtubeEmbedPause": {
+    "message": "Ocultar sugerencias cuando se pausen videos incrustados"
+  },
+  "youtubeGroupFeeds": {
+    "message": "Listas de videos"
+  },
+  "youtubeGroupNavigation": {
+    "message": "Navegación y apariencia"
+  },
+  "youtubeGroupWatch": {
+    "message": "Página del video"
+  },
+  "youtubeGroupPlayer": {
+    "message": "Controles del reproductor"
+  },
+  "youtubeGroupMobile": {
+    "message": "Reproductores móviles e incrustados"
+  },
+  "youtubeHideChannel": {
+    "message": "Ocultar canal"
   }
 }

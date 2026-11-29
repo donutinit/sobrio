@@ -85,6 +85,14 @@ Datum a čas, pečlivě sestavené, a switcher pod nimi. Šest rozložení: klas
 
 Prohlížeče drží zaměření v adresním řádku na nové kartě a žádné rozšíření ho odtud nemůže převzít. Aby bylo možné hned psát do switcheru, karta se nahradí novou na stejném místě, která začíná se zaměřenou stránkou; adresní řádek pak ukáže adresu stránky místo prázdna. V kartě kontejneru Firefoxu zůstává, jak je. Chcete-li zachovat způsob prohlížeče, vypněte *Převzít zaměření z adresního řádku*.
 
+### Tišší YouTube
+
+V Nastavení › YouTube můžete skrýt Shorts, otevírat sdílená Shorts v běžném přehrávači, zobrazovat celé názvy videí a nastavit, aby logo otevíralo Odběry. Samostatné přepínače skrývají nákupy, související videa, závěrečné obrazovky a karty, další doporučení ve hledání, komentáře a chat a náhledy videí na stránce. Když zapnete Skrýt domovskou stránku, YouTube se po otevření rovnou ukáže na Odběrech. Tlačítko Domů otevře celý kanál. Když je zapnuté Skrýt Shorts, feed Shorts otevře Odběry. Chcete-li sledovat jednotlivý Short z přímého odkazu, zapněte i možnost běžného přehrávače. Domovskou stránku a Odběry můžete omezit na 16 viditelných videí ve čtyřsloupcové mřížce na širokých obrazovkách a uklidit postranní panel a feed odběrů. Popisy se rozbalí, když otevřete video. Když jsou komentáře skryté, napište do switcheru `yt$comments`, aby se zobrazily na pět minut; místo `yt` použijte název své záložky na YouTube. Živý chat a reprízy zůstávají skryté. Všechna ovládání YouTube jsou ve výchozím stavu vypnutá a platí i během dočasného průchodu webem, když je zapnutý.
+
+Karta YouTube nabízí také filtry pro zhlédnutá videa, kanály a typy videí, mřížkové a seznamové zobrazení, vlastní vzhled a ovládání přehrávače podle YouTube, režim kina, který vycentruje video na černém pozadí jen s vyhledávacím panelem nad ním, původní zvukovou stopu, úpravy kanálů a Shorts a nástroje pro uložení snímku videa nebo přepisu. YouTube nabízí v různých zařízeních, jazycích a účtech jiná ovládání přehrávače a jiné údaje. Možnosti používají ovládací prvky a popisky dostupné na aktuální stránce. Kanál obnovíte tak, že jeho cestu odeberete ze seznamu skrytých kanálů v nastavení.
+
+Díky [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) a jeho autor insin za inspiraci těmito ovládacími prvky.
+
 ### Rychlost médií
 
 Každé video a zvuk se přehrává rychlostí, kterou nastavíte, nebo podle pravidla daného webu. <kbd>]</kbd> rychleji, <kbd>[</kbd> pomaleji, <kbd>\\</kbd> zpět na 1×. Cokoli od 0,91× do 1,09× je prostě 1×. Pokud rychlost změníte ovládacími prvky webu, sobrio na té stránce nezasahuje. Volitelně se pozastaví video a zvuk, které začnou hrát dřív, než se stránky dotknete; ztlumené se přehrávají dál. V Nastavení › Média můžete odesílat kliknuté magnet odkazy na svůj server qBittorrent přes HTTPS. Klíč API se neukládá do záloh.

@@ -33,3 +33,38 @@ test('only Shorts with a video ID on a YouTube URL are redirected', () => {
     assert.equal(watchUrl(new URL(address)), null);
   }
 });
+
+test('YouTube feed controls use video metadata and distinguish Mixes from playlists', () => {
+  const { whyHidden, smallViewCount, channelPath } = require('../youtube-tools.js');
+  const settings = mergeSettings({ youtube: {
+    hideMixes: true, hideCollaborations: true, watchedPercent: 75, hiddenChannels: ['/@Example', '/channel/UC-AbC'],
+  } }).youtube;
+  assert.equal(whyHidden(settings, { list: 'RD42', metadata: '' }), true);
+  assert.equal(whyHidden(settings, { list: 'PL42', metadata: '' }), false);
+  assert.equal(whyHidden(settings, { metadata: 'Colaboración', subscriptions: true }), true);
+  assert.equal(whyHidden(settings, { metadata: 'Colaboración', subscriptions: false }), false);
+  assert.equal(whyHidden(settings, { progress: 74, metadata: '' }), false);
+  assert.equal(whyHidden(settings, { progress: 75, metadata: '' }), true);
+  assert.equal(whyHidden(settings, { channel: channelPath('https://m.youtube.com/@EXAMPLE/videos'), metadata: '' }), true);
+  assert.equal(channelPath('https://www.youtube.com/channel/UC-AbC/videos'), '/channel/UC-AbC');
+  assert.equal(channelPath('https://youtube.com.example/@example'), '');
+  assert.equal(smallViewCount('999 vistas'), true);
+  assert.equal(smallViewCount('1,000 views'), false);
+});
+
+test('embed styling is isolated from watch, navigation and feed styling', () => {
+  const ui = require('../youtube-ui.js');
+  const settings = mergeSettings({ youtube: { embedShare: true, hideNotifications: true, gridColumns: 5 } }).youtube;
+  assert.match(ui.stylesheet(settings, true), /ytp-share-button/);
+  assert.doesNotMatch(ui.stylesheet(settings, true), /notification|items-per-row/);
+  assert.match(ui.stylesheet(settings), /--ytd-rich-grid-items-per-row: 5/);
+  assert.doesNotMatch(ui.stylesheet(settings), /ytp-share-button/);
+});
+
+test('theater mode leaves only the video over black and the search bar', () => {
+  const ui = require('../youtube-ui.js');
+  const css = ui.stylesheet(mergeSettings({ youtube: { theater: true } }).youtube);
+  assert.match(css, /ytd-watch-flexy\[theater\]:not\(\[fullscreen\]\) #columns \{ display: none/);
+  assert.match(css, /ytd-masthead :is\(#start, #end\) \{ visibility: hidden/);
+  assert.doesNotMatch(ui.stylesheet(mergeSettings({}).youtube), /theater/);
+});

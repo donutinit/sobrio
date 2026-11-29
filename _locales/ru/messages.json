@@ -798,5 +798,275 @@
   },
   "youtubeTidyGuide": {
     "message": "Привести в порядок боковую панель и раздел «Подписки»"
+  },
+  "youtubePrioritizeSubscriptions": {
+    "message": "Вернуть «Подписки» в главное меню"
+  },
+  "youtubeCleanFeeds": {
+    "message": "Скрыть рекомендации и публикации в лентах"
+  },
+  "youtubeHideAsk": {
+    "message": "Скрыть Ask YouTube"
+  },
+  "youtubeHideLive": {
+    "message": "Скрыть трансляции"
+  },
+  "youtubeHideStreamed": {
+    "message": "Скрыть записи трансляций"
+  },
+  "youtubeHideMixes": {
+    "message": "Скрыть миксы"
+  },
+  "youtubeHidePlaylists": {
+    "message": "Скрыть плейлисты"
+  },
+  "youtubeHideMovies": {
+    "message": "Скрыть фильмы и сериалы"
+  },
+  "youtubeHideUpcoming": {
+    "message": "Скрыть будущие видео"
+  },
+  "youtubeHideMembers": {
+    "message": "Скрыть видео только для участников"
+  },
+  "youtubeHideCollaborations": {
+    "message": "Скрыть совместные видео в подписках"
+  },
+  "youtubeHideLowViews": {
+    "message": "Скрыть похожие видео с числом просмотров меньше 1000"
+  },
+  "youtubeHideDubbed": {
+    "message": "Скрыть видео с пометкой об автоматическом дубляже"
+  },
+  "youtubeWatchedPercent": {
+    "message": "Скрыть видео, просмотренные до этого процента"
+  },
+  "youtubeHideDismissed": {
+    "message": "Убирать видео с пометкой «Не интересует»"
+  },
+  "youtubeHideChannels": {
+    "message": "Показывать элементы управления для скрытия и восстановления каналов"
+  },
+  "youtubeHiddenChannels": {
+    "message": "Пути скрытых каналов, по одному в строке"
+  },
+  "youtubeListHome": {
+    "message": "Показывать главную страницу списком"
+  },
+  "youtubeListSubscriptions": {
+    "message": "Показывать подписки списком"
+  },
+  "youtubeGridColumns": {
+    "message": "Видео в строке"
+  },
+  "youtubeShortsColumns": {
+    "message": "Shorts в строке"
+  },
+  "youtubeMobileGrid": {
+    "message": "Использовать сетку в подписках и поиске на мобильных устройствах"
+  },
+  "youtubeSmallSearch": {
+    "message": "Использовать миниатюры меньшего размера в поиске"
+  },
+  "youtubeHidePlaceholders": {
+    "message": "Скрыть пустые места в сетке"
+  },
+  "youtubeHideBadges": {
+    "message": "Скрыть значки на миниатюрах"
+  },
+  "youtubeHideCategories": {
+    "message": "Скрыть категории на главной странице"
+  },
+  "youtubeHideViewsIcon": {
+    "message": "Скрыть значок просмотров"
+  },
+  "youtubeSeparateViews": {
+    "message": "Показывать число просмотров отдельной строкой"
+  },
+  "youtubeHideVoice": {
+    "message": "Скрыть голосовой поиск"
+  },
+  "youtubeHideNotifications": {
+    "message": "Скрыть уведомления"
+  },
+  "youtubeNativeTheme": {
+    "message": "Внешний вид YouTube"
+  },
+  "youtubeHideAiSummary": {
+    "message": "Скрыть сводки ИИ"
+  },
+  "youtubeHideAiChapters": {
+    "message": "Скрывать автоматически созданные главы, когда они распознаны"
+  },
+  "youtubeHideGifs": {
+    "message": "Скрыть анимированные изображения в комментариях"
+  },
+  "youtubeHideInfo": {
+    "message": "Скрыть информационные панели"
+  },
+  "youtubeQuietHover": {
+    "message": "Убрать тематические эффекты при наведении"
+  },
+  "youtubeHideOpenApp": {
+    "message": "Скрыть ссылки для открытия мобильного приложения"
+  },
+  "youtubeBackgroundPlayback": {
+    "message": "Продолжать воспроизведение, когда мобильная вкладка скрыта"
+  },
+  "youtubeStopNext": {
+    "message": "Отключить автовоспроизведение следующего видео"
+  },
+  "youtubeStableVolumeOff": {
+    "message": "Отключить выравнивание громкости"
+  },
+  "youtubeAmbientOff": {
+    "message": "Отключить режим окружающего освещения"
+  },
+  "youtubeOriginalAudio": {
+    "message": "Предпочитать исходную аудиодорожку"
+  },
+  "youtubeHideNext": {
+    "message": "Скрыть кнопку «Далее»"
+  },
+  "youtubeHideWatermark": {
+    "message": "Скрыть водяной знак канала"
+  },
+  "youtubeTrimMetadata": {
+    "message": "Показывать только важные сведения о видео"
+  },
+  "youtubeTheater": {
+    "message": "Открывать видео в режиме кинотеатра: по центру, на чёрном, только с панелью поиска"
+  },
+  "youtubeWideTheater": {
+    "message": "Растягивать режим кинотеатра на всё окно"
+  },
+  "youtubeTheaterHeader": {
+    "message": "Показывать заголовок режима кинотеатра при наведении или фокусе"
+  },
+  "youtubeCompactTheater": {
+    "message": "Использовать уменьшенные элементы управления в режиме кинотеатра"
+  },
+  "youtubeRestoreWatch": {
+    "message": "Показывать похожие видео рядом с плеером"
+  },
+  "youtubeCollapseSidebar": {
+    "message": "Сворачивать пустую боковую панель"
+  },
+  "youtubePlainProgress": {
+    "message": "Использовать сплошную полосу воспроизведения"
+  },
+  "youtubeClassicControls": {
+    "message": "Использовать компактные элементы управления плеером"
+  },
+  "youtubeFullscreenControls": {
+    "message": "Скрыть дополнительные элементы управления в полноэкранном режиме"
+  },
+  "youtubeFullscreenMore": {
+    "message": "Скрыть раздел «Другие видео» в полноэкранном режиме"
+  },
+  "youtubeRestoreMini": {
+    "message": "Показывать кнопку миниплеера"
+  },
+  "youtubeCornerFullscreen": {
+    "message": "Использовать угол плеера для перехода в полноэкранный режим"
+  },
+  "youtubeCompactPlay": {
+    "message": "Использовать компактную кнопку воспроизведения"
+  },
+  "youtubeControlsBackdrop": {
+    "message": "Затемнить фон элементов управления плеером"
+  },
+  "youtubeFullscreenTitle": {
+    "message": "Скрыть заголовок в полноэкранном режиме"
+  },
+  "youtubeFullscreenLikes": {
+    "message": "Скрыть кнопки оценки в полноэкранном режиме"
+  },
+  "youtubeFullscreenActions": {
+    "message": "Скрыть меню действий в полноэкранном режиме"
+  },
+  "youtubeHideJumpAhead": {
+    "message": "Скрыть кнопку перехода вперёд"
+  },
+  "youtubeNoNumberSeek": {
+    "message": "Отключить перемотку цифровыми клавишами"
+  },
+  "youtubeHideInterruptions": {
+    "message": "Скрыть сообщение о прерывании воспроизведения"
+  },
+  "youtubeContinuePlayback": {
+    "message": "Закрывать запрос о бездействии и продолжать воспроизведение"
+  },
+  "youtubeFullscreenChat": {
+    "message": "Скрывать чат только в полноэкранном режиме"
+  },
+  "youtubeSnapshot": {
+    "message": "Показывать кнопку сохранения кадра видео"
+  },
+  "youtubeTranscript": {
+    "message": "Показывать кнопку сохранения расшифровки"
+  },
+  "youtubeSaveFrame": {
+    "message": "Сохранить кадр"
+  },
+  "youtubeSaveTranscript": {
+    "message": "Сохранить расшифровку"
+  },
+  "youtubeSaveUnavailable": {
+    "message": "Этот видеоматериал недоступен."
+  },
+  "youtubeHideChannelBanner": {
+    "message": "Скрыть баннеры каналов"
+  },
+  "youtubeChannelVideos": {
+    "message": "Открывать вкладку «Видео» на страницах каналов"
+  },
+  "youtubeWideChannel": {
+    "message": "Использовать всю ширину страницы канала"
+  },
+  "youtubePauseChannelTrailer": {
+    "message": "Приостанавливать трейлеры каналов"
+  },
+  "youtubeShortsActions": {
+    "message": "Скрыть предлагаемые действия в Shorts"
+  },
+  "youtubeShortsRelated": {
+    "message": "Скрыть похожий Short с того же канала"
+  },
+  "youtubeShortsMusic": {
+    "message": "Скрыть ссылки на музыку в Shorts"
+  },
+  "youtubeShortsNoLoop": {
+    "message": "Отключить повтор Shorts"
+  },
+  "youtubeShortsHover": {
+    "message": "Показывать сведения о Shorts при наведении или фокусе"
+  },
+  "youtubeShortsRemix": {
+    "message": "Скрыть Remix в Shorts"
+  },
+  "youtubeEmbedShare": {
+    "message": "Скрыть кнопку «Поделиться» во встроенных плеерах"
+  },
+  "youtubeEmbedPause": {
+    "message": "Скрыть рекомендации, когда встроенные видео приостановлены"
+  },
+  "youtubeGroupFeeds": {
+    "message": "Списки видео"
+  },
+  "youtubeGroupNavigation": {
+    "message": "Навигация и внешний вид"
+  },
+  "youtubeGroupWatch": {
+    "message": "Страница видео"
+  },
+  "youtubeGroupPlayer": {
+    "message": "Элементы управления плеером"
+  },
+  "youtubeGroupMobile": {
+    "message": "Мобильные устройства и встроенные плееры"
+  },
+  "youtubeHideChannel": {
+    "message": "Скрыть канал"
   }
 }

@@ -85,6 +85,14 @@ Tarih ve saat, özenle düzenlenmiş; altlarında switcher. Altı düzen: klasik
 
 Tarayıcılar yeni bir sekmede odağı adres çubuğunda tutar ve hiçbir eklenti onu oradan alamaz. Switcher'a hemen yazabilmeniz için sekme, aynı yerde odaklanmış yeni bir sekmeyle değiştirilir; adres çubuğu da boş kalmak yerine sayfanın adresini gösterir. Firefox kapsayıcı sekmesinde bu olduğu gibi kalır. Tarayıcının kendi yolunu tercih ediyorsanız *Odağı adres çubuğundan al* seçeneğini kapatın.
 
+### Daha sakin bir YouTube
+
+Ayarlar › YouTube altında Shorts videolarını gizleyebilir, paylaşılan Shorts'ları normal oynatıcıda açabilir, video başlıklarının tamamını gösterebilir ve YouTube logosunun Abonelikler'i açmasını sağlayabilirsiniz. Ayrı anahtarlar alışveriş önerilerini, ilgili videoları, bitiş ekranlarını ve kartları, aramadaki ek önerileri, yorumları ve sohbeti, satır içi önizlemeleri gizler. *Ana sayfa akışını gizle* açıkken YouTube'u açtığınızda Abonelikler gelir. Ana Sayfa düğmesi yine tam akışı açar. *Shorts videolarını gizle* açıkken Shorts akışı Abonelikler'i açar. Tek bir Short'u doğrudan bağlantıdan izlemek için *Shorts videolarını normal oynatıcıda aç* seçeneğini de açın. Geniş ekranlarda Ana Sayfa ve Abonelikler'i dört sütunluk bir ızgarada en fazla 16 görünür videoyla sınırlayabilir, kenar çubuğunu ve abonelik akışını sadeleştirebilirsiniz. Bir videoyu açtığınızda açıklamalar genişler. Yorumlar gizliyken switcher'a `yt$comments` yazın (`yt` yerine YouTube yer iminizin başlığını kullanın): yorumlar beş dakika boyunca görünür. Canlı sohbet ve tekrarlar gizli kalır. YouTube denetimlerinin hepsi başlangıçta kapalıdır; açıldıklarında geçici bir site geçişinde de uygulanırlar.
+
+YouTube sekmesinde ayrıca izlenen videolar, kanallar ve video türleri için filtreler; ızgara ve liste görünümleri; YouTube'un kendi tema ve oynatıcı denetimleri; videoyu siyahın ortasında, üstünde yalnızca arama çubuğu olan sinema modu; orijinal ses; kanal ve Shorts ayarları; ayrıca bir video karesini veya transkripti kaydetme araçları bulunur. YouTube, cihazlara, dillere ve hesap türlerine göre farklı oynatıcı denetimleri ve bilgiler gösterir. Seçenekler, o an açık olan sayfadaki denetimleri ve etiketleri kullanır. Bir kanalı geri getirmek için ayarlardaki gizli kanal listesinden yolunu kaldırın.
+
+Bu denetimlere ilham verdikleri için [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) ve yaratıcısı insin'e teşekkür ederiz.
+
 ### Medya hızı
 
 Her video ve ses, ayarladığınız hızda ya da sitenin kendi kuralındaki hızda oynar. <kbd>]</kbd> hızlandırır, <kbd>[</kbd> yavaşlatır, <kbd>\\</kbd> 1×'e döndürür. 0,91× ile 1,09× arasındaki her hız 1× sayılır. Hızı sitenin kendi denetimleriyle değiştirirseniz sobrio o sayfada dokunmaz. İsteğe bağlı olarak, dokunmadan önce ses çalmaya başlayan video ve sesler duraklatılır; sessiz olanlar oynamaya devam eder.

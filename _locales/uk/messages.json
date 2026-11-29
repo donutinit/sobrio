@@ -798,5 +798,275 @@
   },
   "youtubeTidyGuide": {
     "message": "Упорядкувати бічну панель і Підписки"
+  },
+  "youtubePrioritizeSubscriptions": {
+    "message": "Повернути Підписки в головне меню"
+  },
+  "youtubeCleanFeeds": {
+    "message": "Приховати рекомендації й дописи у стрічках"
+  },
+  "youtubeHideAsk": {
+    "message": "Приховати «Запитайте YouTube»"
+  },
+  "youtubeHideLive": {
+    "message": "Приховати прямі трансляції"
+  },
+  "youtubeHideStreamed": {
+    "message": "Приховати записи прямих трансляцій"
+  },
+  "youtubeHideMixes": {
+    "message": "Приховати мікси"
+  },
+  "youtubeHidePlaylists": {
+    "message": "Приховати списки відтворення"
+  },
+  "youtubeHideMovies": {
+    "message": "Приховати фільми й телепередачі"
+  },
+  "youtubeHideUpcoming": {
+    "message": "Приховати майбутні відео"
+  },
+  "youtubeHideMembers": {
+    "message": "Приховати відео лише для учасників"
+  },
+  "youtubeHideCollaborations": {
+    "message": "Приховати спільні відео в Підписках"
+  },
+  "youtubeHideLowViews": {
+    "message": "Приховати схожі відео з менш ніж 1 000 переглядів"
+  },
+  "youtubeHideDubbed": {
+    "message": "Приховати відео з позначкою про автоматичний дубляж"
+  },
+  "youtubeWatchedPercent": {
+    "message": "Приховувати відео, переглянуті до цього відсотка"
+  },
+  "youtubeHideDismissed": {
+    "message": "Прибрати відео з позначкою «Не цікаво»"
+  },
+  "youtubeHideChannels": {
+    "message": "Показувати елементи керування для приховування й відновлення каналів"
+  },
+  "youtubeHiddenChannels": {
+    "message": "Шляхи прихованих каналів, по одному в рядку"
+  },
+  "youtubeListHome": {
+    "message": "Використовувати список на Головній"
+  },
+  "youtubeListSubscriptions": {
+    "message": "Використовувати список у Підписках"
+  },
+  "youtubeGridColumns": {
+    "message": "Відео в рядку"
+  },
+  "youtubeShortsColumns": {
+    "message": "Shorts у рядку"
+  },
+  "youtubeMobileGrid": {
+    "message": "Використовувати сітку в мобільних Підписках і пошуку"
+  },
+  "youtubeSmallSearch": {
+    "message": "Використовувати менші мініатюри в пошуку"
+  },
+  "youtubeHidePlaceholders": {
+    "message": "Приховувати порожні місця в сітці"
+  },
+  "youtubeHideBadges": {
+    "message": "Приховувати позначки на мініатюрах"
+  },
+  "youtubeHideCategories": {
+    "message": "Приховувати категорії на Головній"
+  },
+  "youtubeHideViewsIcon": {
+    "message": "Приховувати значок переглядів"
+  },
+  "youtubeSeparateViews": {
+    "message": "Показувати кількість переглядів окремим рядком"
+  },
+  "youtubeHideVoice": {
+    "message": "Приховувати голосовий пошук"
+  },
+  "youtubeHideNotifications": {
+    "message": "Приховувати сповіщення"
+  },
+  "youtubeNativeTheme": {
+    "message": "Вигляд YouTube"
+  },
+  "youtubeHideAiSummary": {
+    "message": "Приховувати підсумки від ШІ"
+  },
+  "youtubeHideAiChapters": {
+    "message": "Приховувати автоматично створені розділи, якщо їх розпізнано"
+  },
+  "youtubeHideGifs": {
+    "message": "Приховувати анімовані зображення в коментарях"
+  },
+  "youtubeHideInfo": {
+    "message": "Приховувати інформаційні панелі"
+  },
+  "youtubeQuietHover": {
+    "message": "Прибирати тематичні ефекти при наведенні"
+  },
+  "youtubeHideOpenApp": {
+    "message": "Приховувати посилання для відкриття мобільного застосунку"
+  },
+  "youtubeBackgroundPlayback": {
+    "message": "Продовжувати відтворення, коли мобільну вкладку приховано"
+  },
+  "youtubeStopNext": {
+    "message": "Вимкнути автовідтворення наступного відео"
+  },
+  "youtubeStableVolumeOff": {
+    "message": "Вимкнути стабільну гучність"
+  },
+  "youtubeAmbientOff": {
+    "message": "Вимкнути режим навколишнього освітлення"
+  },
+  "youtubeOriginalAudio": {
+    "message": "Надавати перевагу оригінальній аудіодоріжці"
+  },
+  "youtubeHideNext": {
+    "message": "Приховувати кнопку «Далі»"
+  },
+  "youtubeHideWatermark": {
+    "message": "Приховувати водяний знак каналу"
+  },
+  "youtubeTrimMetadata": {
+    "message": "Показувати лише основні відомості про відео"
+  },
+  "youtubeTheater": {
+    "message": "Відкривати відео в режимі кінотеатру: по центру на чорному, лише з панеллю пошуку"
+  },
+  "youtubeWideTheater": {
+    "message": "Розтягувати режим кінотеатру на все вікно"
+  },
+  "youtubeTheaterHeader": {
+    "message": "Показувати верхню панель кінотеатру при наведенні або фокусі"
+  },
+  "youtubeCompactTheater": {
+    "message": "Використовувати менші елементи керування в режимі кінотеатру"
+  },
+  "youtubeRestoreWatch": {
+    "message": "Залишати схожі відео поруч із програвачем"
+  },
+  "youtubeCollapseSidebar": {
+    "message": "Згортати порожню бічну панель"
+  },
+  "youtubePlainProgress": {
+    "message": "Використовувати суцільну смугу відтворення"
+  },
+  "youtubeClassicControls": {
+    "message": "Використовувати компактні елементи керування програвачем"
+  },
+  "youtubeFullscreenControls": {
+    "message": "Приховувати додаткові елементи керування в повноекранному режимі"
+  },
+  "youtubeFullscreenMore": {
+    "message": "Приховувати «Більше відео» в повноекранному режимі"
+  },
+  "youtubeRestoreMini": {
+    "message": "Показувати кнопку мініпрогравача"
+  },
+  "youtubeCornerFullscreen": {
+    "message": "Використовувати кут програвача для повноекранного режиму"
+  },
+  "youtubeCompactPlay": {
+    "message": "Використовувати компактну кнопку відтворення"
+  },
+  "youtubeControlsBackdrop": {
+    "message": "Затемнювати тло елементів керування програвачем"
+  },
+  "youtubeFullscreenTitle": {
+    "message": "Приховувати назву в повноекранному режимі"
+  },
+  "youtubeFullscreenLikes": {
+    "message": "Приховувати кнопки оцінки в повноекранному режимі"
+  },
+  "youtubeFullscreenActions": {
+    "message": "Приховувати меню дій у повноекранному режимі"
+  },
+  "youtubeHideJumpAhead": {
+    "message": "Приховувати кнопку переходу вперед"
+  },
+  "youtubeNoNumberSeek": {
+    "message": "Вимкнути перемотування цифровими клавішами"
+  },
+  "youtubeHideInterruptions": {
+    "message": "Приховувати повідомлення про переривання відтворення"
+  },
+  "youtubeContinuePlayback": {
+    "message": "Закривати запит про бездіяльність і продовжувати відтворення"
+  },
+  "youtubeFullscreenChat": {
+    "message": "Приховувати чат лише в повноекранному режимі"
+  },
+  "youtubeSnapshot": {
+    "message": "Показувати кнопку збереження кадру відео"
+  },
+  "youtubeTranscript": {
+    "message": "Показувати кнопку збереження розшифровки"
+  },
+  "youtubeSaveFrame": {
+    "message": "Зберегти кадр"
+  },
+  "youtubeSaveTranscript": {
+    "message": "Зберегти розшифровку"
+  },
+  "youtubeSaveUnavailable": {
+    "message": "Цей відеоресурс недоступний."
+  },
+  "youtubeHideChannelBanner": {
+    "message": "Приховувати банери каналів"
+  },
+  "youtubeChannelVideos": {
+    "message": "Відкривати канали на вкладці «Відео»"
+  },
+  "youtubeWideChannel": {
+    "message": "Використовувати всю ширину сторінки каналу"
+  },
+  "youtubePauseChannelTrailer": {
+    "message": "Призупиняти трейлери каналів"
+  },
+  "youtubeShortsActions": {
+    "message": "Приховувати запропоновані дії в Shorts"
+  },
+  "youtubeShortsRelated": {
+    "message": "Приховувати схожий Short з того самого каналу"
+  },
+  "youtubeShortsMusic": {
+    "message": "Приховувати посилання на музику в Shorts"
+  },
+  "youtubeShortsNoLoop": {
+    "message": "Вимкнути повтор у Shorts"
+  },
+  "youtubeShortsHover": {
+    "message": "Показувати відомості про Shorts при наведенні або фокусі"
+  },
+  "youtubeShortsRemix": {
+    "message": "Приховувати «Ремікс» у Shorts"
+  },
+  "youtubeEmbedShare": {
+    "message": "Приховувати кнопку «Поділитися» у вбудованих програвачах"
+  },
+  "youtubeEmbedPause": {
+    "message": "Приховувати рекомендації, коли вбудовані відео призупинені"
+  },
+  "youtubeGroupFeeds": {
+    "message": "Списки відео"
+  },
+  "youtubeGroupNavigation": {
+    "message": "Навігація та вигляд"
+  },
+  "youtubeGroupWatch": {
+    "message": "Сторінка відео"
+  },
+  "youtubeGroupPlayer": {
+    "message": "Елементи керування програвачем"
+  },
+  "youtubeGroupMobile": {
+    "message": "Мобільні та вбудовані програвачі"
+  },
+  "youtubeHideChannel": {
+    "message": "Приховати канал"
   }
 }

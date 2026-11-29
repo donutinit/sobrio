@@ -798,5 +798,275 @@
   },
   "youtubeTidyGuide": {
     "message": "사이드바와 구독 정돈"
+  },
+  "youtubePrioritizeSubscriptions": {
+    "message": "기본 메뉴에 구독 복원"
+  },
+  "youtubeCleanFeeds": {
+    "message": "피드의 추천과 게시물 숨기기"
+  },
+  "youtubeHideAsk": {
+    "message": "Ask YouTube 숨기기"
+  },
+  "youtubeHideLive": {
+    "message": "라이브 동영상 숨기기"
+  },
+  "youtubeHideStreamed": {
+    "message": "라이브 스트림 녹화본 숨기기"
+  },
+  "youtubeHideMixes": {
+    "message": "믹스 숨기기"
+  },
+  "youtubeHidePlaylists": {
+    "message": "재생목록 숨기기"
+  },
+  "youtubeHideMovies": {
+    "message": "영화와 TV 프로그램 숨기기"
+  },
+  "youtubeHideUpcoming": {
+    "message": "예정된 동영상 숨기기"
+  },
+  "youtubeHideMembers": {
+    "message": "멤버 전용 동영상 숨기기"
+  },
+  "youtubeHideCollaborations": {
+    "message": "구독에서 공동 작업 동영상 숨기기"
+  },
+  "youtubeHideLowViews": {
+    "message": "조회수 1,000회 미만인 관련 동영상 숨기기"
+  },
+  "youtubeHideDubbed": {
+    "message": "자동 더빙으로 표시된 동영상 숨기기"
+  },
+  "youtubeWatchedPercent": {
+    "message": "이 비율까지 시청한 동영상 숨기기"
+  },
+  "youtubeHideDismissed": {
+    "message": "관심 없음으로 표시한 동영상 삭제"
+  },
+  "youtubeHideChannels": {
+    "message": "채널을 숨기거나 복원하는 컨트롤 표시"
+  },
+  "youtubeHiddenChannels": {
+    "message": "숨긴 채널 경로, 한 줄에 하나씩"
+  },
+  "youtubeListHome": {
+    "message": "홈에서 목록 보기 사용"
+  },
+  "youtubeListSubscriptions": {
+    "message": "구독에서 목록 보기 사용"
+  },
+  "youtubeGridColumns": {
+    "message": "한 줄의 동영상 수"
+  },
+  "youtubeShortsColumns": {
+    "message": "한 줄의 Shorts 수"
+  },
+  "youtubeMobileGrid": {
+    "message": "모바일 구독과 검색에서 격자 보기 사용"
+  },
+  "youtubeSmallSearch": {
+    "message": "검색에서 작은 미리보기 이미지 사용"
+  },
+  "youtubeHidePlaceholders": {
+    "message": "비어 있는 격자 자리 숨기기"
+  },
+  "youtubeHideBadges": {
+    "message": "미리보기 배지 숨기기"
+  },
+  "youtubeHideCategories": {
+    "message": "홈에서 카테고리 숨기기"
+  },
+  "youtubeHideViewsIcon": {
+    "message": "조회수 아이콘 숨기기"
+  },
+  "youtubeSeparateViews": {
+    "message": "조회수를 별도 줄에 표시"
+  },
+  "youtubeHideVoice": {
+    "message": "음성 검색 숨기기"
+  },
+  "youtubeHideNotifications": {
+    "message": "알림 숨기기"
+  },
+  "youtubeNativeTheme": {
+    "message": "YouTube 모양"
+  },
+  "youtubeHideAiSummary": {
+    "message": "AI 요약 숨기기"
+  },
+  "youtubeHideAiChapters": {
+    "message": "자동 생성된 챕터로 확인되면 숨기기"
+  },
+  "youtubeHideGifs": {
+    "message": "댓글의 움직이는 이미지 숨기기"
+  },
+  "youtubeHideInfo": {
+    "message": "정보 패널 숨기기"
+  },
+  "youtubeQuietHover": {
+    "message": "테마에 따른 호버 효과 제거"
+  },
+  "youtubeHideOpenApp": {
+    "message": "모바일 앱에서 열기 링크 숨기기"
+  },
+  "youtubeBackgroundPlayback": {
+    "message": "모바일 탭을 숨겨도 계속 재생"
+  },
+  "youtubeStopNext": {
+    "message": "다음 동영상 자동 재생 끄기"
+  },
+  "youtubeStableVolumeOff": {
+    "message": "안정된 음량 끄기"
+  },
+  "youtubeAmbientOff": {
+    "message": "앰비언트 모드 끄기"
+  },
+  "youtubeOriginalAudio": {
+    "message": "원본 오디오 트랙 우선"
+  },
+  "youtubeHideNext": {
+    "message": "다음 버튼 숨기기"
+  },
+  "youtubeHideWatermark": {
+    "message": "채널 워터마크 숨기기"
+  },
+  "youtubeTrimMetadata": {
+    "message": "동영상의 필수 정보만 표시"
+  },
+  "youtubeTheater": {
+    "message": "검은 배경 위 가운데에 두고 검색창만 남긴 영화관 모드로 열기"
+  },
+  "youtubeWideTheater": {
+    "message": "영화관 모드에서 창 너비에 맞추기"
+  },
+  "youtubeTheaterHeader": {
+    "message": "호버하거나 포커스할 때 영화관 헤더 표시"
+  },
+  "youtubeCompactTheater": {
+    "message": "영화관 모드 컨트롤을 작게 표시"
+  },
+  "youtubeRestoreWatch": {
+    "message": "플레이어 옆에 관련 동영상 유지"
+  },
+  "youtubeCollapseSidebar": {
+    "message": "비어 있을 때 사이드바 접기"
+  },
+  "youtubePlainProgress": {
+    "message": "단색 진행 막대 사용"
+  },
+  "youtubeClassicControls": {
+    "message": "플레이어 컨트롤을 작게 표시"
+  },
+  "youtubeFullscreenControls": {
+    "message": "전체 화면의 추가 컨트롤 숨기기"
+  },
+  "youtubeFullscreenMore": {
+    "message": "전체 화면에서 더 많은 동영상 숨기기"
+  },
+  "youtubeRestoreMini": {
+    "message": "미니 플레이어 버튼 표시"
+  },
+  "youtubeCornerFullscreen": {
+    "message": "플레이어 모서리로 전체 화면 전환"
+  },
+  "youtubeCompactPlay": {
+    "message": "작은 재생 버튼 사용"
+  },
+  "youtubeControlsBackdrop": {
+    "message": "플레이어 컨트롤 배경 어둡게 하기"
+  },
+  "youtubeFullscreenTitle": {
+    "message": "전체 화면 제목 숨기기"
+  },
+  "youtubeFullscreenLikes": {
+    "message": "전체 화면에서 좋아요와 싫어요 컨트롤 숨기기"
+  },
+  "youtubeFullscreenActions": {
+    "message": "전체 화면 작업 메뉴 숨기기"
+  },
+  "youtubeHideJumpAhead": {
+    "message": "앞으로 건너뛰기 버튼 숨기기"
+  },
+  "youtubeNoNumberSeek": {
+    "message": "숫자 키로 탐색 사용 안 함"
+  },
+  "youtubeHideInterruptions": {
+    "message": "재생 중단 메시지 숨기기"
+  },
+  "youtubeContinuePlayback": {
+    "message": "비활성 안내를 닫고 계속 재생"
+  },
+  "youtubeFullscreenChat": {
+    "message": "전체 화면에서만 채팅 숨기기"
+  },
+  "youtubeSnapshot": {
+    "message": "동영상 프레임 저장 버튼 표시"
+  },
+  "youtubeTranscript": {
+    "message": "자막 저장 버튼 표시"
+  },
+  "youtubeSaveFrame": {
+    "message": "프레임 저장"
+  },
+  "youtubeSaveTranscript": {
+    "message": "자막 저장"
+  },
+  "youtubeSaveUnavailable": {
+    "message": "이 동영상 리소스를 사용할 수 없습니다."
+  },
+  "youtubeHideChannelBanner": {
+    "message": "채널 배너 숨기기"
+  },
+  "youtubeChannelVideos": {
+    "message": "채널을 동영상 탭으로 열기"
+  },
+  "youtubeWideChannel": {
+    "message": "채널에서 전체 너비 사용"
+  },
+  "youtubePauseChannelTrailer": {
+    "message": "채널 예고편 일시정지"
+  },
+  "youtubeShortsActions": {
+    "message": "Shorts에서 추천 작업 숨기기"
+  },
+  "youtubeShortsRelated": {
+    "message": "같은 채널의 관련 Shorts 숨기기"
+  },
+  "youtubeShortsMusic": {
+    "message": "Shorts의 음악 링크 숨기기"
+  },
+  "youtubeShortsNoLoop": {
+    "message": "Shorts 반복 재생 끄기"
+  },
+  "youtubeShortsHover": {
+    "message": "호버하거나 포커스할 때 Shorts 세부 정보 표시"
+  },
+  "youtubeShortsRemix": {
+    "message": "Shorts에서 Remix 숨기기"
+  },
+  "youtubeEmbedShare": {
+    "message": "삽입된 플레이어에서 공유 숨기기"
+  },
+  "youtubeEmbedPause": {
+    "message": "삽입된 동영상이 일시정지되면 추천 숨기기"
+  },
+  "youtubeGroupFeeds": {
+    "message": "동영상 목록"
+  },
+  "youtubeGroupNavigation": {
+    "message": "탐색과 모양"
+  },
+  "youtubeGroupWatch": {
+    "message": "동영상 페이지"
+  },
+  "youtubeGroupPlayer": {
+    "message": "플레이어 컨트롤"
+  },
+  "youtubeGroupMobile": {
+    "message": "모바일 및 삽입 플레이어"
+  },
+  "youtubeHideChannel": {
+    "message": "채널 숨기기"
   }
 }

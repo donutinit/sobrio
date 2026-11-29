@@ -80,6 +80,7 @@ const handlers = {
     }
     return result;
   },
+  'youtube-channels': (message, sender) => changeYouTubeChannels(message, sender),
   settings: () => chrome.runtime.openOptionsPage().then(() => true),
   // A frame that cannot see the site in the address bar (page.js): the tab's.
   'top-host': async (message, sender) => match.siteHost(sender.tab?.url),
@@ -130,6 +131,25 @@ function grantYouTubeComments(bookmark, message, sender) {
     return { status: 'ok' };
   });
   commentsWork = task.catch(() => {});
+  return task;
+}
+
+let channelsWork = Promise.resolve();
+
+function changeYouTubeChannels(message, sender) {
+  const options = sender.url?.split('#')[0] === chrome.runtime.getURL('options.html');
+  const page = /(^|\.)youtube\.com$/.test(match.siteHost(sender.url));
+  if (!(options && Array.isArray(message.paths)) && !(page && message.hide === true && typeof message.path === 'string')) {
+    return Promise.resolve(false);
+  }
+  const task = channelsWork.then(async () => {
+    const { settings: raw } = await chrome.storage.local.get('settings');
+    const settings = sobrio.settings.mergeSettings(raw);
+    settings.youtube.hiddenChannels = options ? message.paths : [...settings.youtube.hiddenChannels, message.path];
+    await chrome.storage.local.set({ settings: sobrio.settings.mergeSettings(settings) });
+    return true;
+  });
+  channelsWork = task.catch(() => {});
   return task;
 }
 

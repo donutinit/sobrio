@@ -799,4 +799,275 @@
   "youtubeTidyGuide": {
     "message": "Seitenleiste und Abos aufräumen"
   }
+,
+  "youtubePrioritizeSubscriptions": {
+    "message": "Abos im Hauptmenü wieder anzeigen"
+  },
+  "youtubeCleanFeeds": {
+    "message": "Empfehlungen und Beiträge in Feeds ausblenden"
+  },
+  "youtubeHideAsk": {
+    "message": "Ask YouTube ausblenden"
+  },
+  "youtubeHideLive": {
+    "message": "Livestreams ausblenden"
+  },
+  "youtubeHideStreamed": {
+    "message": "Aufzeichnungen von Livestreams ausblenden"
+  },
+  "youtubeHideMixes": {
+    "message": "Mixes ausblenden"
+  },
+  "youtubeHidePlaylists": {
+    "message": "Playlists ausblenden"
+  },
+  "youtubeHideMovies": {
+    "message": "Filme und Serien ausblenden"
+  },
+  "youtubeHideUpcoming": {
+    "message": "Kommende Videos ausblenden"
+  },
+  "youtubeHideMembers": {
+    "message": "Videos nur für Mitglieder ausblenden"
+  },
+  "youtubeHideCollaborations": {
+    "message": "Kollaborationen unter Abos ausblenden"
+  },
+  "youtubeHideLowViews": {
+    "message": "Ähnliche Videos mit weniger als 1.000 Aufrufen ausblenden"
+  },
+  "youtubeHideDubbed": {
+    "message": "Als automatisch synchronisiert markierte Videos ausblenden"
+  },
+  "youtubeWatchedPercent": {
+    "message": "Videos ab diesem Wiedergabeanteil ausblenden"
+  },
+  "youtubeHideDismissed": {
+    "message": "Als uninteressant markierte Videos entfernen"
+  },
+  "youtubeHideChannels": {
+    "message": "Steuerelemente zum Ausblenden oder Wiederherstellen von Kanälen anzeigen"
+  },
+  "youtubeHiddenChannels": {
+    "message": "Verborgene Kanalpfade, einer pro Zeile"
+  },
+  "youtubeListHome": {
+    "message": "Listenansicht auf der Startseite verwenden"
+  },
+  "youtubeListSubscriptions": {
+    "message": "Listenansicht unter Abos verwenden"
+  },
+  "youtubeGridColumns": {
+    "message": "Videos pro Zeile"
+  },
+  "youtubeShortsColumns": {
+    "message": "Shorts pro Zeile"
+  },
+  "youtubeMobileGrid": {
+    "message": "Rasteransicht für Abos und Suche auf Mobilgeräten verwenden"
+  },
+  "youtubeSmallSearch": {
+    "message": "Kleinere Vorschaubilder in der Suche verwenden"
+  },
+  "youtubeHidePlaceholders": {
+    "message": "Leere Rasterplätze ausblenden"
+  },
+  "youtubeHideBadges": {
+    "message": "Abzeichen auf Vorschaubildern ausblenden"
+  },
+  "youtubeHideCategories": {
+    "message": "Kategorien auf der Startseite ausblenden"
+  },
+  "youtubeHideViewsIcon": {
+    "message": "Symbol für Aufrufe ausblenden"
+  },
+  "youtubeSeparateViews": {
+    "message": "Aufrufe in einer eigenen Zeile anzeigen"
+  },
+  "youtubeHideVoice": {
+    "message": "Sprachsuche ausblenden"
+  },
+  "youtubeHideNotifications": {
+    "message": "Benachrichtigungen ausblenden"
+  },
+  "youtubeNativeTheme": {
+    "message": "Darstellung von YouTube"
+  },
+  "youtubeHideAiSummary": {
+    "message": "KI Zusammenfassungen ausblenden"
+  },
+  "youtubeHideAiChapters": {
+    "message": "Automatisch erstellte Kapitel ausblenden, wenn sie erkannt werden"
+  },
+  "youtubeHideGifs": {
+    "message": "Animierte Bilder in Kommentaren ausblenden"
+  },
+  "youtubeHideInfo": {
+    "message": "Infokarten ausblenden"
+  },
+  "youtubeQuietHover": {
+    "message": "Thematische Hovereffekte entfernen"
+  },
+  "youtubeHideOpenApp": {
+    "message": "Links zum Öffnen der mobilen App ausblenden"
+  },
+  "youtubeBackgroundPlayback": {
+    "message": "Wiedergabe fortsetzen, wenn der mobile Tab verborgen ist"
+  },
+  "youtubeStopNext": {
+    "message": "Automatische Wiedergabe des nächsten Videos ausschalten"
+  },
+  "youtubeStableVolumeOff": {
+    "message": "Stabile Lautstärke ausschalten"
+  },
+  "youtubeAmbientOff": {
+    "message": "Ambientmodus ausschalten"
+  },
+  "youtubeOriginalAudio": {
+    "message": "Originalton bevorzugen"
+  },
+  "youtubeHideNext": {
+    "message": "Schaltfläche «Weiter» ausblenden"
+  },
+  "youtubeHideWatermark": {
+    "message": "Kanalwasserzeichen ausblenden"
+  },
+  "youtubeTrimMetadata": {
+    "message": "Nur wichtige Videodetails anzeigen"
+  },
+  "youtubeTheater": {
+    "message": "Videos im Kinomodus öffnen, zentriert auf Schwarz, nur mit der Suchleiste"
+  },
+  "youtubeWideTheater": {
+    "message": "Im Kinomodus das Fenster ausfüllen"
+  },
+  "youtubeTheaterHeader": {
+    "message": "Kopfleiste im Kinomodus bei Hover oder Fokus einblenden"
+  },
+  "youtubeCompactTheater": {
+    "message": "Kompaktere Steuerelemente im Kinomodus verwenden"
+  },
+  "youtubeRestoreWatch": {
+    "message": "Ähnliche Videos neben dem Player anzeigen"
+  },
+  "youtubeCollapseSidebar": {
+    "message": "Leere Seitenleiste einklappen"
+  },
+  "youtubePlainProgress": {
+    "message": "Einfarbigen Fortschrittsbalken verwenden"
+  },
+  "youtubeClassicControls": {
+    "message": "Kompakte Playersteuerung verwenden"
+  },
+  "youtubeFullscreenControls": {
+    "message": "Zusätzliche Steuerelemente im Vollbild ausblenden"
+  },
+  "youtubeFullscreenMore": {
+    "message": "«Weitere Videos» im Vollbild ausblenden"
+  },
+  "youtubeRestoreMini": {
+    "message": "Schaltfläche für den Miniplayer anzeigen"
+  },
+  "youtubeCornerFullscreen": {
+    "message": "Bildschirmecke des Players für Vollbild verwenden"
+  },
+  "youtubeCompactPlay": {
+    "message": "Kompakte Wiedergabeschaltfläche verwenden"
+  },
+  "youtubeControlsBackdrop": {
+    "message": "Hintergrund der Playersteuerung abdunkeln"
+  },
+  "youtubeFullscreenTitle": {
+    "message": "Titel im Vollbild ausblenden"
+  },
+  "youtubeFullscreenLikes": {
+    "message": "Bewertungsbuttons im Vollbild ausblenden"
+  },
+  "youtubeFullscreenActions": {
+    "message": "Aktionsmenü im Vollbild ausblenden"
+  },
+  "youtubeHideJumpAhead": {
+    "message": "Schaltfläche «Vorspringen» ausblenden"
+  },
+  "youtubeNoNumberSeek": {
+    "message": "Springen mit Zifferntasten deaktivieren"
+  },
+  "youtubeHideInterruptions": {
+    "message": "Hinweis zu Wiedergabeunterbrechungen ausblenden"
+  },
+  "youtubeContinuePlayback": {
+    "message": "Inaktivitätshinweis schließen und Wiedergabe fortsetzen"
+  },
+  "youtubeFullscreenChat": {
+    "message": "Chat nur im Vollbild ausblenden"
+  },
+  "youtubeSnapshot": {
+    "message": "Schaltfläche zum Speichern eines Videobilds anzeigen"
+  },
+  "youtubeTranscript": {
+    "message": "Schaltfläche zum Speichern des Transkripts anzeigen"
+  },
+  "youtubeSaveFrame": {
+    "message": "Bild speichern"
+  },
+  "youtubeSaveTranscript": {
+    "message": "Transkript speichern"
+  },
+  "youtubeSaveUnavailable": {
+    "message": "Diese Videoressource ist nicht verfügbar."
+  },
+  "youtubeHideChannelBanner": {
+    "message": "Kanalkopfzeilen ausblenden"
+  },
+  "youtubeChannelVideos": {
+    "message": "Kanäle auf dem Tab «Videos» öffnen"
+  },
+  "youtubeWideChannel": {
+    "message": "Auf Kanalseiten die gesamte Breite verwenden"
+  },
+  "youtubePauseChannelTrailer": {
+    "message": "Kanaltrailer pausieren"
+  },
+  "youtubeShortsActions": {
+    "message": "Vorgeschlagene Aktionen in Shorts ausblenden"
+  },
+  "youtubeShortsRelated": {
+    "message": "Ähnlichen Short desselben Kanals ausblenden"
+  },
+  "youtubeShortsMusic": {
+    "message": "Musiklinks in Shorts ausblenden"
+  },
+  "youtubeShortsNoLoop": {
+    "message": "Wiederholung bei Shorts ausschalten"
+  },
+  "youtubeShortsHover": {
+    "message": "Shorts Details bei Hover oder Fokus anzeigen"
+  },
+  "youtubeShortsRemix": {
+    "message": "Remix in Shorts ausblenden"
+  },
+  "youtubeEmbedShare": {
+    "message": "Teilen in eingebetteten Playern ausblenden"
+  },
+  "youtubeEmbedPause": {
+    "message": "Vorschläge bei pausierten eingebetteten Videos ausblenden"
+  },
+  "youtubeGroupFeeds": {
+    "message": "Videolisten"
+  },
+  "youtubeGroupNavigation": {
+    "message": "Navigation und Darstellung"
+  },
+  "youtubeGroupWatch": {
+    "message": "Videoseite"
+  },
+  "youtubeGroupPlayer": {
+    "message": "Playersteuerung"
+  },
+  "youtubeGroupMobile": {
+    "message": "Mobile und eingebettete Player"
+  },
+  "youtubeHideChannel": {
+    "message": "Kanal ausblenden"
+  }
 }

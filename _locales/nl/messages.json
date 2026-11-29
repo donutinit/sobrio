@@ -798,5 +798,275 @@
   },
   "youtubeTidyGuide": {
     "message": "De zijbalk en Abonnementen opschonen"
+  },
+  "youtubePrioritizeSubscriptions": {
+    "message": "Abonnementen terugzetten in het hoofdmenu"
+  },
+  "youtubeCleanFeeds": {
+    "message": "Suggesties en berichten in feeds verbergen"
+  },
+  "youtubeHideAsk": {
+    "message": "Ask YouTube verbergen"
+  },
+  "youtubeHideLive": {
+    "message": "Livevideo's verbergen"
+  },
+  "youtubeHideStreamed": {
+    "message": "Opnamen van livestreams verbergen"
+  },
+  "youtubeHideMixes": {
+    "message": "Mixen verbergen"
+  },
+  "youtubeHidePlaylists": {
+    "message": "Afspeellijsten verbergen"
+  },
+  "youtubeHideMovies": {
+    "message": "Films en tv verbergen"
+  },
+  "youtubeHideUpcoming": {
+    "message": "Aankomende video's verbergen"
+  },
+  "youtubeHideMembers": {
+    "message": "Video's voor alleen leden verbergen"
+  },
+  "youtubeHideCollaborations": {
+    "message": "Samenwerkingen in Abonnementen verbergen"
+  },
+  "youtubeHideLowViews": {
+    "message": "Gerelateerde video's met minder dan 1.000 weergaven verbergen"
+  },
+  "youtubeHideDubbed": {
+    "message": "Video's verbergen die als automatisch nagesynchroniseerd zijn gemarkeerd"
+  },
+  "youtubeWatchedPercent": {
+    "message": "Video's verbergen die tot dit percentage zijn bekeken"
+  },
+  "youtubeHideDismissed": {
+    "message": "Video's verwijderen die als Niet geïnteresseerd zijn gemarkeerd"
+  },
+  "youtubeHideChannels": {
+    "message": "Knoppen tonen om kanalen te verbergen of terug te zetten"
+  },
+  "youtubeHiddenChannels": {
+    "message": "Verborgen kanaalpaden, één per regel"
+  },
+  "youtubeListHome": {
+    "message": "Lijstweergave gebruiken op Home"
+  },
+  "youtubeListSubscriptions": {
+    "message": "Lijstweergave gebruiken in Abonnementen"
+  },
+  "youtubeGridColumns": {
+    "message": "Video's per rij"
+  },
+  "youtubeShortsColumns": {
+    "message": "Shorts per rij"
+  },
+  "youtubeMobileGrid": {
+    "message": "Een raster gebruiken bij mobiele Abonnementen en zoekresultaten"
+  },
+  "youtubeSmallSearch": {
+    "message": "Kleinere miniaturen gebruiken in zoekresultaten"
+  },
+  "youtubeHidePlaceholders": {
+    "message": "Lege rastervakken verbergen"
+  },
+  "youtubeHideBadges": {
+    "message": "Badges op miniaturen verbergen"
+  },
+  "youtubeHideCategories": {
+    "message": "Categorieën op Home verbergen"
+  },
+  "youtubeHideViewsIcon": {
+    "message": "Het weergavenpictogram verbergen"
+  },
+  "youtubeSeparateViews": {
+    "message": "Weergaven op een eigen regel tonen"
+  },
+  "youtubeHideVoice": {
+    "message": "Spraakgestuurd zoeken verbergen"
+  },
+  "youtubeHideNotifications": {
+    "message": "Meldingen verbergen"
+  },
+  "youtubeNativeTheme": {
+    "message": "Weergave van YouTube"
+  },
+  "youtubeHideAiSummary": {
+    "message": "AI samenvattingen verbergen"
+  },
+  "youtubeHideAiChapters": {
+    "message": "Automatisch gegenereerde hoofdstukken verbergen wanneer ze zijn herkend"
+  },
+  "youtubeHideGifs": {
+    "message": "Bewegende afbeeldingen in reacties verbergen"
+  },
+  "youtubeHideInfo": {
+    "message": "Informatievensters verbergen"
+  },
+  "youtubeQuietHover": {
+    "message": "Thematische zweefeffecten verwijderen"
+  },
+  "youtubeHideOpenApp": {
+    "message": "Links om de mobiele app te openen verbergen"
+  },
+  "youtubeBackgroundPlayback": {
+    "message": "Blijven afspelen wanneer het mobiele tabblad verborgen is"
+  },
+  "youtubeStopNext": {
+    "message": "Automatisch afspelen van de volgende video uitschakelen"
+  },
+  "youtubeStableVolumeOff": {
+    "message": "Stabiel volume uitschakelen"
+  },
+  "youtubeAmbientOff": {
+    "message": "Omgevingsmodus uitschakelen"
+  },
+  "youtubeOriginalAudio": {
+    "message": "Voorkeur geven aan de originele audiotrack"
+  },
+  "youtubeHideNext": {
+    "message": "De knop Volgende verbergen"
+  },
+  "youtubeHideWatermark": {
+    "message": "Het kanaalwatermerk verbergen"
+  },
+  "youtubeTrimMetadata": {
+    "message": "Alleen essentiële videogegevens tonen"
+  },
+  "youtubeTheater": {
+    "message": "Video's openen in theatermodus, in het midden op zwart, met alleen de zoekbalk"
+  },
+  "youtubeWideTheater": {
+    "message": "Het venster vullen in theatermodus"
+  },
+  "youtubeTheaterHeader": {
+    "message": "De theaterkop tonen bij aanwijzen of focus"
+  },
+  "youtubeCompactTheater": {
+    "message": "Kleinere theaterbediening gebruiken"
+  },
+  "youtubeRestoreWatch": {
+    "message": "Gerelateerde video's naast de speler tonen"
+  },
+  "youtubeCollapseSidebar": {
+    "message": "De zijbalk inklappen als die leeg is"
+  },
+  "youtubePlainProgress": {
+    "message": "Een effen voortgangsbalk gebruiken"
+  },
+  "youtubeClassicControls": {
+    "message": "Compacte spelerbediening gebruiken"
+  },
+  "youtubeFullscreenControls": {
+    "message": "Extra bediening in volledig scherm verbergen"
+  },
+  "youtubeFullscreenMore": {
+    "message": "Meer video's verbergen in volledig scherm"
+  },
+  "youtubeRestoreMini": {
+    "message": "De minispelerknop tonen"
+  },
+  "youtubeCornerFullscreen": {
+    "message": "De hoek van de speler gebruiken voor volledig scherm"
+  },
+  "youtubeCompactPlay": {
+    "message": "Een compacte afspeelknop gebruiken"
+  },
+  "youtubeControlsBackdrop": {
+    "message": "De achtergrond van de spelerbediening donkerder maken"
+  },
+  "youtubeFullscreenTitle": {
+    "message": "De titel in volledig scherm verbergen"
+  },
+  "youtubeFullscreenLikes": {
+    "message": "Knoppen voor leuk en niet leuk verbergen in volledig scherm"
+  },
+  "youtubeFullscreenActions": {
+    "message": "Het actiemenu in volledig scherm verbergen"
+  },
+  "youtubeHideJumpAhead": {
+    "message": "De knop Vooruit springen verbergen"
+  },
+  "youtubeNoNumberSeek": {
+    "message": "Vooruit en terugspoelen met cijfertoetsen uitschakelen"
+  },
+  "youtubeHideInterruptions": {
+    "message": "De melding over onderbrekingen van het afspelen verbergen"
+  },
+  "youtubeContinuePlayback": {
+    "message": "De inactiviteitsmelding sluiten en doorgaan"
+  },
+  "youtubeFullscreenChat": {
+    "message": "Chat alleen in volledig scherm verbergen"
+  },
+  "youtubeSnapshot": {
+    "message": "Een knop tonen om een videoframe op te slaan"
+  },
+  "youtubeTranscript": {
+    "message": "Een knop tonen om het transcript op te slaan"
+  },
+  "youtubeSaveFrame": {
+    "message": "Frame opslaan"
+  },
+  "youtubeSaveTranscript": {
+    "message": "Transcript opslaan"
+  },
+  "youtubeSaveUnavailable": {
+    "message": "Deze videobron is niet beschikbaar."
+  },
+  "youtubeHideChannelBanner": {
+    "message": "Kanaalbanners verbergen"
+  },
+  "youtubeChannelVideos": {
+    "message": "Kanalen openen op het tabblad Video's"
+  },
+  "youtubeWideChannel": {
+    "message": "De volledige breedte gebruiken op kanaalpagina's"
+  },
+  "youtubePauseChannelTrailer": {
+    "message": "Kanaaltrailers pauzeren"
+  },
+  "youtubeShortsActions": {
+    "message": "Voorgestelde acties in Shorts verbergen"
+  },
+  "youtubeShortsRelated": {
+    "message": "De gerelateerde Short van hetzelfde kanaal verbergen"
+  },
+  "youtubeShortsMusic": {
+    "message": "Muziekkoppelingen in Shorts verbergen"
+  },
+  "youtubeShortsNoLoop": {
+    "message": "Herhalen in Shorts uitschakelen"
+  },
+  "youtubeShortsHover": {
+    "message": "Shorts-details tonen bij aanwijzen of focus"
+  },
+  "youtubeShortsRemix": {
+    "message": "Remix in Shorts verbergen"
+  },
+  "youtubeEmbedShare": {
+    "message": "Delen verbergen in ingesloten spelers"
+  },
+  "youtubeEmbedPause": {
+    "message": "Suggesties verbergen wanneer ingesloten video's zijn gepauzeerd"
+  },
+  "youtubeGroupFeeds": {
+    "message": "Videolijsten"
+  },
+  "youtubeGroupNavigation": {
+    "message": "Navigatie en weergave"
+  },
+  "youtubeGroupWatch": {
+    "message": "Videopagina"
+  },
+  "youtubeGroupPlayer": {
+    "message": "Spelerbediening"
+  },
+  "youtubeGroupMobile": {
+    "message": "Mobiele en ingesloten spelers"
+  },
+  "youtubeHideChannel": {
+    "message": "Kanaal verbergen"
   }
 }

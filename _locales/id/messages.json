@@ -798,5 +798,275 @@
   },
   "youtubeTidyGuide": {
     "message": "Rapikan sidebar dan Subscription"
+  },
+  "youtubePrioritizeSubscriptions": {
+    "message": "Pulihkan Subscription di menu utama"
+  },
+  "youtubeCleanFeeds": {
+    "message": "Sembunyikan saran dan postingan di feed"
+  },
+  "youtubeHideAsk": {
+    "message": "Sembunyikan Tanya YouTube"
+  },
+  "youtubeHideLive": {
+    "message": "Sembunyikan video siaran langsung"
+  },
+  "youtubeHideStreamed": {
+    "message": "Sembunyikan rekaman siaran langsung"
+  },
+  "youtubeHideMixes": {
+    "message": "Sembunyikan Mix"
+  },
+  "youtubeHidePlaylists": {
+    "message": "Sembunyikan playlist"
+  },
+  "youtubeHideMovies": {
+    "message": "Sembunyikan film dan acara TV"
+  },
+  "youtubeHideUpcoming": {
+    "message": "Sembunyikan video mendatang"
+  },
+  "youtubeHideMembers": {
+    "message": "Sembunyikan video khusus anggota"
+  },
+  "youtubeHideCollaborations": {
+    "message": "Sembunyikan kolaborasi di Subscription"
+  },
+  "youtubeHideLowViews": {
+    "message": "Sembunyikan video terkait dengan kurang dari 1.000 penayangan"
+  },
+  "youtubeHideDubbed": {
+    "message": "Sembunyikan video yang ditandai sebagai sulih suara otomatis"
+  },
+  "youtubeWatchedPercent": {
+    "message": "Sembunyikan video yang sudah ditonton hingga persentase ini"
+  },
+  "youtubeHideDismissed": {
+    "message": "Hapus video yang ditandai Tidak tertarik"
+  },
+  "youtubeHideChannels": {
+    "message": "Tampilkan kontrol untuk menyembunyikan atau memulihkan channel"
+  },
+  "youtubeHiddenChannels": {
+    "message": "Path channel tersembunyi, satu per baris"
+  },
+  "youtubeListHome": {
+    "message": "Gunakan tampilan daftar di Beranda"
+  },
+  "youtubeListSubscriptions": {
+    "message": "Gunakan tampilan daftar di Subscription"
+  },
+  "youtubeGridColumns": {
+    "message": "Video per baris"
+  },
+  "youtubeShortsColumns": {
+    "message": "Shorts per baris"
+  },
+  "youtubeMobileGrid": {
+    "message": "Gunakan kisi di Subscription dan penelusuran versi seluler"
+  },
+  "youtubeSmallSearch": {
+    "message": "Gunakan thumbnail yang lebih kecil di penelusuran"
+  },
+  "youtubeHidePlaceholders": {
+    "message": "Sembunyikan ruang kosong pada kisi"
+  },
+  "youtubeHideBadges": {
+    "message": "Sembunyikan lencana thumbnail"
+  },
+  "youtubeHideCategories": {
+    "message": "Sembunyikan kategori di Beranda"
+  },
+  "youtubeHideViewsIcon": {
+    "message": "Sembunyikan ikon penayangan"
+  },
+  "youtubeSeparateViews": {
+    "message": "Tampilkan jumlah penayangan di baris tersendiri"
+  },
+  "youtubeHideVoice": {
+    "message": "Sembunyikan penelusuran suara"
+  },
+  "youtubeHideNotifications": {
+    "message": "Sembunyikan notifikasi"
+  },
+  "youtubeNativeTheme": {
+    "message": "Tampilan YouTube"
+  },
+  "youtubeHideAiSummary": {
+    "message": "Sembunyikan ringkasan AI"
+  },
+  "youtubeHideAiChapters": {
+    "message": "Sembunyikan bab yang dibuat otomatis saat terdeteksi"
+  },
+  "youtubeHideGifs": {
+    "message": "Sembunyikan gambar animasi di komentar"
+  },
+  "youtubeHideInfo": {
+    "message": "Sembunyikan panel informasi"
+  },
+  "youtubeQuietHover": {
+    "message": "Hapus efek hover bertema"
+  },
+  "youtubeHideOpenApp": {
+    "message": "Sembunyikan tautan untuk membuka aplikasi seluler"
+  },
+  "youtubeBackgroundPlayback": {
+    "message": "Terus putar saat tab seluler disembunyikan"
+  },
+  "youtubeStopNext": {
+    "message": "Matikan putar otomatis untuk video berikutnya"
+  },
+  "youtubeStableVolumeOff": {
+    "message": "Matikan volume stabil"
+  },
+  "youtubeAmbientOff": {
+    "message": "Matikan mode ambien"
+  },
+  "youtubeOriginalAudio": {
+    "message": "Utamakan trek audio asli"
+  },
+  "youtubeHideNext": {
+    "message": "Sembunyikan tombol Berikutnya"
+  },
+  "youtubeHideWatermark": {
+    "message": "Sembunyikan watermark channel"
+  },
+  "youtubeTrimMetadata": {
+    "message": "Tampilkan hanya detail video yang penting"
+  },
+  "youtubeTheater": {
+    "message": "Buka video dalam mode teater: di tengah, latar hitam, hanya dengan bilah pencarian"
+  },
+  "youtubeWideTheater": {
+    "message": "Gunakan seluruh lebar jendela dalam mode teater"
+  },
+  "youtubeTheaterHeader": {
+    "message": "Tampilkan header teater saat diarahkan atau difokuskan"
+  },
+  "youtubeCompactTheater": {
+    "message": "Gunakan kontrol teater yang lebih kecil"
+  },
+  "youtubeRestoreWatch": {
+    "message": "Pertahankan video terkait di samping pemutar"
+  },
+  "youtubeCollapseSidebar": {
+    "message": "Ciutkan sidebar saat kosong"
+  },
+  "youtubePlainProgress": {
+    "message": "Gunakan bilah progres polos"
+  },
+  "youtubeClassicControls": {
+    "message": "Gunakan kontrol pemutar yang ringkas"
+  },
+  "youtubeFullscreenControls": {
+    "message": "Sembunyikan kontrol tambahan dalam layar penuh"
+  },
+  "youtubeFullscreenMore": {
+    "message": "Sembunyikan Video lainnya dalam layar penuh"
+  },
+  "youtubeRestoreMini": {
+    "message": "Tampilkan tombol pemutar mini"
+  },
+  "youtubeCornerFullscreen": {
+    "message": "Gunakan sudut pemutar untuk layar penuh"
+  },
+  "youtubeCompactPlay": {
+    "message": "Gunakan tombol Putar yang ringkas"
+  },
+  "youtubeControlsBackdrop": {
+    "message": "Gelapkan latar kontrol pemutar"
+  },
+  "youtubeFullscreenTitle": {
+    "message": "Sembunyikan judul dalam layar penuh"
+  },
+  "youtubeFullscreenLikes": {
+    "message": "Sembunyikan kontrol suka dan tidak suka dalam layar penuh"
+  },
+  "youtubeFullscreenActions": {
+    "message": "Sembunyikan menu tindakan dalam layar penuh"
+  },
+  "youtubeHideJumpAhead": {
+    "message": "Sembunyikan tombol Lompat ke depan"
+  },
+  "youtubeNoNumberSeek": {
+    "message": "Matikan pencarian waktu dengan tombol angka"
+  },
+  "youtubeHideInterruptions": {
+    "message": "Sembunyikan pesan gangguan pemutaran"
+  },
+  "youtubeContinuePlayback": {
+    "message": "Tutup peringatan tidak aktif dan lanjutkan pemutaran"
+  },
+  "youtubeFullscreenChat": {
+    "message": "Sembunyikan chat hanya dalam layar penuh"
+  },
+  "youtubeSnapshot": {
+    "message": "Tampilkan tombol untuk menyimpan bingkai video"
+  },
+  "youtubeTranscript": {
+    "message": "Tampilkan tombol untuk menyimpan transkrip"
+  },
+  "youtubeSaveFrame": {
+    "message": "Simpan bingkai"
+  },
+  "youtubeSaveTranscript": {
+    "message": "Simpan transkrip"
+  },
+  "youtubeSaveUnavailable": {
+    "message": "Sumber daya video ini tidak tersedia."
+  },
+  "youtubeHideChannelBanner": {
+    "message": "Sembunyikan banner channel"
+  },
+  "youtubeChannelVideos": {
+    "message": "Buka channel di tab Video"
+  },
+  "youtubeWideChannel": {
+    "message": "Gunakan seluruh lebar halaman channel"
+  },
+  "youtubePauseChannelTrailer": {
+    "message": "Jeda trailer channel"
+  },
+  "youtubeShortsActions": {
+    "message": "Sembunyikan tindakan yang disarankan di Shorts"
+  },
+  "youtubeShortsRelated": {
+    "message": "Sembunyikan Short terkait dari channel yang sama"
+  },
+  "youtubeShortsMusic": {
+    "message": "Sembunyikan tautan musik di Shorts"
+  },
+  "youtubeShortsNoLoop": {
+    "message": "Matikan pengulangan di Shorts"
+  },
+  "youtubeShortsHover": {
+    "message": "Tampilkan detail Shorts saat diarahkan atau difokuskan"
+  },
+  "youtubeShortsRemix": {
+    "message": "Sembunyikan Remix di Shorts"
+  },
+  "youtubeEmbedShare": {
+    "message": "Sembunyikan tombol Bagikan di pemutar sematan"
+  },
+  "youtubeEmbedPause": {
+    "message": "Sembunyikan saran saat video sematan dijeda"
+  },
+  "youtubeGroupFeeds": {
+    "message": "Daftar video"
+  },
+  "youtubeGroupNavigation": {
+    "message": "Navigasi dan tampilan"
+  },
+  "youtubeGroupWatch": {
+    "message": "Halaman video"
+  },
+  "youtubeGroupPlayer": {
+    "message": "Kontrol pemutar"
+  },
+  "youtubeGroupMobile": {
+    "message": "Pemutar seluler dan sematan"
+  },
+  "youtubeHideChannel": {
+    "message": "Sembunyikan channel"
   }
 }

@@ -798,5 +798,275 @@
   },
   "youtubeTidyGuide": {
     "message": "Clean up the sidebar and Subscriptions"
+  },
+  "youtubePrioritizeSubscriptions": {
+    "message": "Restore Subscriptions in the main menu"
+  },
+  "youtubeCleanFeeds": {
+    "message": "Hide suggestions and posts in feeds"
+  },
+  "youtubeHideAsk": {
+    "message": "Hide Ask YouTube"
+  },
+  "youtubeHideLive": {
+    "message": "Hide live videos"
+  },
+  "youtubeHideStreamed": {
+    "message": "Hide recordings of live streams"
+  },
+  "youtubeHideMixes": {
+    "message": "Hide Mixes"
+  },
+  "youtubeHidePlaylists": {
+    "message": "Hide playlists"
+  },
+  "youtubeHideMovies": {
+    "message": "Hide movies and TV"
+  },
+  "youtubeHideUpcoming": {
+    "message": "Hide upcoming videos"
+  },
+  "youtubeHideMembers": {
+    "message": "Hide videos for members only"
+  },
+  "youtubeHideCollaborations": {
+    "message": "Hide collaborations in Subscriptions"
+  },
+  "youtubeHideLowViews": {
+    "message": "Hide related videos with fewer than 1,000 views"
+  },
+  "youtubeHideDubbed": {
+    "message": "Hide videos marked as automatically dubbed"
+  },
+  "youtubeWatchedPercent": {
+    "message": "Hide videos watched to this percentage"
+  },
+  "youtubeHideDismissed": {
+    "message": "Remove videos marked Not interested"
+  },
+  "youtubeHideChannels": {
+    "message": "Show controls to hide or restore channels"
+  },
+  "youtubeHiddenChannels": {
+    "message": "Hidden channel paths, one per line"
+  },
+  "youtubeListHome": {
+    "message": "Use list view in Home"
+  },
+  "youtubeListSubscriptions": {
+    "message": "Use list view in Subscriptions"
+  },
+  "youtubeGridColumns": {
+    "message": "Videos per row"
+  },
+  "youtubeShortsColumns": {
+    "message": "Shorts per row"
+  },
+  "youtubeMobileGrid": {
+    "message": "Use a grid in mobile Subscriptions and search"
+  },
+  "youtubeSmallSearch": {
+    "message": "Use smaller thumbnails in search"
+  },
+  "youtubeHidePlaceholders": {
+    "message": "Hide empty grid placeholders"
+  },
+  "youtubeHideBadges": {
+    "message": "Hide thumbnail badges"
+  },
+  "youtubeHideCategories": {
+    "message": "Hide categories in Home"
+  },
+  "youtubeHideViewsIcon": {
+    "message": "Hide the views icon"
+  },
+  "youtubeSeparateViews": {
+    "message": "Show views on their own line"
+  },
+  "youtubeHideVoice": {
+    "message": "Hide voice search"
+  },
+  "youtubeHideNotifications": {
+    "message": "Hide notifications"
+  },
+  "youtubeNativeTheme": {
+    "message": "YouTube appearance"
+  },
+  "youtubeHideAiSummary": {
+    "message": "Hide AI summaries"
+  },
+  "youtubeHideAiChapters": {
+    "message": "Hide automatically generated chapters when identified"
+  },
+  "youtubeHideGifs": {
+    "message": "Hide animated images in comments"
+  },
+  "youtubeHideInfo": {
+    "message": "Hide information panels"
+  },
+  "youtubeQuietHover": {
+    "message": "Remove themed hover effects"
+  },
+  "youtubeHideOpenApp": {
+    "message": "Hide links to open the mobile app"
+  },
+  "youtubeBackgroundPlayback": {
+    "message": "Keep playing when the mobile tab is hidden"
+  },
+  "youtubeStopNext": {
+    "message": "Turn off autoplay for the next video"
+  },
+  "youtubeStableVolumeOff": {
+    "message": "Turn off stable volume"
+  },
+  "youtubeAmbientOff": {
+    "message": "Turn off ambient mode"
+  },
+  "youtubeOriginalAudio": {
+    "message": "Prefer the original audio track"
+  },
+  "youtubeHideNext": {
+    "message": "Hide the Next button"
+  },
+  "youtubeHideWatermark": {
+    "message": "Hide the channel watermark"
+  },
+  "youtubeTrimMetadata": {
+    "message": "Show only essential video details"
+  },
+  "youtubeTheater": {
+    "message": "Open videos in theater mode, centered over black with only the search bar"
+  },
+  "youtubeWideTheater": {
+    "message": "Fill the window in theater mode"
+  },
+  "youtubeTheaterHeader": {
+    "message": "Reveal the theater header on hover or focus"
+  },
+  "youtubeCompactTheater": {
+    "message": "Use smaller theater controls"
+  },
+  "youtubeRestoreWatch": {
+    "message": "Keep related videos beside the player"
+  },
+  "youtubeCollapseSidebar": {
+    "message": "Collapse the sidebar when empty"
+  },
+  "youtubePlainProgress": {
+    "message": "Use a solid progress bar"
+  },
+  "youtubeClassicControls": {
+    "message": "Use compact player controls"
+  },
+  "youtubeFullscreenControls": {
+    "message": "Hide extra full screen controls"
+  },
+  "youtubeFullscreenMore": {
+    "message": "Hide More videos in full screen"
+  },
+  "youtubeRestoreMini": {
+    "message": "Show the miniplayer button"
+  },
+  "youtubeCornerFullscreen": {
+    "message": "Use the player corner for full screen"
+  },
+  "youtubeCompactPlay": {
+    "message": "Use a compact Play button"
+  },
+  "youtubeControlsBackdrop": {
+    "message": "Darken the player controls background"
+  },
+  "youtubeFullscreenTitle": {
+    "message": "Hide the full screen title"
+  },
+  "youtubeFullscreenLikes": {
+    "message": "Hide like and dislike controls in full screen"
+  },
+  "youtubeFullscreenActions": {
+    "message": "Hide the full screen actions menu"
+  },
+  "youtubeHideJumpAhead": {
+    "message": "Hide the Jump ahead button"
+  },
+  "youtubeNoNumberSeek": {
+    "message": "Disable seeking with number keys"
+  },
+  "youtubeHideInterruptions": {
+    "message": "Hide the playback interruptions message"
+  },
+  "youtubeContinuePlayback": {
+    "message": "Dismiss the inactivity prompt and continue"
+  },
+  "youtubeFullscreenChat": {
+    "message": "Hide chat only in full screen"
+  },
+  "youtubeSnapshot": {
+    "message": "Show a button to save a video frame"
+  },
+  "youtubeTranscript": {
+    "message": "Show a button to save the transcript"
+  },
+  "youtubeSaveFrame": {
+    "message": "Save frame"
+  },
+  "youtubeSaveTranscript": {
+    "message": "Save transcript"
+  },
+  "youtubeSaveUnavailable": {
+    "message": "This video resource is unavailable."
+  },
+  "youtubeHideChannelBanner": {
+    "message": "Hide channel banners"
+  },
+  "youtubeChannelVideos": {
+    "message": "Open channels on their Videos tab"
+  },
+  "youtubeWideChannel": {
+    "message": "Use the full width on channels"
+  },
+  "youtubePauseChannelTrailer": {
+    "message": "Pause channel trailers"
+  },
+  "youtubeShortsActions": {
+    "message": "Hide suggested actions in Shorts"
+  },
+  "youtubeShortsRelated": {
+    "message": "Hide the related Short from the same channel"
+  },
+  "youtubeShortsMusic": {
+    "message": "Hide music links in Shorts"
+  },
+  "youtubeShortsNoLoop": {
+    "message": "Turn off looping in Shorts"
+  },
+  "youtubeShortsHover": {
+    "message": "Show Shorts details on hover or focus"
+  },
+  "youtubeShortsRemix": {
+    "message": "Hide Remix in Shorts"
+  },
+  "youtubeEmbedShare": {
+    "message": "Hide Share in embedded players"
+  },
+  "youtubeEmbedPause": {
+    "message": "Hide suggestions when embedded videos are paused"
+  },
+  "youtubeGroupFeeds": {
+    "message": "Video lists"
+  },
+  "youtubeGroupNavigation": {
+    "message": "Navigation and appearance"
+  },
+  "youtubeGroupWatch": {
+    "message": "Video page"
+  },
+  "youtubeGroupPlayer": {
+    "message": "Player controls"
+  },
+  "youtubeGroupMobile": {
+    "message": "Mobile and embedded players"
+  },
+  "youtubeHideChannel": {
+    "message": "Hide channel"
   }
 }

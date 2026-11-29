@@ -798,5 +798,275 @@
   },
   "youtubeTidyGuide": {
     "message": "整理側邊欄和訂閱內容"
+  },
+  "youtubePrioritizeSubscriptions": {
+    "message": "在主選單中恢復訂閱內容"
+  },
+  "youtubeCleanFeeds": {
+    "message": "隱藏動態中的推薦內容和貼文"
+  },
+  "youtubeHideAsk": {
+    "message": "隱藏詢問 YouTube"
+  },
+  "youtubeHideLive": {
+    "message": "隱藏直播影片"
+  },
+  "youtubeHideStreamed": {
+    "message": "隱藏直播回放"
+  },
+  "youtubeHideMixes": {
+    "message": "隱藏混音清單"
+  },
+  "youtubeHidePlaylists": {
+    "message": "隱藏播放清單"
+  },
+  "youtubeHideMovies": {
+    "message": "隱藏電影和電視節目"
+  },
+  "youtubeHideUpcoming": {
+    "message": "隱藏即將推出的影片"
+  },
+  "youtubeHideMembers": {
+    "message": "隱藏僅限會員觀看的影片"
+  },
+  "youtubeHideCollaborations": {
+    "message": "隱藏訂閱內容中的合作影片"
+  },
+  "youtubeHideLowViews": {
+    "message": "隱藏觀看次數少於 1,000 次的相關影片"
+  },
+  "youtubeHideDubbed": {
+    "message": "隱藏標示為自動配音的影片"
+  },
+  "youtubeWatchedPercent": {
+    "message": "隱藏觀看進度達到此百分比的影片"
+  },
+  "youtubeHideDismissed": {
+    "message": "移除標示為「不感興趣」的影片"
+  },
+  "youtubeHideChannels": {
+    "message": "顯示隱藏或還原頻道的控制項"
+  },
+  "youtubeHiddenChannels": {
+    "message": "已隱藏的頻道路徑，每行一個"
+  },
+  "youtubeListHome": {
+    "message": "在首頁使用清單檢視"
+  },
+  "youtubeListSubscriptions": {
+    "message": "在訂閱內容中使用清單檢視"
+  },
+  "youtubeGridColumns": {
+    "message": "每列影片數"
+  },
+  "youtubeShortsColumns": {
+    "message": "每列 Shorts 數"
+  },
+  "youtubeMobileGrid": {
+    "message": "在行動版訂閱內容和搜尋結果中使用格狀檢視"
+  },
+  "youtubeSmallSearch": {
+    "message": "在搜尋結果中使用較小的縮圖"
+  },
+  "youtubeHidePlaceholders": {
+    "message": "隱藏空白的格狀版面佔位項目"
+  },
+  "youtubeHideBadges": {
+    "message": "隱藏縮圖標記"
+  },
+  "youtubeHideCategories": {
+    "message": "隱藏首頁分類"
+  },
+  "youtubeHideViewsIcon": {
+    "message": "隱藏觀看次數圖示"
+  },
+  "youtubeSeparateViews": {
+    "message": "將觀看次數獨立顯示在一行"
+  },
+  "youtubeHideVoice": {
+    "message": "隱藏語音搜尋"
+  },
+  "youtubeHideNotifications": {
+    "message": "隱藏通知"
+  },
+  "youtubeNativeTheme": {
+    "message": "YouTube 外觀"
+  },
+  "youtubeHideAiSummary": {
+    "message": "隱藏 AI 摘要"
+  },
+  "youtubeHideAiChapters": {
+    "message": "確認為自動產生後，隱藏章節"
+  },
+  "youtubeHideGifs": {
+    "message": "隱藏留言中的動態圖片"
+  },
+  "youtubeHideInfo": {
+    "message": "隱藏資訊面板"
+  },
+  "youtubeQuietHover": {
+    "message": "移除主題配色的游標懸停效果"
+  },
+  "youtubeHideOpenApp": {
+    "message": "隱藏開啟行動應用程式的連結"
+  },
+  "youtubeBackgroundPlayback": {
+    "message": "行動版分頁隱藏時仍繼續播放"
+  },
+  "youtubeStopNext": {
+    "message": "關閉自動播放下一部影片"
+  },
+  "youtubeStableVolumeOff": {
+    "message": "關閉穩定音量"
+  },
+  "youtubeAmbientOff": {
+    "message": "關閉環境模式"
+  },
+  "youtubeOriginalAudio": {
+    "message": "優先使用原始音訊軌"
+  },
+  "youtubeHideNext": {
+    "message": "隱藏下一部影片按鈕"
+  },
+  "youtubeHideWatermark": {
+    "message": "隱藏頻道浮水印"
+  },
+  "youtubeTrimMetadata": {
+    "message": "只顯示必要的影片資訊"
+  },
+  "youtubeTheater": {
+    "message": "以劇院模式開啟影片，置中於黑色背景，上方只留搜尋列"
+  },
+  "youtubeWideTheater": {
+    "message": "在劇院模式中填滿視窗"
+  },
+  "youtubeTheaterHeader": {
+    "message": "游標懸停或聚焦時顯示劇院模式標頭"
+  },
+  "youtubeCompactTheater": {
+    "message": "使用較小的劇院模式控制項"
+  },
+  "youtubeRestoreWatch": {
+    "message": "在播放器旁保留相關影片"
+  },
+  "youtubeCollapseSidebar": {
+    "message": "側邊欄沒有內容時將其收合"
+  },
+  "youtubePlainProgress": {
+    "message": "使用純色播放進度列"
+  },
+  "youtubeClassicControls": {
+    "message": "使用精簡的播放器控制項"
+  },
+  "youtubeFullscreenControls": {
+    "message": "隱藏全螢幕的額外控制項"
+  },
+  "youtubeFullscreenMore": {
+    "message": "全螢幕時隱藏更多影片"
+  },
+  "youtubeRestoreMini": {
+    "message": "顯示迷你播放器按鈕"
+  },
+  "youtubeCornerFullscreen": {
+    "message": "使用播放器角落按鈕進入全螢幕"
+  },
+  "youtubeCompactPlay": {
+    "message": "使用精簡的播放按鈕"
+  },
+  "youtubeControlsBackdrop": {
+    "message": "調暗播放器控制項的背景"
+  },
+  "youtubeFullscreenTitle": {
+    "message": "隱藏全螢幕標題"
+  },
+  "youtubeFullscreenLikes": {
+    "message": "全螢幕時隱藏喜歡和不喜歡控制項"
+  },
+  "youtubeFullscreenActions": {
+    "message": "隱藏全螢幕操作選單"
+  },
+  "youtubeHideJumpAhead": {
+    "message": "隱藏快轉按鈕"
+  },
+  "youtubeNoNumberSeek": {
+    "message": "停用數字鍵跳轉影片"
+  },
+  "youtubeHideInterruptions": {
+    "message": "隱藏播放中斷訊息"
+  },
+  "youtubeContinuePlayback": {
+    "message": "關閉閒置提示並繼續播放"
+  },
+  "youtubeFullscreenChat": {
+    "message": "只在全螢幕時隱藏聊天室"
+  },
+  "youtubeSnapshot": {
+    "message": "顯示儲存影片畫格的按鈕"
+  },
+  "youtubeTranscript": {
+    "message": "顯示儲存逐字稿的按鈕"
+  },
+  "youtubeSaveFrame": {
+    "message": "儲存畫格"
+  },
+  "youtubeSaveTranscript": {
+    "message": "儲存逐字稿"
+  },
+  "youtubeSaveUnavailable": {
+    "message": "無法使用此影片資源。"
+  },
+  "youtubeHideChannelBanner": {
+    "message": "隱藏頻道橫幅"
+  },
+  "youtubeChannelVideos": {
+    "message": "開啟頻道時顯示「影片」分頁"
+  },
+  "youtubeWideChannel": {
+    "message": "頻道頁面使用完整寬度"
+  },
+  "youtubePauseChannelTrailer": {
+    "message": "暫停頻道預告片"
+  },
+  "youtubeShortsActions": {
+    "message": "隱藏 Shorts 中的建議操作"
+  },
+  "youtubeShortsRelated": {
+    "message": "隱藏同一頻道的相關 Shorts"
+  },
+  "youtubeShortsMusic": {
+    "message": "隱藏 Shorts 中的音樂連結"
+  },
+  "youtubeShortsNoLoop": {
+    "message": "關閉 Shorts 循環播放"
+  },
+  "youtubeShortsHover": {
+    "message": "游標懸停或聚焦時顯示 Shorts 詳細資訊"
+  },
+  "youtubeShortsRemix": {
+    "message": "隱藏 Shorts 中的混剪功能"
+  },
+  "youtubeEmbedShare": {
+    "message": "隱藏嵌入式播放器中的分享按鈕"
+  },
+  "youtubeEmbedPause": {
+    "message": "嵌入影片暫停時隱藏建議內容"
+  },
+  "youtubeGroupFeeds": {
+    "message": "影片清單"
+  },
+  "youtubeGroupNavigation": {
+    "message": "導覽和外觀"
+  },
+  "youtubeGroupWatch": {
+    "message": "影片頁面"
+  },
+  "youtubeGroupPlayer": {
+    "message": "播放器控制項"
+  },
+  "youtubeGroupMobile": {
+    "message": "行動版和嵌入式播放器"
+  },
+  "youtubeHideChannel": {
+    "message": "隱藏頻道"
   }
 }

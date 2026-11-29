@@ -808,6 +808,41 @@
     };
   }
 
+  function youtubeSettings() {
+    const groups = {
+      Feeds: 'cleanFeeds hideAsk hideLive hideStreamed hideMixes hidePlaylists hideMovies hideUpcoming hideMembers hideCollaborations hideLowViews hideDubbed watchedPercent hideDismissed hideChannels hiddenChannels limitFeeds listHome listSubscriptions gridColumns smallSearch hidePlaceholders',
+      Navigation: 'hideShorts watchShorts fullTitles subscriptionsLogo hideHome tidyGuide prioritizeSubscriptions hideCategories hideBadges hideViewsIcon separateViews hideVoice hideNotifications nativeTheme quietHover hideChannelBanner channelVideos wideChannel pauseChannelTrailer',
+      Watch: 'hideMerch hideRelated hideEndScreen cleanSearch hidePrompts hideAiSummary hideAiChapters hideGifs hideInfo trimMetadata restoreWatch collapseSidebar fullscreenChat snapshot transcript',
+      Player: 'pausePreviews stopNext stableVolumeOff ambientOff originalAudio hideNext hideWatermark theater wideTheater theaterHeader compactTheater plainProgress classicControls fullscreenControls fullscreenMore restoreMini cornerFullscreen compactPlay controlsBackdrop fullscreenTitle fullscreenLikes fullscreenActions hideJumpAhead noNumberSeek hideInterruptions continuePlayback shortsActions shortsRelated shortsMusic shortsNoLoop shortsColumns shortsHover shortsRemix',
+      Mobile: 'mobileGrid hideOpenApp backgroundPlayback embedShare embedPause',
+    };
+    const values = {
+      gridColumns: [0, 2, 3, 4, 5, 6, 7, 8],
+      shortsColumns: [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      watchedPercent: [0, 25, 50, 75, 90, 100],
+      nativeTheme: ['auto', 'light', 'dark'],
+    };
+    const channels = el('textarea', { className: 'snippet', id: 'youtube-hidden-channels', rows: 4, spellcheck: false });
+    channels.addEventListener('change', async () => {
+      await chrome.runtime.sendMessage({ sobrio: 'youtube-channels', paths: channels.value.split(/\r?\n/).map((line) => line.trim()) });
+    });
+    syncs.push(() => {
+      if (document.activeElement !== channels) channels.value = settings.youtube.hiddenChannels.join('\n');
+    });
+    return Object.entries(groups).map(([group, keys]) => el('details', { className: 'list', open: group === 'Feeds' },
+      el('summary', { textContent: t(`youtubeGroup${group}`) }),
+      ...keys.split(' ').map((key) => {
+        const label = `youtube${key[0].toUpperCase() + key.slice(1)}`;
+        const path = `youtube.${key}`;
+        if (key === 'hiddenChannels') return row('youtube-hidden-channels', label, [channels]);
+        if (values[key]) return selectRow(path, label, () => values[key].map((value) => ({
+          value: String(value),
+          label: value === 0 || value === 'auto' ? t('auto') : key === 'watchedPercent' ? `${value}%` : String(value),
+        })));
+        return switchRow(path, label);
+      })));
+  }
+
   function build() {
     const switcherStatus = el('p', { className: 'status' });
     switcherStatus.setAttribute('role', 'status');
@@ -904,9 +939,7 @@
         switchRow('media.pauseAutoplay', 'mediaPauseAutoplay'),
         speedRules(),
         magnetSettings()),
-      panel('youtube',
-        ...Object.keys(sobrio.settings.DEFAULTS.youtube).map((key) =>
-          switchRow(`youtube.${key}`, `youtube${key[0].toUpperCase() + key.slice(1)}`))),
+      panel('youtube', ...youtubeSettings()),
       panel('blocking', blockingEditor()),
       panel('stats', statsTable()),
     ];

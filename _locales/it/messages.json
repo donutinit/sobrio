@@ -764,6 +764,276 @@
   "youtubeTidyGuide": {
     "message": "Riordina la barra laterale e le Iscrizioni"
   },
+  "youtubePrioritizeSubscriptions": {
+    "message": "Ripristina Iscrizioni nel menu principale"
+  },
+  "youtubeCleanFeeds": {
+    "message": "Nascondi suggerimenti e post nei feed"
+  },
+  "youtubeHideAsk": {
+    "message": "Nascondi Chiedi a YouTube"
+  },
+  "youtubeHideLive": {
+    "message": "Nascondi i video in diretta"
+  },
+  "youtubeHideStreamed": {
+    "message": "Nascondi le registrazioni delle dirette"
+  },
+  "youtubeHideMixes": {
+    "message": "Nascondi i Mix"
+  },
+  "youtubeHidePlaylists": {
+    "message": "Nascondi le playlist"
+  },
+  "youtubeHideMovies": {
+    "message": "Nascondi film e programmi TV"
+  },
+  "youtubeHideUpcoming": {
+    "message": "Nascondi i video in programma"
+  },
+  "youtubeHideMembers": {
+    "message": "Nascondi i video riservati agli abbonati al canale"
+  },
+  "youtubeHideCollaborations": {
+    "message": "Nascondi le collaborazioni in Iscrizioni"
+  },
+  "youtubeHideLowViews": {
+    "message": "Nascondi i video correlati con meno di 1.000 visualizzazioni"
+  },
+  "youtubeHideDubbed": {
+    "message": "Nascondi i video indicati come doppiati automaticamente"
+  },
+  "youtubeWatchedPercent": {
+    "message": "Nascondi i video guardati fino a questa percentuale"
+  },
+  "youtubeHideDismissed": {
+    "message": "Rimuovi i video segnati come Non mi interessa"
+  },
+  "youtubeHideChannels": {
+    "message": "Mostra i controlli per nascondere o ripristinare i canali"
+  },
+  "youtubeHiddenChannels": {
+    "message": "Percorsi dei canali nascosti, uno per riga"
+  },
+  "youtubeListHome": {
+    "message": "Usa la visualizzazione elenco in Home"
+  },
+  "youtubeListSubscriptions": {
+    "message": "Usa la visualizzazione elenco in Iscrizioni"
+  },
+  "youtubeGridColumns": {
+    "message": "Video per riga"
+  },
+  "youtubeShortsColumns": {
+    "message": "Shorts per riga"
+  },
+  "youtubeMobileGrid": {
+    "message": "Usa una griglia in Iscrizioni e nella ricerca su dispositivo mobile"
+  },
+  "youtubeSmallSearch": {
+    "message": "Usa miniature più piccole nella ricerca"
+  },
+  "youtubeHidePlaceholders": {
+    "message": "Nascondi gli spazi vuoti nella griglia"
+  },
+  "youtubeHideBadges": {
+    "message": "Nascondi le etichette sulle miniature"
+  },
+  "youtubeHideCategories": {
+    "message": "Nascondi le categorie in Home"
+  },
+  "youtubeHideViewsIcon": {
+    "message": "Nascondi l’icona delle visualizzazioni"
+  },
+  "youtubeSeparateViews": {
+    "message": "Mostra le visualizzazioni su una riga a parte"
+  },
+  "youtubeHideVoice": {
+    "message": "Nascondi la ricerca vocale"
+  },
+  "youtubeHideNotifications": {
+    "message": "Nascondi le notifiche"
+  },
+  "youtubeNativeTheme": {
+    "message": "Aspetto di YouTube"
+  },
+  "youtubeHideAiSummary": {
+    "message": "Nascondi i riepiloghi generati dall’IA"
+  },
+  "youtubeHideAiChapters": {
+    "message": "Nascondi i capitoli generati automaticamente quando vengono riconosciuti"
+  },
+  "youtubeHideGifs": {
+    "message": "Nascondi le immagini animate nei commenti"
+  },
+  "youtubeHideInfo": {
+    "message": "Nascondi i riquadri informativi"
+  },
+  "youtubeQuietHover": {
+    "message": "Rimuovi gli effetti al passaggio del mouse del tema"
+  },
+  "youtubeHideOpenApp": {
+    "message": "Nascondi i link per aprire l’app mobile"
+  },
+  "youtubeBackgroundPlayback": {
+    "message": "Continua la riproduzione quando la scheda mobile è nascosta"
+  },
+  "youtubeStopNext": {
+    "message": "Disattiva la riproduzione automatica del video successivo"
+  },
+  "youtubeStableVolumeOff": {
+    "message": "Disattiva il volume stabile"
+  },
+  "youtubeAmbientOff": {
+    "message": "Disattiva la modalità ambiente"
+  },
+  "youtubeOriginalAudio": {
+    "message": "Preferisci la traccia audio originale"
+  },
+  "youtubeHideNext": {
+    "message": "Nascondi il pulsante Successivo"
+  },
+  "youtubeHideWatermark": {
+    "message": "Nascondi la filigrana del canale"
+  },
+  "youtubeTrimMetadata": {
+    "message": "Mostra solo i dettagli essenziali del video"
+  },
+  "youtubeTheater": {
+    "message": "Apri i video in modalità cinema, centrati su nero e con solo la barra di ricerca"
+  },
+  "youtubeWideTheater": {
+    "message": "Usa tutta la finestra in modalità cinema"
+  },
+  "youtubeTheaterHeader": {
+    "message": "Mostra l’intestazione della modalità cinema al passaggio del mouse o quando è a fuoco"
+  },
+  "youtubeCompactTheater": {
+    "message": "Usa controlli più piccoli in modalità cinema"
+  },
+  "youtubeRestoreWatch": {
+    "message": "Tieni i video correlati accanto al player"
+  },
+  "youtubeCollapseSidebar": {
+    "message": "Riduci la barra laterale quando è vuota"
+  },
+  "youtubePlainProgress": {
+    "message": "Usa una barra di avanzamento uniforme"
+  },
+  "youtubeClassicControls": {
+    "message": "Usa i controlli compatti del player"
+  },
+  "youtubeFullscreenControls": {
+    "message": "Nascondi i controlli extra a schermo intero"
+  },
+  "youtubeFullscreenMore": {
+    "message": "Nascondi Altri video a schermo intero"
+  },
+  "youtubeRestoreMini": {
+    "message": "Mostra il pulsante del miniplayer"
+  },
+  "youtubeCornerFullscreen": {
+    "message": "Usa l’angolo del player per passare a schermo intero"
+  },
+  "youtubeCompactPlay": {
+    "message": "Usa un pulsante Riproduci compatto"
+  },
+  "youtubeControlsBackdrop": {
+    "message": "Scurisci lo sfondo dei controlli del player"
+  },
+  "youtubeFullscreenTitle": {
+    "message": "Nascondi il titolo a schermo intero"
+  },
+  "youtubeFullscreenLikes": {
+    "message": "Nascondi i controlli Mi piace e Non mi piace a schermo intero"
+  },
+  "youtubeFullscreenActions": {
+    "message": "Nascondi il menu delle azioni a schermo intero"
+  },
+  "youtubeHideJumpAhead": {
+    "message": "Nascondi il pulsante Avanti"
+  },
+  "youtubeNoNumberSeek": {
+    "message": "Disattiva la ricerca con i tasti numerici"
+  },
+  "youtubeHideInterruptions": {
+    "message": "Nascondi il messaggio sulle interruzioni della riproduzione"
+  },
+  "youtubeContinuePlayback": {
+    "message": "Chiudi l’avviso di inattività e continua la riproduzione"
+  },
+  "youtubeFullscreenChat": {
+    "message": "Nascondi la chat solo a schermo intero"
+  },
+  "youtubeSnapshot": {
+    "message": "Mostra un pulsante per salvare un fotogramma del video"
+  },
+  "youtubeTranscript": {
+    "message": "Mostra un pulsante per salvare la trascrizione"
+  },
+  "youtubeSaveFrame": {
+    "message": "Salva fotogramma"
+  },
+  "youtubeSaveTranscript": {
+    "message": "Salva trascrizione"
+  },
+  "youtubeSaveUnavailable": {
+    "message": "Questa risorsa video non è disponibile."
+  },
+  "youtubeHideChannelBanner": {
+    "message": "Nascondi i banner dei canali"
+  },
+  "youtubeChannelVideos": {
+    "message": "Apri i canali nella scheda Video"
+  },
+  "youtubeWideChannel": {
+    "message": "Usa tutta la larghezza nelle pagine dei canali"
+  },
+  "youtubePauseChannelTrailer": {
+    "message": "Metti in pausa i trailer dei canali"
+  },
+  "youtubeShortsActions": {
+    "message": "Nascondi le azioni suggerite negli Shorts"
+  },
+  "youtubeShortsRelated": {
+    "message": "Nascondi lo Short correlato dello stesso canale"
+  },
+  "youtubeShortsMusic": {
+    "message": "Nascondi i link musicali negli Shorts"
+  },
+  "youtubeShortsNoLoop": {
+    "message": "Disattiva la ripetizione negli Shorts"
+  },
+  "youtubeShortsHover": {
+    "message": "Mostra i dettagli degli Shorts al passaggio del mouse o quando sono a fuoco"
+  },
+  "youtubeShortsRemix": {
+    "message": "Nascondi Remix negli Shorts"
+  },
+  "youtubeEmbedShare": {
+    "message": "Nascondi Condividi nei player incorporati"
+  },
+  "youtubeEmbedPause": {
+    "message": "Nascondi i suggerimenti quando i video incorporati sono in pausa"
+  },
+  "youtubeGroupFeeds": {
+    "message": "Elenchi di video"
+  },
+  "youtubeGroupNavigation": {
+    "message": "Navigazione e aspetto"
+  },
+  "youtubeGroupWatch": {
+    "message": "Pagina del video"
+  },
+  "youtubeGroupPlayer": {
+    "message": "Controlli del player"
+  },
+  "youtubeGroupMobile": {
+    "message": "Player per dispositivi mobili e incorporati"
+  },
+  "youtubeHideChannel": {
+    "message": "Nascondi canale"
+  },
   "blockSite": {
     "message": "Sito bloccato"
   },

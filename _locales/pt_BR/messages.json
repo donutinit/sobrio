@@ -798,5 +798,275 @@
   },
   "youtubeTidyGuide": {
     "message": "Organizar a barra lateral e as inscrições"
+  },
+  "youtubePrioritizeSubscriptions": {
+    "message": "Restaurar Inscrições no menu principal"
+  },
+  "youtubeCleanFeeds": {
+    "message": "Esconder sugestões e publicações nos feeds"
+  },
+  "youtubeHideAsk": {
+    "message": "Esconder o Ask YouTube"
+  },
+  "youtubeHideLive": {
+    "message": "Esconder vídeos ao vivo"
+  },
+  "youtubeHideStreamed": {
+    "message": "Esconder gravações de transmissões ao vivo"
+  },
+  "youtubeHideMixes": {
+    "message": "Esconder Mixes"
+  },
+  "youtubeHidePlaylists": {
+    "message": "Esconder playlists"
+  },
+  "youtubeHideMovies": {
+    "message": "Esconder filmes e programas de TV"
+  },
+  "youtubeHideUpcoming": {
+    "message": "Esconder vídeos programados"
+  },
+  "youtubeHideMembers": {
+    "message": "Esconder vídeos exclusivos para membros"
+  },
+  "youtubeHideCollaborations": {
+    "message": "Esconder colaborações nas Inscrições"
+  },
+  "youtubeHideLowViews": {
+    "message": "Esconder vídeos relacionados com menos de 1.000 visualizações"
+  },
+  "youtubeHideDubbed": {
+    "message": "Esconder vídeos identificados como dublados automaticamente"
+  },
+  "youtubeWatchedPercent": {
+    "message": "Esconder vídeos assistidos até esta porcentagem"
+  },
+  "youtubeHideDismissed": {
+    "message": "Remover vídeos marcados como Não tenho interesse"
+  },
+  "youtubeHideChannels": {
+    "message": "Mostrar controles para ocultar ou restaurar canais"
+  },
+  "youtubeHiddenChannels": {
+    "message": "Caminhos dos canais ocultos, um por linha"
+  },
+  "youtubeListHome": {
+    "message": "Usar a visualização em lista na página inicial"
+  },
+  "youtubeListSubscriptions": {
+    "message": "Usar a visualização em lista nas Inscrições"
+  },
+  "youtubeGridColumns": {
+    "message": "Vídeos por linha"
+  },
+  "youtubeShortsColumns": {
+    "message": "Shorts por linha"
+  },
+  "youtubeMobileGrid": {
+    "message": "Usar grade nas Inscrições e na pesquisa em dispositivos móveis"
+  },
+  "youtubeSmallSearch": {
+    "message": "Usar miniaturas menores na pesquisa"
+  },
+  "youtubeHidePlaceholders": {
+    "message": "Esconder espaços vazios na grade"
+  },
+  "youtubeHideBadges": {
+    "message": "Esconder selos das miniaturas"
+  },
+  "youtubeHideCategories": {
+    "message": "Esconder categorias na página inicial"
+  },
+  "youtubeHideViewsIcon": {
+    "message": "Esconder o ícone de visualizações"
+  },
+  "youtubeSeparateViews": {
+    "message": "Mostrar as visualizações em uma linha separada"
+  },
+  "youtubeHideVoice": {
+    "message": "Esconder a pesquisa por voz"
+  },
+  "youtubeHideNotifications": {
+    "message": "Esconder notificações"
+  },
+  "youtubeNativeTheme": {
+    "message": "Aparência do YouTube"
+  },
+  "youtubeHideAiSummary": {
+    "message": "Esconder resumos de IA"
+  },
+  "youtubeHideAiChapters": {
+    "message": "Esconder capítulos identificados como gerados automaticamente"
+  },
+  "youtubeHideGifs": {
+    "message": "Esconder imagens animadas nos comentários"
+  },
+  "youtubeHideInfo": {
+    "message": "Esconder painéis de informações"
+  },
+  "youtubeQuietHover": {
+    "message": "Remover efeitos de foco com tema"
+  },
+  "youtubeHideOpenApp": {
+    "message": "Esconder links para abrir o aplicativo móvel"
+  },
+  "youtubeBackgroundPlayback": {
+    "message": "Continuar a reprodução quando a aba móvel estiver oculta"
+  },
+  "youtubeStopNext": {
+    "message": "Desativar a reprodução automática do próximo vídeo"
+  },
+  "youtubeStableVolumeOff": {
+    "message": "Desativar o volume estável"
+  },
+  "youtubeAmbientOff": {
+    "message": "Desativar o modo ambiente"
+  },
+  "youtubeOriginalAudio": {
+    "message": "Preferir a faixa de áudio original"
+  },
+  "youtubeHideNext": {
+    "message": "Esconder o botão Próximo"
+  },
+  "youtubeHideWatermark": {
+    "message": "Esconder a marca d’água do canal"
+  },
+  "youtubeTrimMetadata": {
+    "message": "Mostrar apenas os detalhes essenciais do vídeo"
+  },
+  "youtubeTheater": {
+    "message": "Abrir vídeos no modo cinema, centralizados sobre o preto e só com a barra de pesquisa"
+  },
+  "youtubeWideTheater": {
+    "message": "Preencher a janela no modo cinema"
+  },
+  "youtubeTheaterHeader": {
+    "message": "Mostrar o cabeçalho do modo cinema ao passar o cursor ou focar"
+  },
+  "youtubeCompactTheater": {
+    "message": "Usar controles menores no modo cinema"
+  },
+  "youtubeRestoreWatch": {
+    "message": "Manter vídeos relacionados ao lado do player"
+  },
+  "youtubeCollapseSidebar": {
+    "message": "Recolher a barra lateral quando estiver vazia"
+  },
+  "youtubePlainProgress": {
+    "message": "Usar uma barra de progresso sólida"
+  },
+  "youtubeClassicControls": {
+    "message": "Usar controles compactos no player"
+  },
+  "youtubeFullscreenControls": {
+    "message": "Esconder controles extras em tela cheia"
+  },
+  "youtubeFullscreenMore": {
+    "message": "Esconder Mais vídeos em tela cheia"
+  },
+  "youtubeRestoreMini": {
+    "message": "Mostrar o botão do miniplayer"
+  },
+  "youtubeCornerFullscreen": {
+    "message": "Usar o canto do player para entrar em tela cheia"
+  },
+  "youtubeCompactPlay": {
+    "message": "Usar um botão Reproduzir compacto"
+  },
+  "youtubeControlsBackdrop": {
+    "message": "Escurecer o fundo dos controles do player"
+  },
+  "youtubeFullscreenTitle": {
+    "message": "Esconder o título em tela cheia"
+  },
+  "youtubeFullscreenLikes": {
+    "message": "Esconder os controles de gostei e não gostei em tela cheia"
+  },
+  "youtubeFullscreenActions": {
+    "message": "Esconder o menu de ações em tela cheia"
+  },
+  "youtubeHideJumpAhead": {
+    "message": "Esconder o botão Avançar"
+  },
+  "youtubeNoNumberSeek": {
+    "message": "Desativar a busca com as teclas numéricas"
+  },
+  "youtubeHideInterruptions": {
+    "message": "Esconder a mensagem de interrupção da reprodução"
+  },
+  "youtubeContinuePlayback": {
+    "message": "Dispensar o aviso de inatividade e continuar"
+  },
+  "youtubeFullscreenChat": {
+    "message": "Esconder o chat apenas em tela cheia"
+  },
+  "youtubeSnapshot": {
+    "message": "Mostrar um botão para salvar um quadro do vídeo"
+  },
+  "youtubeTranscript": {
+    "message": "Mostrar um botão para salvar a transcrição"
+  },
+  "youtubeSaveFrame": {
+    "message": "Salvar quadro"
+  },
+  "youtubeSaveTranscript": {
+    "message": "Salvar transcrição"
+  },
+  "youtubeSaveUnavailable": {
+    "message": "Este recurso do vídeo está indisponível."
+  },
+  "youtubeHideChannelBanner": {
+    "message": "Esconder banners dos canais"
+  },
+  "youtubeChannelVideos": {
+    "message": "Abrir os canais na guia Vídeos"
+  },
+  "youtubeWideChannel": {
+    "message": "Usar toda a largura nos canais"
+  },
+  "youtubePauseChannelTrailer": {
+    "message": "Pausar trailers dos canais"
+  },
+  "youtubeShortsActions": {
+    "message": "Esconder ações sugeridas nos Shorts"
+  },
+  "youtubeShortsRelated": {
+    "message": "Esconder o Short relacionado do mesmo canal"
+  },
+  "youtubeShortsMusic": {
+    "message": "Esconder links de música nos Shorts"
+  },
+  "youtubeShortsNoLoop": {
+    "message": "Desativar a repetição nos Shorts"
+  },
+  "youtubeShortsHover": {
+    "message": "Mostrar detalhes dos Shorts ao passar o cursor ou focar"
+  },
+  "youtubeShortsRemix": {
+    "message": "Esconder Remix nos Shorts"
+  },
+  "youtubeEmbedShare": {
+    "message": "Esconder Compartilhar nos players incorporados"
+  },
+  "youtubeEmbedPause": {
+    "message": "Esconder sugestões quando vídeos incorporados estiverem pausados"
+  },
+  "youtubeGroupFeeds": {
+    "message": "Listas de vídeos"
+  },
+  "youtubeGroupNavigation": {
+    "message": "Navegação e aparência"
+  },
+  "youtubeGroupWatch": {
+    "message": "Página do vídeo"
+  },
+  "youtubeGroupPlayer": {
+    "message": "Controles do player"
+  },
+  "youtubeGroupMobile": {
+    "message": "Dispositivos móveis e players incorporados"
+  },
+  "youtubeHideChannel": {
+    "message": "Esconder canal"
   }
 }

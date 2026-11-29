@@ -798,5 +798,275 @@
   },
   "youtubeTidyGuide": {
     "message": "サイドバーと登録チャンネルを整理"
+  },
+  "youtubePrioritizeSubscriptions": {
+    "message": "メインメニューに登録チャンネルを戻す"
+  },
+  "youtubeCleanFeeds": {
+    "message": "フィードのおすすめと投稿を非表示"
+  },
+  "youtubeHideAsk": {
+    "message": "YouTubeに質問を非表示"
+  },
+  "youtubeHideLive": {
+    "message": "ライブ動画を非表示"
+  },
+  "youtubeHideStreamed": {
+    "message": "ライブ配信のアーカイブを非表示"
+  },
+  "youtubeHideMixes": {
+    "message": "ミックスを非表示"
+  },
+  "youtubeHidePlaylists": {
+    "message": "再生リストを非表示"
+  },
+  "youtubeHideMovies": {
+    "message": "映画とテレビ番組を非表示"
+  },
+  "youtubeHideUpcoming": {
+    "message": "今後の動画を非表示"
+  },
+  "youtubeHideMembers": {
+    "message": "メンバー限定動画を非表示"
+  },
+  "youtubeHideCollaborations": {
+    "message": "登録チャンネルのコラボ動画を非表示"
+  },
+  "youtubeHideLowViews": {
+    "message": "再生回数が1000回未満の関連動画を非表示"
+  },
+  "youtubeHideDubbed": {
+    "message": "自動吹き替えと表示された動画を非表示"
+  },
+  "youtubeWatchedPercent": {
+    "message": "指定した割合まで視聴した動画を非表示"
+  },
+  "youtubeHideDismissed": {
+    "message": "興味なしにした動画を削除"
+  },
+  "youtubeHideChannels": {
+    "message": "チャンネルを非表示または復元する操作を表示"
+  },
+  "youtubeHiddenChannels": {
+    "message": "非表示にするチャンネルのパスを1行に1つ入力"
+  },
+  "youtubeListHome": {
+    "message": "ホームをリスト表示にする"
+  },
+  "youtubeListSubscriptions": {
+    "message": "登録チャンネルをリスト表示にする"
+  },
+  "youtubeGridColumns": {
+    "message": "1行あたりの動画数"
+  },
+  "youtubeShortsColumns": {
+    "message": "1行あたりのショート動画数"
+  },
+  "youtubeMobileGrid": {
+    "message": "モバイルの登録チャンネルと検索をグリッド表示にする"
+  },
+  "youtubeSmallSearch": {
+    "message": "検索結果のサムネイルを小さくする"
+  },
+  "youtubeHidePlaceholders": {
+    "message": "空のグリッド枠を非表示"
+  },
+  "youtubeHideBadges": {
+    "message": "サムネイルのバッジを非表示"
+  },
+  "youtubeHideCategories": {
+    "message": "ホームのカテゴリを非表示"
+  },
+  "youtubeHideViewsIcon": {
+    "message": "再生回数のアイコンを非表示"
+  },
+  "youtubeSeparateViews": {
+    "message": "再生回数を別の行に表示"
+  },
+  "youtubeHideVoice": {
+    "message": "音声検索を非表示"
+  },
+  "youtubeHideNotifications": {
+    "message": "通知を非表示"
+  },
+  "youtubeNativeTheme": {
+    "message": "YouTubeの外観"
+  },
+  "youtubeHideAiSummary": {
+    "message": "AIによる要約を非表示"
+  },
+  "youtubeHideAiChapters": {
+    "message": "自動生成と判定されたチャプターを非表示"
+  },
+  "youtubeHideGifs": {
+    "message": "コメント内のアニメーション画像を非表示"
+  },
+  "youtubeHideInfo": {
+    "message": "情報パネルを非表示"
+  },
+  "youtubeQuietHover": {
+    "message": "テーマに合わせたホバー効果をなくす"
+  },
+  "youtubeHideOpenApp": {
+    "message": "モバイルアプリを開くリンクを非表示"
+  },
+  "youtubeBackgroundPlayback": {
+    "message": "モバイルでタブを隠しても再生を続ける"
+  },
+  "youtubeStopNext": {
+    "message": "次の動画の自動再生をオフ"
+  },
+  "youtubeStableVolumeOff": {
+    "message": "音量の均一化をオフ"
+  },
+  "youtubeAmbientOff": {
+    "message": "アンビエントモードをオフ"
+  },
+  "youtubeOriginalAudio": {
+    "message": "元の音声トラックを優先"
+  },
+  "youtubeHideNext": {
+    "message": "次へボタンを非表示"
+  },
+  "youtubeHideWatermark": {
+    "message": "チャンネルの透かしを非表示"
+  },
+  "youtubeTrimMetadata": {
+    "message": "動画の詳細を必要なものだけ表示"
+  },
+  "youtubeTheater": {
+    "message": "検索バーだけを残し、黒い背景の中央に動画を表示するシアターモードで開く"
+  },
+  "youtubeWideTheater": {
+    "message": "シアターモードでウィンドウ幅いっぱいに表示"
+  },
+  "youtubeTheaterHeader": {
+    "message": "ホバーまたはフォーカスでシアターのヘッダーを表示"
+  },
+  "youtubeCompactTheater": {
+    "message": "シアターの操作ボタンを小さくする"
+  },
+  "youtubeRestoreWatch": {
+    "message": "プレーヤーの横に関連動画を表示"
+  },
+  "youtubeCollapseSidebar": {
+    "message": "空のサイドバーを折りたたむ"
+  },
+  "youtubePlainProgress": {
+    "message": "単色の再生バーを使う"
+  },
+  "youtubeClassicControls": {
+    "message": "コンパクトなプレーヤー操作を使う"
+  },
+  "youtubeFullscreenControls": {
+    "message": "全画面表示の追加操作を非表示"
+  },
+  "youtubeFullscreenMore": {
+    "message": "全画面表示で他の動画を非表示"
+  },
+  "youtubeRestoreMini": {
+    "message": "ミニプレーヤーのボタンを表示"
+  },
+  "youtubeCornerFullscreen": {
+    "message": "プレーヤーの隅で全画面表示にする"
+  },
+  "youtubeCompactPlay": {
+    "message": "コンパクトな再生ボタンを使う"
+  },
+  "youtubeControlsBackdrop": {
+    "message": "プレーヤー操作部分の背景を暗くする"
+  },
+  "youtubeFullscreenTitle": {
+    "message": "全画面表示のタイトルを非表示"
+  },
+  "youtubeFullscreenLikes": {
+    "message": "全画面表示で高評価と低評価の操作を非表示"
+  },
+  "youtubeFullscreenActions": {
+    "message": "全画面表示の操作メニューを非表示"
+  },
+  "youtubeHideJumpAhead": {
+    "message": "先へスキップボタンを非表示"
+  },
+  "youtubeNoNumberSeek": {
+    "message": "数字キーでのシークを無効化"
+  },
+  "youtubeHideInterruptions": {
+    "message": "再生中断のメッセージを非表示"
+  },
+  "youtubeContinuePlayback": {
+    "message": "操作確認を閉じて再生を続ける"
+  },
+  "youtubeFullscreenChat": {
+    "message": "全画面表示のときだけチャットを非表示"
+  },
+  "youtubeSnapshot": {
+    "message": "動画のフレームを保存するボタンを表示"
+  },
+  "youtubeTranscript": {
+    "message": "文字起こしを保存するボタンを表示"
+  },
+  "youtubeSaveFrame": {
+    "message": "フレームを保存"
+  },
+  "youtubeSaveTranscript": {
+    "message": "文字起こしを保存"
+  },
+  "youtubeSaveUnavailable": {
+    "message": "この動画のデータは利用できません。"
+  },
+  "youtubeHideChannelBanner": {
+    "message": "チャンネルのバナーを非表示"
+  },
+  "youtubeChannelVideos": {
+    "message": "チャンネルを動画タブで開く"
+  },
+  "youtubeWideChannel": {
+    "message": "チャンネルを画面幅いっぱいに表示"
+  },
+  "youtubePauseChannelTrailer": {
+    "message": "チャンネルの予告編を一時停止"
+  },
+  "youtubeShortsActions": {
+    "message": "ショート動画のおすすめ操作を非表示"
+  },
+  "youtubeShortsRelated": {
+    "message": "同じチャンネルの関連ショート動画を非表示"
+  },
+  "youtubeShortsMusic": {
+    "message": "ショート動画の音楽リンクを非表示"
+  },
+  "youtubeShortsNoLoop": {
+    "message": "ショート動画のループ再生をオフ"
+  },
+  "youtubeShortsHover": {
+    "message": "ホバーまたはフォーカスでショート動画の詳細を表示"
+  },
+  "youtubeShortsRemix": {
+    "message": "ショート動画のリミックスを非表示"
+  },
+  "youtubeEmbedShare": {
+    "message": "埋め込みプレーヤーの共有を非表示"
+  },
+  "youtubeEmbedPause": {
+    "message": "埋め込み動画の一時停止中におすすめを非表示"
+  },
+  "youtubeGroupFeeds": {
+    "message": "動画リスト"
+  },
+  "youtubeGroupNavigation": {
+    "message": "ナビゲーションと外観"
+  },
+  "youtubeGroupWatch": {
+    "message": "動画ページ"
+  },
+  "youtubeGroupPlayer": {
+    "message": "プレーヤー操作"
+  },
+  "youtubeGroupMobile": {
+    "message": "モバイルと埋め込みプレーヤー"
+  },
+  "youtubeHideChannel": {
+    "message": "チャンネルを非表示"
   }
 }

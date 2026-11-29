@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // YouTube controls inspired by Control Panel for YouTube. Implementation for sobrio.
 (() => {
+  const extras = typeof module === 'object' ? require('./youtube-ui.js') : sobrio.youtubeUI;
   const SUBSCRIPTIONS = '/feed/subscriptions';
   const HOME_INTENT = 'sobrio-home';
   const guideItems = 'ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer, ytm-pivot-bar-item-renderer, yt-navigation-item-view-model';
@@ -99,7 +100,7 @@
       [${overflow}], [${capped}] :is(ytd-continuation-item-renderer, ytm-continuation-item-renderer)
       { display: none !important; }
       @media (min-width: 1100px) {
-        ytd-browse[data-sobrio-feed-grid] ytd-rich-grid-renderer {
+        html:not([data-sobrio-yt-grid-choice]) ytd-browse[data-sobrio-feed-grid] ytd-rich-grid-renderer {
           --ytd-rich-grid-items-per-row: 4 !important;
           --ytd-rich-grid-posts-per-row: 4 !important;
           --ytd-rich-grid-slim-items-per-row: 4 !important;
@@ -111,13 +112,26 @@
   };
 
   function stylesheet(settings) {
-    return Object.entries(CSS).filter(([key]) => settings[key]).map(([, css]) => css).join('\n');
+    const basic = Object.entries(CSS).filter(([key]) => settings[key]).map(([, css]) => css).join('\n');
+    return [basic, extras.stylesheet(settings)].filter(Boolean).join('\n');
   }
 
   if (typeof module === 'object') module.exports = { watchUrl, stylesheet };
   if (typeof document === 'undefined') return;
 
   const root = document.documentElement;
+  const embedded = location.pathname.startsWith('/embed/');
+  if (embedded) {
+    const embedStyle = document.createElement('style');
+    sobrio.onSettings(({ youtube }) => {
+      const css = extras.stylesheet(youtube, true);
+      if (embedStyle.textContent !== css) embedStyle.textContent = css;
+      if (css && !embedStyle.isConnected) root.append(embedStyle);
+    });
+    return;
+  }
+  if (window !== window.top || !['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(location.hostname)) return;
+  const tools = sobrio.youtubeTools.mount();
   let current;
   let commentsUntil = 0;
   let commentsTimer;
@@ -176,7 +190,7 @@
         feedObserver ??= new MutationObserver(scheduleFeed);
         feedObserver.observe(target, {
           childList: true, subtree: true, attributes: true,
-          attributeFilter: ['href', 'hidden', 'aria-hidden', 'page-subtype', 'overlay-style'],
+          attributeFilter: ['href', 'hidden', 'aria-hidden', 'page-subtype', 'overlay-style', 'data-sobrio-yt-filtered'],
         });
       } else {
         cancelAnimationFrame(feedFrame);
@@ -240,8 +254,12 @@
       return;
     }
     const target = shortsDestination(url);
-    if (!target) return;
-    followLink(event, link, target);
+    if (target) followLink(event, link, target);
+    else if (current.channelVideos && sobrio.youtubeTools.channelPath(link.href) === url.pathname.replace(/\/$/, '') &&
+             url.origin === location.origin) {
+      url.pathname = url.pathname.replace(/\/$/, '') + '/videos';
+      followLink(event, link, url.href);
+    }
   }
 
   function followLink(event, link, target) {
@@ -317,8 +335,13 @@
     refreshComments();
     const next = settings.youtube;
     const enablingPreviews = next.pausePreviews && !current?.pausePreviews;
-    if (current && Object.keys(next).every((key) => next[key] === current[key])) return;
+    if (current && JSON.stringify(next) === JSON.stringify(current)) return;
     current = next;
+    const native = ['originalAudio', 'stableVolumeOff', 'ambientOff', 'backgroundPlayback', 'hideAiChapters']
+      .filter((key) => current[key]).join(' ');
+    if (native) root.setAttribute('data-sobrio-yt-player', native);
+    else root.removeAttribute('data-sobrio-yt-player');
+    tools.apply(current);
     if (!current.subscriptionsLogo) restoreLogo();
     const css = stylesheet(current);
     if (css && !style) {
@@ -327,7 +350,7 @@
       root.append(style);
     }
     if (style) style.textContent = css;
-    const changesLinks = current.watchShorts || current.hideShorts || current.subscriptionsLogo || current.hideHome;
+    const changesLinks = current.watchShorts || current.hideShorts || current.subscriptionsLogo || current.hideHome || current.channelVideos;
     for (const name of navigationEvents) {
       window[changesLinks ? 'addEventListener' : 'removeEventListener'](name, navigation, true);
     }
@@ -343,8 +366,11 @@
   function onRoute() {
     route();
     root.toggleAttribute(subscriptions, current.tidyGuide && location.pathname === SUBSCRIPTIONS);
+    root.toggleAttribute('data-sobrio-yt-grid-choice',
+      Boolean(current.gridColumns || (location.pathname === '/' ? current.listHome : current.listSubscriptions)));
     watchFeed();
     watchDescription();
+    tools.route();
     if (current.subscriptionsLogo) updateLogo();
   }
 })();
