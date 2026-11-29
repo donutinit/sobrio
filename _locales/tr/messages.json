@@ -792,5 +792,11 @@
   },
   "youtubePausePreviews": {
     "message": "Satır içi video önizlemelerini gizle"
+  },
+  "youtubeLimitFeeds": {
+    "message": "Ana Sayfa ve Abonelikler'de yalnızca ilk 16 videoyu göster"
+  },
+  "youtubeTidyGuide": {
+    "message": "Kenar çubuğunu ve Abonelikler'i sadeleştir"
   }
 }

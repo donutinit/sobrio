@@ -792,5 +792,11 @@
   },
   "youtubePausePreviews": {
     "message": "Beágyazott videóelőnézetek elrejtése"
+  },
+  "youtubeLimitFeeds": {
+    "message": "Csak az első 16 videó megjelenítése a kezdőlapon és az Előfizetések lapon"
+  },
+  "youtubeTidyGuide": {
+    "message": "Az oldalsáv és az Előfizetések oldal letisztítása"
   }
 }

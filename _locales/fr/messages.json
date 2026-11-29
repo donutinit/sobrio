@@ -792,5 +792,11 @@
   },
   "youtubePausePreviews": {
     "message": "Masquer les aperçus vidéo intégrés"
+  },
+  "youtubeLimitFeeds": {
+    "message": "Limiter à 16 vidéos les pages Accueil et Abonnements"
+  },
+  "youtubeTidyGuide": {
+    "message": "Épurer la barre latérale et les abonnements"
   }
 }

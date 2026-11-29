@@ -792,5 +792,11 @@
   },
   "youtubePausePreviews": {
     "message": "Ukryj podglądy filmów odtwarzane w miejscu"
+  },
+  "youtubeLimitFeeds": {
+    "message": "Pokazuj tylko pierwsze 16 filmów na stronie głównej i w Subskrypcjach"
+  },
+  "youtubeTidyGuide": {
+    "message": "Uporządkuj pasek boczny i Subskrypcje"
   }
 }

@@ -792,5 +792,11 @@
   },
   "youtubePausePreviews": {
     "message": "Ascunde previzualizările video din pagină"
+  },
+  "youtubeLimitFeeds": {
+    "message": "Afișează doar primele 16 videoclipuri în Acasă și Abonamente"
+  },
+  "youtubeTidyGuide": {
+    "message": "Aranjează bara laterală și Abonamente"
   }
 }

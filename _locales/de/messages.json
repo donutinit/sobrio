@@ -792,5 +792,11 @@
   },
   "youtubePausePreviews": {
     "message": "Inlinevorschauen ausblenden"
+  },
+  "youtubeLimitFeeds": {
+    "message": "Nur die ersten 16 Videos auf Startseite und Abos anzeigen"
+  },
+  "youtubeTidyGuide": {
+    "message": "Seitenleiste und Abos aufräumen"
   }
 }

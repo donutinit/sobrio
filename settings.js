@@ -29,7 +29,7 @@
     youtube: {
       hideShorts: false, watchShorts: false, fullTitles: false, subscriptionsLogo: false,
       hideMerch: false, hideHome: false, hideRelated: false, hideEndScreen: false,
-      cleanSearch: false, hidePrompts: false, pausePreviews: false,
+      cleanSearch: false, hidePrompts: false, pausePreviews: false, limitFeeds: false, tidyGuide: false,
     },
     exceptions: { local: true },
     shortcuts: [],

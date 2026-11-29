@@ -792,5 +792,11 @@
   },
   "youtubePausePreviews": {
     "message": "Sembunyikan pratinjau video di halaman"
+  },
+  "youtubeLimitFeeds": {
+    "message": "Tampilkan hanya 16 video pertama di Beranda dan Subscription"
+  },
+  "youtubeTidyGuide": {
+    "message": "Rapikan sidebar dan Subscription"
   }
 }

@@ -792,5 +792,11 @@
   },
   "youtubePausePreviews": {
     "message": "인라인 동영상 미리보기 숨기기"
+  },
+  "youtubeLimitFeeds": {
+    "message": "홈과 구독에서 처음 16개 동영상만 표시"
+  },
+  "youtubeTidyGuide": {
+    "message": "사이드바와 구독 정돈"
   }
 }

@@ -87,7 +87,7 @@ Browsers keep the focus in the address bar on a new tab, and no extension can ta
 
 ### A quieter YouTube
 
-Under Settings › YouTube, you can hide Shorts, open shared Shorts in the regular player, show full video titles, and make the logo open Subscriptions. Separate switches hide shopping, the Home feed, related videos, end screens and cards, extra suggestions in search, comments and chat, and inline previews. With Hide Shorts enabled, the Shorts feed opens Subscriptions. Enable the regular player option as well to watch an individual Short from a direct link. All YouTube controls are off by default and also apply during a temporary site pass when enabled.
+Under Settings › YouTube, you can hide Shorts, open shared Shorts in the regular player, show full video titles, and make the logo open Subscriptions. Separate switches hide shopping, related videos, end screens and cards, extra suggestions in search, comments and chat, and inline previews. With Hide the Home feed enabled, opening YouTube lands on Subscriptions. The Home button still opens the full feed. With Hide Shorts enabled, the Shorts feed opens Subscriptions. Enable the regular player option as well to watch an individual Short from a direct link. You can cap Home and Subscriptions at 16 visible videos and clean up the sidebar and subscription feed. All YouTube controls are off by default and also apply during a temporary site pass when enabled.
 
 Thanks to [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) and its creator, insin, for inspiring these controls.
 

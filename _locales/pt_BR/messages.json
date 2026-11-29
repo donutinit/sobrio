@@ -792,5 +792,11 @@
   },
   "youtubePausePreviews": {
     "message": "Esconder prévias de vídeo na página"
+  },
+  "youtubeLimitFeeds": {
+    "message": "Mostrar apenas os 16 primeiros vídeos na página inicial e nas inscrições"
+  },
+  "youtubeTidyGuide": {
+    "message": "Organizar a barra lateral e as inscrições"
   }
 }

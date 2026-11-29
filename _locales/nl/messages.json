@@ -792,5 +792,11 @@
   },
   "youtubePausePreviews": {
     "message": "Videovoorbeelden in de pagina verbergen"
+  },
+  "youtubeLimitFeeds": {
+    "message": "Alleen de eerste 16 video's op Home en in Abonnementen tonen"
+  },
+  "youtubeTidyGuide": {
+    "message": "De zijbalk en Abonnementen opschonen"
   }
 }

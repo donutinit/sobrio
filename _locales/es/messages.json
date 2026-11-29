@@ -792,5 +792,11 @@
   },
   "youtubePausePreviews": {
     "message": "Ocultar vistas previas de video en línea"
+  },
+  "youtubeLimitFeeds": {
+    "message": "Mostrar solo los primeros 16 videos en Inicio y Suscripciones"
+  },
+  "youtubeTidyGuide": {
+    "message": "Limpiar la barra lateral y Suscripciones"
   }
 }

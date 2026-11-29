@@ -365,6 +365,12 @@
   "youtubePausePreviews": {
     "message": "Ẩn bản xem trước video trong trang"
   },
+  "youtubeLimitFeeds": {
+    "message": "Chỉ hiện 16 video đầu tiên trong Trang chủ và mục Đăng ký"
+  },
+  "youtubeTidyGuide": {
+    "message": "Dọn dẹp thanh bên và mục Đăng ký"
+  },
   "tab_stats": {
     "message": "Thống kê"
   },

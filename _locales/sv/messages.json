@@ -792,5 +792,11 @@
   },
   "youtubePausePreviews": {
     "message": "Dölj videoförhandsvisningar i flödet"
+  },
+  "youtubeLimitFeeds": {
+    "message": "Visa bara de första 16 videorna på startsidan och under Prenumerationer"
+  },
+  "youtubeTidyGuide": {
+    "message": "Städa upp sidofältet och Prenumerationer"
   }
 }

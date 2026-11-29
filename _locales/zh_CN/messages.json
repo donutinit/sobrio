@@ -792,5 +792,11 @@
   },
   "youtubePausePreviews": {
     "message": "隐藏视频内嵌预览"
+  },
+  "youtubeLimitFeeds": {
+    "message": "首页和订阅内容中只显示前 16 个视频"
+  },
+  "youtubeTidyGuide": {
+    "message": "整理侧边栏和订阅内容"
   }
 }

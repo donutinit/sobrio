@@ -792,5 +792,11 @@
   },
   "youtubePausePreviews": {
     "message": "Hide inline video previews"
+  },
+  "youtubeLimitFeeds": {
+    "message": "Show only the first 16 videos in Home and Subscriptions"
+  },
+  "youtubeTidyGuide": {
+    "message": "Clean up the sidebar and Subscriptions"
   }
 }

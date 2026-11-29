@@ -792,5 +792,11 @@
   },
   "youtubePausePreviews": {
     "message": "動画内のプレビューを非表示"
+  },
+  "youtubeLimitFeeds": {
+    "message": "ホームと登録チャンネルには最初の16本だけ表示"
+  },
+  "youtubeTidyGuide": {
+    "message": "サイドバーと登録チャンネルを整理"
   }
 }

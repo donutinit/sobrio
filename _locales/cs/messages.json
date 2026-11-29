@@ -792,5 +792,11 @@
   },
   "youtubePausePreviews": {
     "message": "Skrýt náhledy videí přímo na stránce"
+  },
+  "youtubeLimitFeeds": {
+    "message": "Zobrazovat jen prvních 16 videí na domovské stránce a v odběrech"
+  },
+  "youtubeTidyGuide": {
+    "message": "Uspořádat postranní panel a odběry"
   }
 }

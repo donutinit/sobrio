@@ -758,6 +758,12 @@
   "youtubePausePreviews": {
     "message": "Nascondi le anteprime video in linea"
   },
+  "youtubeLimitFeeds": {
+    "message": "Mostra solo i primi 16 video in Home e Iscrizioni"
+  },
+  "youtubeTidyGuide": {
+    "message": "Riordina la barra laterale e le Iscrizioni"
+  },
   "blockSite": {
     "message": "Sito bloccato"
   },
