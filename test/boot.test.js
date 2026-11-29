@@ -75,8 +75,11 @@ test('the switcher is a content script of the top frame, with the files a late t
   assert.deepEqual(entry.js, ['stats.js', 'match.js', 'icons.js', 'switcher-css.js', 'switcher.js']);
   assert.equal(entry.run_at, 'document_start');
   assert.equal(entry.all_frames, undefined);
-  // settings.js is in the page already, from the content scripts of every frame.
-  assert.ok(manifest.content_scripts.some((script) => script.all_frames && script.js.includes('settings.js')));
+  // The shared helpers are in the page already, from the content scripts of every frame.
+  const shared = ['blocking.js', 'settings.js'];
+  for (const helper of shared) {
+    assert.ok(manifest.content_scripts.some((script) => script.all_frames && script.js.includes(helper)));
+  }
   const late = /files: \[([^\]]+)\]/.exec(read('background.js'))[1].split(',').map((name) => name.trim().replace(/'/g, ''));
-  assert.deepEqual(late, ['settings.js', ...entry.js]);
+  assert.deepEqual(late, [...shared, ...entry.js]);
 });

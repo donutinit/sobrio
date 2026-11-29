@@ -717,5 +717,44 @@
   },
   "localLeftAlone": {
     "message": "Les adresses locales ne sont pas touchées : modifiez-le dans les paramètres"
+  },
+  "tab_blocking": {
+    "message": "Blocage de sites"
+  },
+  "blockSite": {
+    "message": "Site bloqué"
+  },
+  "blockDomains": {
+    "message": "Domaines et sous-domaines"
+  },
+  "blockDays": {
+    "message": "Jours"
+  },
+  "blockAllDay": {
+    "message": "Toute la journée"
+  },
+  "blockStart": {
+    "message": "Heure de début"
+  },
+  "blockEnd": {
+    "message": "Heure de fin"
+  },
+  "blockMax": {
+    "message": "Durée maximale par accès"
+  },
+  "blockHelp": {
+    "message": "Utilisez l’heure locale. Dans le switcher, ajoutez $$5 ou $$5' au titre d’un marque-page pour cinq minutes, ou $$30\" pour trente secondes."
+  },
+  "blockInvalid": {
+    "message": "Vérifiez les domaines, les jours, les heures et la durée maximale. Chaque domaine ne peut appartenir qu’à une seule règle."
+  },
+  "blockPass": {
+    "message": "Accès temporaire"
+  },
+  "blockNoRule": {
+    "message": "Ce marque-page n’a aucune règle de blocage."
+  },
+  "blockLimit": {
+    "message": "Durée maximale par accès"
   }
 }

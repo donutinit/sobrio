@@ -717,5 +717,44 @@
   },
   "magnetFailed": {
     "message": "Không gửi được liên kết magnet"
+  },
+  "tab_blocking": {
+    "message": "Chặn trang web"
+  },
+  "blockSite": {
+    "message": "Trang web bị chặn"
+  },
+  "blockDomains": {
+    "message": "Tên miền và tên miền phụ"
+  },
+  "blockDays": {
+    "message": "Ngày"
+  },
+  "blockAllDay": {
+    "message": "Cả ngày"
+  },
+  "blockStart": {
+    "message": "Giờ bắt đầu"
+  },
+  "blockEnd": {
+    "message": "Giờ kết thúc"
+  },
+  "blockMax": {
+    "message": "Thời lượng tối đa mỗi lượt"
+  },
+  "blockHelp": {
+    "message": "Dùng giờ địa phương. Trong switcher, thêm $$5 hoặc $$5' vào tiêu đề dấu trang để mở tạm trong năm phút, hoặc $$30\" để mở tạm trong ba mươi giây."
+  },
+  "blockInvalid": {
+    "message": "Kiểm tra tên miền, ngày, giờ và thời lượng tối đa. Mỗi tên miền chỉ có thể thuộc một quy tắc."
+  },
+  "blockPass": {
+    "message": "Mở tạm thời"
+  },
+  "blockNoRule": {
+    "message": "Dấu trang này không có quy tắc chặn."
+  },
+  "blockLimit": {
+    "message": "Thời lượng tối đa mỗi lượt"
   }
 }

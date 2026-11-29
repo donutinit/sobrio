@@ -257,6 +257,23 @@
       };
     }
 
+    function passRow(bookmark, seconds) {
+      const pass = { key: `pass:${bookmark.id}`, title: match.displayTitle(bookmark),
+        sub: `${t('blockPass')} · ${seconds ? sobrio.blocking.format(seconds) + ' · ' : ''}${match.shortUrl(bookmark.url)}` };
+      pass.run = async (newTab) => {
+        const response = await send({
+          sobrio: 'block-pass', id: bookmark.id, seconds, newTab, record: settings.switcher.memory,
+        }).catch(() => null);
+        if (response?.status === 'ok') return true;
+        pass.sub = response?.status === 'limit'
+          ? `${t('blockLimit')} · ${sobrio.blocking.format(response.max)}`
+          : t(response?.status === 'missing' ? 'blockNoRule' : 'blockInvalid');
+        render();
+        return false;
+      };
+      return pass;
+    }
+
     function engineRow(engine, query) {
       return {
         title: t('searchOn', query.trim(), engine.name),
@@ -319,16 +336,20 @@
       if (state.manual && !modes.includes(state.mode)) state = { mode: modes[0], manual: false };
       const now = Date.now();
       const boost = settings.switcher.memory && lists ? (b) => sobrio.stats.boostOf(lists.stats[b.url], now) : undefined;
-      const results = settings.switcher.bookmarks && lists
+      const pass = settings.switcher.bookmarks && settings.switcher.commands && sobrio.blocking.command(query);
+      const passRows = pass && lists ? lists.bookmarks
+        .filter((bookmark) => bookmark.title.trim().toLowerCase() === pass.title.toLowerCase() && match.siteHost(bookmark.url))
+        .map((bookmark) => passRow(bookmark, pass.seconds)) : [];
+      const results = !pass && settings.switcher.bookmarks && lists
         ? match.searchBookmarks(lists.bookmarks, query, undefined, settings.switcher.precision, boost)
         : [];
       const parsed = match.parseCommand(query, settings.switcher.commandNames);
       const command = parsed && commandAllowed(parsed) ? parsed : null;
-      state = match.autoMode(state, query, !lists || results.length > 0 || command !== null, modes, settings.switcher.autoSearch);
+      state = match.autoMode(state, query, !lists || Boolean(pass) || results.length > 0 || command !== null, modes, settings.switcher.autoSearch);
       rows = [];
       if (state.mode === 'bookmarks') {
         if (command) rows.push(commandRow(command, query));
-        rows.push(...results.map(bookmarkRow));
+        rows.push(...passRows, ...results.map(bookmarkRow));
       } else if (query.trim()) {
         rows.push(engineRow(match.engineById(state.mode, settings.switcher), query));
       }
@@ -413,8 +434,7 @@
       pendingEnter = null;
       const row = rows[i];
       if (!row) return;
-      await row.run(newTab);
-      close();
+      if (await row.run(newTab) !== false) close();
     }
 
     function onKey(e) {

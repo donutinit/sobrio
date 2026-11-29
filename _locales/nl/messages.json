@@ -717,5 +717,44 @@
   },
   "localLeftAlone": {
     "message": "Lokale adressen blijven met rust: wijzig dat in de instellingen"
+  },
+  "tab_blocking": {
+    "message": "Websites blokkeren"
+  },
+  "blockSite": {
+    "message": "Geblokkeerde website"
+  },
+  "blockDomains": {
+    "message": "Domeinen en hun subdomeinen"
+  },
+  "blockDays": {
+    "message": "Dagen"
+  },
+  "blockAllDay": {
+    "message": "De hele dag"
+  },
+  "blockStart": {
+    "message": "Begintijd"
+  },
+  "blockEnd": {
+    "message": "Eindtijd"
+  },
+  "blockMax": {
+    "message": "Maximale tijd per toegang"
+  },
+  "blockHelp": {
+    "message": "Gebruik de lokale tijd. Voeg in de switcher $$5 of $$5' toe aan de titel van een bookmark voor vijf minuten, of $$30\" voor dertig seconden."
+  },
+  "blockInvalid": {
+    "message": "Controleer de domeinen, dagen, tijden en maximale tijd. Elk domein mag maar bij één regel horen."
+  },
+  "blockPass": {
+    "message": "Tijdelijke toegang"
+  },
+  "blockNoRule": {
+    "message": "Voor deze bookmark is geen blokkeerregel ingesteld."
+  },
+  "blockLimit": {
+    "message": "Maximum per toegang"
   }
 }

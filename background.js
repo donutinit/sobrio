@@ -1,5 +1,5 @@
 // Firefox loads the helpers through background.scripts; Chrome's service worker imports them.
-if (typeof importScripts === 'function') importScripts('guard.js', 'match.js', 'settings.js', 'stats.js');
+if (typeof importScripts === 'function') importScripts('guard.js', 'match.js', 'settings.js', 'stats.js', 'blocking.js', 'blocking-background.js');
 
 const { guard, match } = sobrio;
 
@@ -59,6 +59,22 @@ const handlers = {
     await openUrl(message.url, message.newTab, sender.tab);
     if (typeof message.record === 'string') await remember(message.url, message.record);
     return true;
+  },
+  'block-config': (message, sender) => {
+    if (sender.url?.split('#')[0] !== chrome.runtime.getURL('options.html')) return Promise.resolve(false);
+    return sobrio.blockingBackground.change(message.rule, message.remove === true);
+  },
+  'block-pass': async (message, sender) => {
+    const bookmarks = await getBookmarks().sure.then(JSON.parse);
+    const bookmark = bookmarks.find(({ id }) => id === message.id);
+    const host = match.siteHost(bookmark?.url);
+    if (!host) return { status: 'missing' };
+    const result = await sobrio.blockingBackground.grant(host, message.seconds);
+    if (result.status === 'ok') {
+      await openUrl(bookmark.url, message.newTab, sender.tab);
+      if (message.record) await remember(bookmark.url, match.displayTitle(bookmark));
+    }
+    return result;
   },
   settings: () => chrome.runtime.openOptionsPage().then(() => true),
   // A frame that cannot see the site in the address bar (page.js): the tab's.
@@ -304,7 +320,7 @@ async function injectSwitcher(tabId, mode) {
   await chrome.scripting.executeScript({
     target,
     injectImmediately: true,
-    files: ['settings.js', 'stats.js', 'match.js', 'icons.js', 'switcher-css.js', 'switcher.js'],
+    files: ['blocking.js', 'settings.js', 'stats.js', 'match.js', 'icons.js', 'switcher-css.js', 'switcher.js'],
   });
 }
 

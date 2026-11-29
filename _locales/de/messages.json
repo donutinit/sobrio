@@ -717,5 +717,44 @@
   },
   "magnetFailed": {
     "message": "Der Magnet-Link konnte nicht gesendet werden"
+  },
+  "tab_blocking": {
+    "message": "Website-Sperre"
+  },
+  "blockSite": {
+    "message": "Website gesperrt"
+  },
+  "blockDomains": {
+    "message": "Domains und ihre Subdomains"
+  },
+  "blockDays": {
+    "message": "Tage"
+  },
+  "blockAllDay": {
+    "message": "Ganztägig"
+  },
+  "blockStart": {
+    "message": "Startzeit"
+  },
+  "blockEnd": {
+    "message": "Endzeit"
+  },
+  "blockMax": {
+    "message": "Maximale Zeit pro Durchgang"
+  },
+  "blockHelp": {
+    "message": "Verwende die Ortszeit. Füge im Switcher $$5 oder $$5' an einen Lesezeichentitel an, um fünf Minuten zu erhalten, oder $$30\" für dreißig Sekunden."
+  },
+  "blockInvalid": {
+    "message": "Prüfe Domains, Tage, Uhrzeiten und die maximale Zeit. Jede Domain darf nur zu einer Regel gehören."
+  },
+  "blockPass": {
+    "message": "Vorübergehende Freigabe"
+  },
+  "blockNoRule": {
+    "message": "Für dieses Lesezeichen gibt es keine Sperrregel."
+  },
+  "blockLimit": {
+    "message": "Maximum pro Durchgang"
   }
 }

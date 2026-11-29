@@ -717,5 +717,44 @@
   },
   "localLeftAlone": {
     "message": "Os endereços locais são deixados em paz: altere isso nas configurações"
+  },
+  "tab_blocking": {
+    "message": "Bloqueio de sites"
+  },
+  "blockSite": {
+    "message": "Site bloqueado"
+  },
+  "blockDomains": {
+    "message": "Domínios e subdomínios"
+  },
+  "blockDays": {
+    "message": "Dias"
+  },
+  "blockAllDay": {
+    "message": "O dia todo"
+  },
+  "blockStart": {
+    "message": "Horário de início"
+  },
+  "blockEnd": {
+    "message": "Horário de término"
+  },
+  "blockMax": {
+    "message": "Tempo máximo por acesso"
+  },
+  "blockHelp": {
+    "message": "Use o horário local. No switcher, adicione $$5 ou $$5' ao título de um favorito para cinco minutos, ou $$30\" para trinta segundos."
+  },
+  "blockInvalid": {
+    "message": "Confira os domínios, os dias, os horários e o tempo máximo. Cada domínio só pode pertencer a uma regra."
+  },
+  "blockPass": {
+    "message": "Acesso temporário"
+  },
+  "blockNoRule": {
+    "message": "Este favorito não tem uma regra de bloqueio."
+  },
+  "blockLimit": {
+    "message": "Máximo por acesso"
   }
 }

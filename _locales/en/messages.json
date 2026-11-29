@@ -717,5 +717,44 @@
   },
   "magnetFailed": {
     "message": "Could not send the magnet link"
+  },
+  "tab_blocking": {
+    "message": "Site blocking"
+  },
+  "blockSite": {
+    "message": "Site blocked"
+  },
+  "blockDomains": {
+    "message": "Domains and their subdomains"
+  },
+  "blockDays": {
+    "message": "Days"
+  },
+  "blockAllDay": {
+    "message": "All day"
+  },
+  "blockStart": {
+    "message": "Start time"
+  },
+  "blockEnd": {
+    "message": "End time"
+  },
+  "blockMax": {
+    "message": "Maximum time per pass"
+  },
+  "blockHelp": {
+    "message": "Use the local time. In the switcher, add $$5 or $$5' to a bookmark title for five minutes, or $$30\" for thirty seconds."
+  },
+  "blockInvalid": {
+    "message": "Check the domains, days, hours, and maximum time. Each domain can only belong to one rule."
+  },
+  "blockPass": {
+    "message": "Temporary pass"
+  },
+  "blockNoRule": {
+    "message": "This bookmark has no blocking rule."
+  },
+  "blockLimit": {
+    "message": "Maximum per pass"
   }
 }

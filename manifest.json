@@ -12,9 +12,9 @@
   },
   "background": {
     "service_worker": "background.js",
-    "scripts": ["guard.js", "match.js", "settings.js", "stats.js", "background.js"]
+    "scripts": ["guard.js", "match.js", "settings.js", "stats.js", "blocking.js", "blocking-background.js", "background.js"]
   },
-  "permissions": ["bookmarks", "storage", "scripting"],
+  "permissions": ["bookmarks", "storage", "scripting", "alarms", "declarativeNetRequestWithHostAccess"],
   "host_permissions": ["<all_urls>"],
   "content_scripts": [
     {
@@ -27,7 +27,7 @@
     },
     {
       "matches": ["<all_urls>"],
-      "js": ["boot.js", "settings.js", "style.js", "darkreader.js", "detector.js", "page.js", "toast.js", "speed.js", "shortcuts.js", "magnet.js"],
+      "js": ["boot.js", "settings.js", "style.js", "darkreader.js", "detector.js", "page.js", "toast.js", "speed.js", "shortcuts.js", "magnet.js", "blocking.js", "blocking-page.js"],
       "run_at": "document_start",
       "all_frames": true,
       "match_about_blank": true
@@ -37,6 +37,9 @@
       "js": ["stats.js", "match.js", "icons.js", "switcher-css.js", "switcher.js"],
       "run_at": "document_start"
     }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["blocked.html"], "matches": ["<all_urls>"] }
   ],
   "chrome_url_overrides": {
     "newtab": "newtab.html"

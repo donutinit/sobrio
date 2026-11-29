@@ -717,5 +717,44 @@
   },
   "localLeftAlone": {
     "message": "Yerel adresler olduğu gibi bırakılır: ayarlardan değiştirin"
+  },
+  "tab_blocking": {
+    "message": "Site engelleme"
+  },
+  "blockSite": {
+    "message": "Site engellendi"
+  },
+  "blockDomains": {
+    "message": "Alan adları ve alt alan adları"
+  },
+  "blockDays": {
+    "message": "Günler"
+  },
+  "blockAllDay": {
+    "message": "Tüm gün"
+  },
+  "blockStart": {
+    "message": "Başlangıç saati"
+  },
+  "blockEnd": {
+    "message": "Bitiş saati"
+  },
+  "blockMax": {
+    "message": "Her geçiş için en fazla süre"
+  },
+  "blockHelp": {
+    "message": "Yerel saati kullanın. Switcher'da beş dakika için yer imi başlığına $$5 veya $$5', otuz saniye için $$30\" ekleyin."
+  },
+  "blockInvalid": {
+    "message": "Alan adlarını, günleri, saatleri ve en fazla süreyi kontrol edin. Her alan adı yalnızca bir kurala ait olabilir."
+  },
+  "blockPass": {
+    "message": "Geçici izin"
+  },
+  "blockNoRule": {
+    "message": "Bu yer imi için engelleme kuralı yok."
+  },
+  "blockLimit": {
+    "message": "Geçiş başına en fazla süre"
   }
 }

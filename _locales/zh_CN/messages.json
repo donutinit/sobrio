@@ -717,5 +717,44 @@
   },
   "localLeftAlone": {
     "message": "本地地址不做处理：可在设置中更改"
+  },
+  "tab_blocking": {
+    "message": "网站屏蔽"
+  },
+  "blockSite": {
+    "message": "已屏蔽的网站"
+  },
+  "blockDomains": {
+    "message": "域名及其子域名"
+  },
+  "blockDays": {
+    "message": "日期"
+  },
+  "blockAllDay": {
+    "message": "全天"
+  },
+  "blockStart": {
+    "message": "开始时间"
+  },
+  "blockEnd": {
+    "message": "结束时间"
+  },
+  "blockMax": {
+    "message": "每次通行的最长时间"
+  },
+  "blockHelp": {
+    "message": "使用本地时间。在 switcher 中，在书签标题后添加 $$5 或 $$5' 表示五分钟，添加 $$30\" 表示三十秒。"
+  },
+  "blockInvalid": {
+    "message": "请检查域名、日期、时间和最长时间。每个域名只能属于一条规则。"
+  },
+  "blockPass": {
+    "message": "临时通行"
+  },
+  "blockNoRule": {
+    "message": "此书签没有屏蔽规则。"
+  },
+  "blockLimit": {
+    "message": "每次通行的最长时间"
   }
 }

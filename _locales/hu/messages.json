@@ -717,5 +717,44 @@
   },
   "localLeftAlone": {
     "message": "A helyi címek érintetlenek maradnak: a beállításokban módosíthatod"
+  },
+  "tab_blocking": {
+    "message": "Webhelyek blokkolása"
+  },
+  "blockSite": {
+    "message": "Webhely blokkolva"
+  },
+  "blockDomains": {
+    "message": "Tartományok és aldomainjeik"
+  },
+  "blockDays": {
+    "message": "Napok"
+  },
+  "blockAllDay": {
+    "message": "Egész nap"
+  },
+  "blockStart": {
+    "message": "Kezdési idő"
+  },
+  "blockEnd": {
+    "message": "Befejezési idő"
+  },
+  "blockMax": {
+    "message": "Egy alkalom maximális időtartama"
+  },
+  "blockHelp": {
+    "message": "A helyi időt használd. A switcherben adj hozzá egy könyvjelző címéhez $$5 vagy $$5' jelölést öt perchez, illetve $$30\" jelölést harminc másodperchez."
+  },
+  "blockInvalid": {
+    "message": "Ellenőrizd a tartományokat, napokat, órákat és a maximális időt. Egy tartomány csak egy szabályhoz tartozhat."
+  },
+  "blockPass": {
+    "message": "Ideiglenes hozzáférés"
+  },
+  "blockNoRule": {
+    "message": "Ehhez a könyvjelzőhöz nincs blokkolási szabály."
+  },
+  "blockLimit": {
+    "message": "Alkalmankénti maximum"
   }
 }

@@ -717,5 +717,44 @@
   },
   "localLeftAlone": {
     "message": "Adresele locale sunt lăsate neatinse: schimbă în setări"
+  },
+  "tab_blocking": {
+    "message": "Blocarea site-urilor"
+  },
+  "blockSite": {
+    "message": "Site blocat"
+  },
+  "blockDomains": {
+    "message": "Domenii și subdomeniile lor"
+  },
+  "blockDays": {
+    "message": "Zile"
+  },
+  "blockAllDay": {
+    "message": "Toată ziua"
+  },
+  "blockStart": {
+    "message": "Ora de început"
+  },
+  "blockEnd": {
+    "message": "Ora de sfârșit"
+  },
+  "blockMax": {
+    "message": "Timp maxim per acces"
+  },
+  "blockHelp": {
+    "message": "Folosește ora locală. În switcher, adaugă $$5 sau $$5' la titlul unui marcaj pentru cinci minute, sau $$30\" pentru treizeci de secunde."
+  },
+  "blockInvalid": {
+    "message": "Verifică domeniile, zilele, orele și timpul maxim. Fiecare domeniu poate aparține unei singure reguli."
+  },
+  "blockPass": {
+    "message": "Acces temporar"
+  },
+  "blockNoRule": {
+    "message": "Acest marcaj nu are o regulă de blocare."
+  },
+  "blockLimit": {
+    "message": "Maximum per acces"
   }
 }

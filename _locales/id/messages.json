@@ -717,5 +717,44 @@
   },
   "magnetFailed": {
     "message": "Tidak dapat mengirim tautan magnet"
+  },
+  "tab_blocking": {
+    "message": "Pemblokiran situs"
+  },
+  "blockSite": {
+    "message": "Situs diblokir"
+  },
+  "blockDomains": {
+    "message": "Domain dan subdomainnya"
+  },
+  "blockDays": {
+    "message": "Hari"
+  },
+  "blockAllDay": {
+    "message": "Sepanjang hari"
+  },
+  "blockStart": {
+    "message": "Waktu mulai"
+  },
+  "blockEnd": {
+    "message": "Waktu selesai"
+  },
+  "blockMax": {
+    "message": "Waktu maksimum per sesi"
+  },
+  "blockHelp": {
+    "message": "Gunakan waktu lokal. Di switcher, tambahkan $$5 atau $$5' ke judul markah untuk lima menit, atau $$30\" untuk tiga puluh detik."
+  },
+  "blockInvalid": {
+    "message": "Periksa domain, hari, jam, dan waktu maksimum. Setiap domain hanya boleh masuk ke satu aturan."
+  },
+  "blockPass": {
+    "message": "Akses sementara"
+  },
+  "blockNoRule": {
+    "message": "Markah ini tidak memiliki aturan pemblokiran."
+  },
+  "blockLimit": {
+    "message": "Maksimum per sesi"
   }
 }

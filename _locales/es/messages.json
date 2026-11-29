@@ -717,5 +717,44 @@
   },
   "localLeftAlone": {
     "message": "Las direcciones locales se dejan en paz: cámbialo en los ajustes"
+  },
+  "tab_blocking": {
+    "message": "Bloqueo de sitios"
+  },
+  "blockSite": {
+    "message": "Sitio bloqueado"
+  },
+  "blockDomains": {
+    "message": "Dominios y sus subdominios"
+  },
+  "blockDays": {
+    "message": "Días"
+  },
+  "blockAllDay": {
+    "message": "Todo el día"
+  },
+  "blockStart": {
+    "message": "Hora de inicio"
+  },
+  "blockEnd": {
+    "message": "Hora de fin"
+  },
+  "blockMax": {
+    "message": "Tiempo máximo por acceso"
+  },
+  "blockHelp": {
+    "message": "Usa la hora local. En el switcher, agrega $$5 o $$5' al título de un marcador para cinco minutos, o $$30\" para treinta segundos."
+  },
+  "blockInvalid": {
+    "message": "Revisa los dominios, los días, los horarios y el tiempo máximo. Cada dominio solo puede pertenecer a una regla."
+  },
+  "blockPass": {
+    "message": "Acceso temporal"
+  },
+  "blockNoRule": {
+    "message": "Este marcador no tiene una regla de bloqueo."
+  },
+  "blockLimit": {
+    "message": "Máximo por acceso"
   }
 }

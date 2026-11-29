@@ -1,0 +1,31 @@
+:root {
+  color-scheme: var(--sobrio-scheme, light dark);
+  background: var(--sobrio-background, Canvas);
+  color: var(--sobrio-text, CanvasText);
+  font: 100% system-ui;
+}
+
+body {
+  min-height: 95vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+}
+
+main {
+  width: min(38rem, 90vw);
+  text-align: center;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  padding: .5em 1em;
+  cursor: pointer;
+}
+
+#switcher {
+  margin-top: 1rem;
+}

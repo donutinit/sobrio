@@ -717,5 +717,44 @@
   },
   "localLeftAlone": {
     "message": "ローカルアドレスはそのままです。設定で変更できます"
+  },
+  "tab_blocking": {
+    "message": "サイトの利用制限"
+  },
+  "blockSite": {
+    "message": "サイトを制限"
+  },
+  "blockDomains": {
+    "message": "ドメインとそのサブドメイン"
+  },
+  "blockDays": {
+    "message": "曜日"
+  },
+  "blockAllDay": {
+    "message": "終日"
+  },
+  "blockStart": {
+    "message": "開始時刻"
+  },
+  "blockEnd": {
+    "message": "終了時刻"
+  },
+  "blockMax": {
+    "message": "1回あたりの最大時間"
+  },
+  "blockHelp": {
+    "message": "現地時間を使います。switcherでは、ブックマークのタイトルに $$5 または $$5' を追加すると5分間、$$30\" を追加すると30秒間利用できます。"
+  },
+  "blockInvalid": {
+    "message": "ドメイン、曜日、時間、最大時間を確認してください。各ドメインを設定できるルールは1つだけです。"
+  },
+  "blockPass": {
+    "message": "一時的に利用"
+  },
+  "blockNoRule": {
+    "message": "このブックマークには利用制限のルールがありません。"
+  },
+  "blockLimit": {
+    "message": "1回あたりの最大時間"
   }
 }

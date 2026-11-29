@@ -717,5 +717,44 @@
   },
   "localLeftAlone": {
     "message": "Místní adresy zůstávají nedotčené: změníte to v nastavení"
+  },
+  "tab_blocking": {
+    "message": "Blokování webů"
+  },
+  "blockSite": {
+    "message": "Web zablokován"
+  },
+  "blockDomains": {
+    "message": "Domény a jejich subdomény"
+  },
+  "blockDays": {
+    "message": "Dny"
+  },
+  "blockAllDay": {
+    "message": "Celý den"
+  },
+  "blockStart": {
+    "message": "Čas začátku"
+  },
+  "blockEnd": {
+    "message": "Čas konce"
+  },
+  "blockMax": {
+    "message": "Maximální čas na jeden průchod"
+  },
+  "blockHelp": {
+    "message": "Použijte místní čas. Ve switcheru přidejte k názvu záložky $$5 nebo $$5' pro pět minut, případně $$30\" pro třicet sekund."
+  },
+  "blockInvalid": {
+    "message": "Zkontrolujte domény, dny, hodiny a maximální čas. Každá doména může patřit jen k jednomu pravidlu."
+  },
+  "blockPass": {
+    "message": "Dočasný průchod"
+  },
+  "blockNoRule": {
+    "message": "Pro tuto záložku neplatí žádné pravidlo blokování."
+  },
+  "blockLimit": {
+    "message": "Maximum na jeden průchod"
   }
 }

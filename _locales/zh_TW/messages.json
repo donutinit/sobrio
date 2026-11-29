@@ -717,5 +717,44 @@
   },
   "magnetFailed": {
     "message": "無法傳送 magnet 連結"
+  },
+  "tab_blocking": {
+    "message": "網站封鎖"
+  },
+  "blockSite": {
+    "message": "已封鎖網站"
+  },
+  "blockDomains": {
+    "message": "網域及其子網域"
+  },
+  "blockDays": {
+    "message": "日期"
+  },
+  "blockAllDay": {
+    "message": "全天"
+  },
+  "blockStart": {
+    "message": "開始時間"
+  },
+  "blockEnd": {
+    "message": "結束時間"
+  },
+  "blockMax": {
+    "message": "每次暫時通行的最長時間"
+  },
+  "blockHelp": {
+    "message": "使用當地時間。在 switcher 中，於書籤標題加上 $$5 或 $$5' 可暫時通行五分鐘，或加上 $$30\" 可通行三十秒。"
+  },
+  "blockInvalid": {
+    "message": "請檢查網域、日期、時間和最長時間。每個網域只能屬於一條規則。"
+  },
+  "blockPass": {
+    "message": "暫時通行"
+  },
+  "blockNoRule": {
+    "message": "這個書籤沒有封鎖規則。"
+  },
+  "blockLimit": {
+    "message": "每次通行上限"
   }
 }

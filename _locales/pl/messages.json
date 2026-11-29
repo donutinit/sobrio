@@ -717,5 +717,44 @@
   },
   "magnetFailed": {
     "message": "Nie udało się wysłać linku magnet"
+  },
+  "tab_blocking": {
+    "message": "Blokowanie stron"
+  },
+  "blockSite": {
+    "message": "Strona zablokowana"
+  },
+  "blockDomains": {
+    "message": "Domeny i ich subdomeny"
+  },
+  "blockDays": {
+    "message": "Dni"
+  },
+  "blockAllDay": {
+    "message": "Cały dzień"
+  },
+  "blockStart": {
+    "message": "Godzina rozpoczęcia"
+  },
+  "blockEnd": {
+    "message": "Godzina zakończenia"
+  },
+  "blockMax": {
+    "message": "Maksymalny czas na jedno wejście"
+  },
+  "blockHelp": {
+    "message": "Używaj czasu lokalnego. W switcherze dodaj $$5 lub $$5' do tytułu zakładki, aby uzyskać pięć minut, albo $$30\" na trzydzieści sekund."
+  },
+  "blockInvalid": {
+    "message": "Sprawdź domeny, dni, godziny i maksymalny czas. Każda domena może należeć tylko do jednej reguły."
+  },
+  "blockPass": {
+    "message": "Tymczasowy dostęp"
+  },
+  "blockNoRule": {
+    "message": "Ta zakładka nie ma reguły blokowania."
+  },
+  "blockLimit": {
+    "message": "Maksymalny czas na jedno wejście"
   }
 }

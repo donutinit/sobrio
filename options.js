@@ -4,12 +4,13 @@
   const { ENGINES, allEngines, shortUrl } = sobrio.match;
   const { weightOf } = sobrio.stats;
   const t = (key, ...substitutions) => chrome.i18n.getMessage(key, substitutions) || key;
-  const KEYS = ['settings', 'theme', 'darkOff', 'cssOff', 'animOff', 'stats'];
+  const KEYS = ['settings', 'theme', 'darkOff', 'cssOff', 'animOff', 'stats', 'blockRules'];
 
   let settings = mergeSettings(undefined);
   let theme = null;
   let lists = { cssOff: [], darkOff: [], animOff: DEFAULT_ANIM_OFF };
   let stats = {};
+  let blockRules = [];
   const syncs = []; // each one repaints a control from settings, theme and lists
 
   function el(tag, props = {}, ...children) {
@@ -271,6 +272,98 @@
   }
 
   // A short text, saved 600 ms after typing stops. valid(value) may reject it.
+  function blockingEditor() {
+    const blocking = sobrio.blocking;
+    const form = el('form', { className: 'list block-editor' });
+    const domains = el('input', { className: 'text block-domains', required: true, placeholder: 'youtube.com, youtu.be', spellcheck: false });
+    const max = el('input', { className: 'text', required: true, placeholder: '5′ / 30″', maxLength: 7 });
+    const allDay = el('input', { type: 'checkbox', defaultChecked: true });
+    const start = el('input', { type: 'time', defaultValue: '09:00' });
+    const end = el('input', { type: 'time', defaultValue: '18:00' });
+    const add = el('button', { type: 'submit', textContent: t('add') });
+    const status = el('p', { className: 'status' });
+    status.setAttribute('role', 'status');
+    const entries = el('ul', { className: 'patterns' });
+    const dayName = new Intl.DateTimeFormat(chrome.i18n.getUILanguage(), { weekday: 'short', timeZone: 'UTC' });
+    const dayInputs = [1, 2, 3, 4, 5, 6, 0].map((day) => {
+      const input = el('input', { type: 'checkbox', defaultChecked: day >= 1 && day <= 5 });
+      const name = dayName.format(Date.UTC(2024, 0, 7 + day));
+      return { day, input, name };
+    });
+    const labeled = (key, input) => el('label', {}, el('span', {}, t(key)), input);
+    const hours = el('div', { className: 'adder wrap' }, labeled('blockStart', start), labeled('blockEnd', end));
+    const syncHours = () => { hours.hidden = allDay.checked; start.disabled = end.disabled = allDay.checked; };
+    const cancel = el('button', { type: 'button', textContent: t('statsReset'), hidden: true });
+    let editing = null;
+    let busy = false;
+    function clear() {
+      editing = null;
+      form.reset();
+      syncHours();
+      cancel.hidden = true;
+      add.textContent = t('add');
+    }
+    async function save(rule, remove = false) {
+      busy = true;
+      try {
+        return await chrome.runtime.sendMessage({ sobrio: 'block-config', rule, remove }) === true;
+      } catch {
+        return false;
+      } finally {
+        busy = false;
+      }
+    }
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (busy) return;
+      const rule = blocking.normalize({
+        id: editing ?? crypto.randomUUID(),
+        domains: domains.value.trim().split(/[\s,]+/),
+        days: dayInputs.filter(({ input }) => input.checked).map(({ day }) => day),
+        max: blocking.duration(max.value.replace(/′/g, "'").replace(/″/g, '"')),
+        hours: allDay.checked ? null : [start.value, end.value],
+      });
+      if (!rule || !await save(rule)) return flash(status, t('blockInvalid'));
+      status.textContent = '';
+      clear();
+    });
+    allDay.addEventListener('change', syncHours);
+    cancel.addEventListener('click', clear);
+    syncHours();
+    syncs.push(() => {
+      entries.replaceChildren(...blockRules.map((rule) => {
+        const days = dayInputs.filter(({ day }) => rule.days.includes(day)).map(({ name }) => name).join(', ');
+        const schedule = rule.hours ? rule.hours.join(' → ') : t('blockAllDay');
+        const edit = el('button', { type: 'button', textContent: rule.domains.join(', '), onclick: () => {
+          if (busy) return;
+          editing = rule.id;
+          domains.value = rule.domains.join(', ');
+          max.value = blocking.format(rule.max);
+          allDay.checked = !rule.hours;
+          if (rule.hours) [start.value, end.value] = rule.hours;
+          dayInputs.forEach(({ day, input }) => { input.checked = rule.days.includes(day); });
+          add.textContent = t('magnetSave');
+          cancel.hidden = false;
+          syncHours();
+          domains.focus();
+        } });
+        const remove = el('button', { type: 'button', title: t('remove'), textContent: '×', onclick: async () => {
+          if (busy) return;
+          if (!await save(rule.id, true)) return flash(status, t('blockInvalid'));
+          if (editing === rule.id) clear();
+        } });
+        return el('li', {}, el('div', {}, edit, el('div', { className: 'help' },
+          `${days} · ${schedule} · ${blocking.format(rule.max)}`)), remove);
+      }));
+    });
+    form.append(el('p', { className: 'help' }, t('blockHelp')), labeled('blockDomains', domains),
+      el('fieldset', {}, el('legend', {}, t('blockDays')),
+        el('div', { className: 'adder wrap' }, ...dayInputs.map(({ input, name }) => el('label', {}, input, name)))),
+      el('label', {}, allDay, t('blockAllDay')), hours, labeled('blockMax', max),
+      el('div', { className: 'adder' }, add, cancel), status);
+    return el('div', {}, form, entries);
+  }
+
   function textRow(path, label, { placeholder = '', showIf, valid = () => true, hint } = {}) {
     const id = `field-${path}`;
     const input = el('input', { className: 'text', id, placeholder: t(placeholder), spellcheck: false });
@@ -531,8 +624,9 @@
     };
     guide.addEventListener('click', () => chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') }));
     save.addEventListener('click', async () => {
-      const stored = await chrome.storage.local.get(['settings', 'cssOff', 'darkOff', 'animOff', 'stats']);
+      const stored = await chrome.storage.local.get(['settings', 'cssOff', 'darkOff', 'animOff', 'stats', 'blockRules']);
       const backup = makeBackup(stored, chrome.runtime.getManifest().version);
+      backup.blockRules = sobrio.blocking.rules(stored.blockRules);
       const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
       // Named by the local date (sv writes it as YYYY-MM-DD).
       const link = el('a', { href: url, download: `sobrio-${new Date().toLocaleDateString('sv')}.json` });
@@ -548,6 +642,7 @@
         return;
       }
       const { animOff, ...values } = pending;
+      if (values.blockRules) values.blockPasses = {};
       disarm();
       try {
         // Everything in one write, so every tab sees the restored state at once (a file with no
@@ -571,6 +666,8 @@
         flash(status, t('backupInvalid'));
         return;
       }
+      const raw = JSON.parse(text);
+      if (Array.isArray(raw.blockRules)) backup.blockRules = sobrio.blocking.rules(raw.blockRules);
       pending = backup;
       restore.textContent = t('backupConfirm');
       const exceptions = backup.cssOff.length + backup.darkOff.length + (backup.animOff?.length ?? 0);
@@ -588,7 +685,7 @@
       status, details);
   }
 
-  const TABS = ['style', 'dark', 'exceptions', 'switcher', 'shortcuts', 'newtab', 'media', 'stats'];
+  const TABS = ['style', 'dark', 'exceptions', 'switcher', 'shortcuts', 'newtab', 'media', 'blocking', 'stats'];
 
   function magnetSettings() {
     const { qbitConfig, magnetData } = sobrio.guard;
@@ -663,7 +760,7 @@
   function tabs(panels) {
     const buttons = TABS.map((id) => {
       const button = el('button', { type: 'button', className: 'tab', id: `tab-${id}` },
-        sobrio.icons.icon(id, 16), el('span', { textContent: t(`tab_${id}`) }));
+        sobrio.icons.icon(id === 'blocking' ? 'exceptions' : id, 16), el('span', { textContent: t(`tab_${id}`) }));
       button.setAttribute('role', 'tab');
       button.setAttribute('aria-controls', `panel-${id}`);
       button.addEventListener('click', () => open(id, true));
@@ -807,6 +904,7 @@
         switchRow('media.pauseAutoplay', 'mediaPauseAutoplay'),
         speedRules(),
         magnetSettings()),
+      panel('blocking', blockingEditor()),
       panel('stats', statsTable()),
     ];
     document.querySelector('main').append(
@@ -884,6 +982,7 @@
       darkOff: array(stored.darkOff),
       animOff: Array.isArray(stored.animOff) ? array(stored.animOff) : DEFAULT_ANIM_OFF,
     };
+    blockRules = sobrio.blocking.rules(stored.blockRules);
     stats = stored.stats && typeof stored.stats === 'object' ? stored.stats : {};
     paintTheme();
     repaint();

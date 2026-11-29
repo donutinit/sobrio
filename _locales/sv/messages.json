@@ -717,5 +717,44 @@
   },
   "localLeftAlone": {
     "message": "Lokala adresser lämnas ifred: ändra det i inställningarna"
+  },
+  "tab_blocking": {
+    "message": "Blockering av webbplatser"
+  },
+  "blockSite": {
+    "message": "Webbplats blockerad"
+  },
+  "blockDomains": {
+    "message": "Domäner och deras underdomäner"
+  },
+  "blockDays": {
+    "message": "Dagar"
+  },
+  "blockAllDay": {
+    "message": "Hela dagen"
+  },
+  "blockStart": {
+    "message": "Starttid"
+  },
+  "blockEnd": {
+    "message": "Sluttid"
+  },
+  "blockMax": {
+    "message": "Maximal tid per tillfälle"
+  },
+  "blockHelp": {
+    "message": "Använd lokal tid. I switcher lägger du till $$5 eller $$5' i en bokmärkestitel för fem minuter, eller $$30\" för trettio sekunder."
+  },
+  "blockInvalid": {
+    "message": "Kontrollera domäner, dagar, tider och maxtid. Varje domän kan bara tillhöra en regel."
+  },
+  "blockPass": {
+    "message": "Tillfälligt undantag"
+  },
+  "blockNoRule": {
+    "message": "Det här bokmärket har ingen blockeringsregel."
+  },
+  "blockLimit": {
+    "message": "Maximalt per tillfälle"
   }
 }

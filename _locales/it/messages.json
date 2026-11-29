@@ -718,4 +718,44 @@
   "localLeftAlone": {
     "message": "Gli indirizzi locali vengono lasciati in pace: cambialo nelle impostazioni"
   }
+,
+  "tab_blocking": {
+    "message": "Blocco dei siti"
+  },
+  "blockSite": {
+    "message": "Sito bloccato"
+  },
+  "blockDomains": {
+    "message": "Domini e sottodomini"
+  },
+  "blockDays": {
+    "message": "Giorni"
+  },
+  "blockAllDay": {
+    "message": "Tutto il giorno"
+  },
+  "blockStart": {
+    "message": "Ora di inizio"
+  },
+  "blockEnd": {
+    "message": "Ora di fine"
+  },
+  "blockMax": {
+    "message": "Tempo massimo per sessione"
+  },
+  "blockHelp": {
+    "message": "Usa l'ora locale. Nello switcher, aggiungi $$5 o $$5' al titolo di un segnalibro per cinque minuti, oppure $$30\" per trenta secondi."
+  },
+  "blockInvalid": {
+    "message": "Controlla i domini, i giorni, gli orari e il tempo massimo. Ogni dominio può appartenere a una sola regola."
+  },
+  "blockPass": {
+    "message": "Pass temporaneo"
+  },
+  "blockNoRule": {
+    "message": "Questo segnalibro non ha una regola di blocco."
+  },
+  "blockLimit": {
+    "message": "Massimo per sessione"
+  }
 }
