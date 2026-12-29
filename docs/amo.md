@@ -96,7 +96,8 @@ Un switcher. Ctrl+Space abre una caja en medio de la página, como el quick swit
 Escribe para buscar en tus bookmarks; Tab recorre Google, DuckDuckGo, YouTube, Wikipedia, GitHub
 y tus propios motores (cualquier dirección con %s, como una instancia de SearXNG). Recuerda lo
 que abres y lo sube en la búsqueda. pz y px prenden o apagan el modo oscuro y la hoja de estilo
-en el sitio actual, y pd pausa los dos en todos lados por 3 minutos (pd15 por 15).
+en el sitio actual, pe excluye el sitio de todo lo que sobrio hace en una página, y pd pausa el
+modo oscuro y la hoja de estilo en todos lados por 3 minutos (pd15 por 15).
 
 Una nueva pestaña con la fecha y la hora bien compuestas: seis diseños, cuatro estilos
 tipográficos o tus propias fuentes, un saludo opcional, la fecha en un idioma al azar de tu lista
@@ -120,19 +121,18 @@ sobrio has no build step: every file in the package is the source as written, ex
 
 1. darkreader.js is the "darkreader" npm package, version 4.9.135, file package/darkreader.js,
    not minified, plus tools/darkreader.patch (its changes are marked "sobrio:"): it reads
-   stylesheets in slices and tints grays lightly in light mode.
+   stylesheets as text, in slices, rebuilds only changed rules, adds no inline script and
+   tints grays lightly in light mode.
    Tarball: https://registry.npmjs.org/darkreader/-/darkreader-4.9.135.tgz
-   Registry integrity: sha512-h/gmS/KzY8HgmsgOSFh7ssJnsC5ymuhIwZqxksPKCS1K400OUJyjDPZN1L2YIrzX+oezhVUNnCDZPfmPUvdJNA==
    sha256 of the npm file: 6bc5cb7bc3dd4014902a73898cfad95e07474755d64abbfe9e7bac02c2f59937
-   tools/vendor-darkreader.py downloads it, checks the integrity and applies the patch;
+   tools/vendor-darkreader.py downloads it, checks its integrity and patches it;
    test/darkreader.test.js undoes the patch and checks that sha256. License: MIT
    (THIRD_PARTY_NOTICES.md). boot.js gives the bundle an AMD define; page.js runs its code
    when dark mode first turns on.
 
 2. proxy.js is darkreader.js's injectProxy function, copied by the same tool
    (test/proxy.test.js checks it), run as a content script in the page's world ("world":
-   "MAIN") where the page's CSP blocked Dark Reader's inline copy; without it Dark Reader polls
-   every stylesheet on every frame. It only wraps the CSSOM methods it needs.
+   "MAIN"); without it Dark Reader polls every stylesheet on every frame.
 
 3. fonts/*.woff2 and fonts.css are Instrument Serif, Inter, IBM Plex Mono and EB Garamond from
    Fontsource, unchanged (SIL Open Font License, in fonts/).
@@ -143,8 +143,8 @@ Permissions:
 - scripting: opens the switcher from the address bar, iframes and tabs older than the
   install; registers light.js for a light theme and excluded.js on excluded sites.
 - bookmarks: the switcher searches the person's bookmarks.
-- storage: settings, exceptions, the switcher's memory and hosts seen with their own dark
-  theme (storage.local); the bookmark list (storage.session).
+- storage: settings, exceptions, the switcher's memory and which hosts were seen dark or light
+  (storage.local); the bookmark list (storage.session).
 
 Network: guard.js limits Dark Reader fetches to CSS and images over HTTP(S), 5 MB, no cookies,
 and redirects to public HTTPS hosts. User CSS can request URLs. Opt-in magnet forwarding
@@ -156,9 +156,11 @@ A real install (not temporary, per management.getSelf()) opens welcome.html once
 scripts/pack.sh adds chrome_settings_overrides.homepage (the new tab as home page), the only
 difference from the repository's manifest.json.
 
-youtube-player.js runs in the page's world on youtube.com for opt-in settings: it calls the
-site's player methods (setOption, setAudioTrack) for stable volume, ambient mode and original
-audio, and keeps m.youtube.com playing when hidden. No network.
+youtube-player.js runs in the page's world on youtube.com, for opt-in settings named in an
+attribute of <html>. Through YouTube's own objects it sets the quality, audio track, stable
+volume and theme, drops automatic chapters from the page's data, asks for the previous player
+controls, changes where some clicks lead (a Short, a Mix, a channel) and keeps m.youtube.com
+playing when hidden. No requests of its own.
 
 Site shortcuts pressed in an iframe run in the top frame (tabs.sendMessage, frameId 0).
 

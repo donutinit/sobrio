@@ -10,13 +10,11 @@
   const timeNode = main.querySelector('.time');
   const analog = main.querySelector('.analog');
   const slot = main.querySelector('.switcher');
-  let settings = mergeSettings(undefined);
+  let settings; // once storage has answered
   let theme = null;
   let locale;
   let switcher = null;
   let timer;
-
-  document.title = t('newTab');
 
   const span = (className, text) => Object.assign(document.createElement('span'), { className, textContent: text });
 
@@ -52,7 +50,7 @@
       const shadow = slot.attachShadow({ mode: 'open' });
       switcher = sobrio.mountSwitcher(shadow, { layout: 'inline', hostname: '', close: () => {} });
       shadow.addEventListener('keydown', switcher.onKey);
-    }
+    } else switcher?.use(sobrio.stored);
     tick();
   }
 
@@ -75,43 +73,20 @@
   }
 
   function apply(stored) {
-    settings = mergeSettings(stored.settings);
+    settings = mergeSettings(stored.settings, { youtube: false });
     theme = stored.theme ?? null;
     sobrio.theme = theme; // for toast.js
+    // For the switcher, as it is put in and on each change. A change reads only these three keys.
+    sobrio.stored = { ...sobrio.stored, settings: undefined, theme: undefined, darkPause: undefined, ...stored };
+    for (const listener of sobrio.newtab.listeners) listener(settings, stored);
     if (locale === undefined ? settings.newtab.locales.length : !settings.newtab.locales.includes(locale)) {
       locale = pickLocale(settings.newtab.locales);
     }
     paint();
   }
 
-  // Browsers keep the focus in the address bar on a new tab, and nothing a page or an extension
-  // does moves it: not focus(), not loading the tab again. Only a tab an extension creates with
-  // another address starts with the page focused (New Tab Override does the same). So with
-  // focusPage this tab gives its place to a new one with ?focus: same window, position and
-  // group. The address bar then shows this page's address instead of staying empty.
-  async function takeFocus() {
-    if (!settings.newtab.focusPage || new URLSearchParams(location.search).has('focus')) return;
-    if (history.length > 1) return; // reached from another page (the home button): keep its history
-    const tab = await chrome.tabs.getCurrent();
-    if (!tab?.active) return; // in the background there is no focus to take
-    // Opening a tab in a Firefox container needs the cookies permission: a container tab keeps
-    // its container and the address bar its focus. Private windows need nothing.
-    if (tab.cookieStoreId && !['firefox-default', 'firefox-private'].includes(tab.cookieStoreId)) return;
-    const created = await chrome.tabs.create({
-      url: chrome.runtime.getURL('newtab.html?focus'),
-      windowId: tab.windowId,
-      index: tab.index,
-      active: true,
-      ...(tab.openerTabId != null && { openerTabId: tab.openerTabId }),
-    });
-    if (tab.groupId !== undefined && tab.groupId !== -1 && chrome.tabs.group) {
-      await chrome.tabs.group({ groupId: tab.groupId, tabIds: created.id }).catch(() => {});
-    }
-    await chrome.tabs.remove(tab.id);
-  }
-
   // Timers sleep in background tabs and while the computer sleeps: redraw on coming back.
-  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && tick());
+  document.addEventListener('visibilitychange', () => settings && document.visibilityState === 'visible' && tick());
 
   // A click anywhere, a typed character, or Ctrl+Space (through the background) brings the focus
   // to the switcher.
@@ -125,20 +100,17 @@
     if (!switcher || slot.hidden || e.target === slot) return;
     if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) switcher.focus();
   });
-  chrome.tabs.getCurrent().then((tab) => {
-    chrome.runtime.onMessage.addListener((message) => {
-      if (message?.sobrio === 'focus-switcher' && message.tabId === tab?.id) switcher?.focus(message.mode);
-    });
+  chrome.runtime.onMessage.addListener((message) => {
+    if (message?.sobrio !== 'focus-switcher') return;
+    chrome.tabs.getCurrent().then((tab) => tab?.id === message.tabId && switcher?.focus(message.mode));
   });
 
-  chrome.storage.local.get(['settings', 'theme']).then((stored) => {
-    settings = mergeSettings(stored.settings);
-    // The page draws anyway: if the new tab cannot be made, this one is not left blank.
-    takeFocus().catch((error) => console.warn('sobrio: cannot take the focus', error));
-    locale = pickLocale(settings.newtab.locales);
-    apply(stored);
-  });
+  sobrio.newtab.stored.then(apply);
+  // The text newtab-start.js reads (page) changes a moment after a setting does: a page that began in
+  // between hears of the change from it.
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === 'local' && (changes.settings || changes.theme)) chrome.storage.local.get(['settings', 'theme']).then(apply);
+    if (area === 'local' && (changes.settings || changes.theme || changes.page)) {
+      chrome.storage.local.get(['settings', 'theme', 'darkPause']).then(apply);
+    }
   });
 })();

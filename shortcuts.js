@@ -4,7 +4,7 @@
 // bar; everything else runs where the key was pressed (the speed of the player that has the focus).
 (() => {
   const top = window === window.top;
-  const { DEFAULTS, mergeSettings, normalizeKeys, toggledPatterns, matchingPatterns, cleanUrl } = sobrio.settings;
+  const { DEFAULTS, normalizeKeys, toggledPatterns, matchingPatterns, cleanUrl } = sobrio.settings;
   const t = (key, ...substitutions) => chrome.i18n.getMessage(key, substitutions);
   const send = (message) => (sobrio.send ?? chrome.runtime.sendMessage.bind(chrome.runtime))(message);
   const extensionPage = location.protocol.endsWith('-extension:');
@@ -14,22 +14,12 @@
   // them in storage.local.switcherKey; null while unknown.
   let switcherKey = null;
 
-  // In a page, page.js reads the settings for every content script of the frame; the new tab has no
-  // page.js and reads them itself.
-  if (sobrio.onSettings) {
-    sobrio.onSettings((merged, stored) => {
-      settings = merged;
-      switcherKey = typeof stored?.switcherKey === 'string' ? stored.switcherKey : null;
-    });
-  } else {
-    const load = (raw) => {
-      settings = mergeSettings(raw);
-    };
-    chrome.storage.local.get('settings').then((stored) => load(stored.settings), () => {});
-    chrome.storage.onChanged.addListener((changes, area) => {
-      if (area === 'local' && changes.settings) load(changes.settings.newValue);
-    });
-  }
+  // In a page, page.js reads the settings for every content script of the frame; on the new tab,
+  // newtab.js.
+  sobrio.onSettings((merged, stored) => {
+    settings = merged;
+    switcherKey = typeof stored?.switcherKey === 'string' ? stored.switcherKey : null;
+  });
 
   // The actions about the site in the address bar: from an iframe, the top frame runs them.
   const SITE_ACTIONS = new Set(['toggleDark', 'toggleCss', 'copyCleanUrl']);

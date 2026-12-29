@@ -30,11 +30,11 @@ test('the background sends one magnet to the configured server and handles both 
   let calls = [];
   let consent = ['websiteContent'];
   vm.runInNewContext(source('background.js'), {
-    sobrio: { guard, match: {}, settings: { commandKeys: () => null } },
+    sobrio: { guard, match: {}, settings: { commandKeys: () => null, PAGE_KEYS: [] } },
     chrome: {
       commands: { getAll: async () => [], onCommand: { addListener() {} } },
       permissions: { getAll: async () => ({ data_collection: consent }), onRemoved: { addListener() {} } },
-      storage: { local: { get: async () => stored }, onChanged: { addListener() {} } },
+      storage: { local: { get: async () => stored }, session: { get: async () => ({ checked: true }) }, onChanged: { addListener() {} } },
       bookmarks: {},
       runtime: {
         id: 'sobrio',

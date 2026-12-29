@@ -1,0 +1,691 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>dark by every road</title><style id="looks">
+body { background: #fff; color: #222; font: 15px sans-serif }
+p, x-part, x-late { display: block; width: 260px; margin: 2px }
+.one { background-color: #ffd; color: #300; border: 1px solid #0a0 }
+.two { background-color: #ddf; color: #030; border: 1px solid #a00 }
+.icon { height: 24px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M2 2h20v6H2z' fill='%23000'/%3E%3C/svg%3E") }
+</style><script>
+// Components: what they have is in their shadow root.
+customElements.define('x-part', class extends HTMLElement {
+  constructor() {
+    super();
+    this.root = this.attachShadow({ mode: 'open' });
+  }
+});
+// Adopted before there is a body, so before Dark Reader starts: the page's, and those of some components.
+const early = [1, 2, 3, 4, 5, 6].map(() => new CSSStyleSheet());
+const withEarly = [1, 2, 2, 4, 4, 3, 5, 5, 5].map((i) => {
+  const host = document.createElement('x-part');
+  host.root.adoptedStyleSheets = [early[i]];
+  return host;
+});
+document.adoptedStyleSheets = [early[0]];
+</script></head><body><p class="one">one</p><p class="two">two</p><p class="icon">icon</p><p class="plain">plain</p>
+<svg width="24" height="24"><path fill="#000" d="M2 2h20v20H2z"></path></svg><img src="/late" alt=""><main></main>
+<script>
+// Each road gives an element its look in a different way, most of them with the page already dark. Right: the
+// colors of the one above that had them since the page was written. tools/darkroads.py opens this page.
+// Not here, as it can not come out right: a page that puts back its own style each time it changes.
+const main = document.querySelector('main');
+const ONE = 'background-color: #ffd; color: #300; border: 1px solid #0a0';
+const ALMOST_ONE = 'background-color: #ffffdc; color: #320000; border: 1px solid #00ab00';
+const TWO = 'background-color: #ddf; color: #030; border: 1px solid #a00';
+const OTHER = 'background-color: #fdf; color: #003; border: 1px solid #aa0';
+const ICON = document.querySelector('#looks').sheet.cssRules[4].style.cssText;
+const wait = (ms = 0) => new Promise((done) => setTimeout(done, ms));
+const frame = () => new Promise((done) => requestAnimationFrame(done));
+const text = (style = '', className = '') => {
+  const p = document.createElement('p');
+  if (style) p.setAttribute('style', style);
+  if (className) p.className = className;
+  p.textContent = 'text';
+  return p;
+};
+const add = (...args) => main.appendChild(text(...args));
+const sheet = (css) => main.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
+
+// The style attribute.
+const inline = {
+  'a property after another': ['one', () => {
+    const p = add();
+    p.style.backgroundColor = '#ffd';
+    p.style.color = '#300';
+    p.style.border = '1px solid #0a0';
+    return p;
+  }],
+  'a property in each task': ['one', async () => {
+    const p = add();
+    p.style.backgroundColor = '#ffd';
+    await wait();
+    p.style.color = '#300';
+    await wait();
+    p.style.border = '1px solid #0a0';
+    return p;
+  }],
+  'twice in a frame': ['one', async () => {
+    const p = add();
+    p.style.cssText = OTHER;
+    await wait();
+    p.style.cssText = ONE;
+    return p;
+  }],
+  'forty, a task each': [(box) => [...box.children].every((p) => same(p, 'one')), async () => {
+    const box = main.appendChild(document.createElement('div'));
+    const all = Array.from({ length: 40 }, () => box.appendChild(text()));
+    for (const p of all) {
+      p.style.cssText = ONE;
+      await wait(1);
+    }
+    return box;
+  }],
+  'after moving at every frame': ['one', async () => {
+    const p = add();
+    for (let i = 0; i < 90; i++) {
+      p.style.transform = `translateX(${i}px)`;
+      await frame();
+    }
+    p.style.cssText = ONE;
+    return p;
+  }],
+  'taken out, changed, put back': ['one', async () => {
+    const p = add(OTHER);
+    await wait(400);
+    p.remove();
+    await wait(50);
+    p.setAttribute('style', ONE);
+    main.append(p);
+    return p;
+  }],
+  'a copy of a dark one': ['one', async () => {
+    const p = add(ONE);
+    await wait(400);
+    return main.appendChild(p.cloneNode(true));
+  }],
+  'colors taken out': ['plain', async () => {
+    const p = add(ONE);
+    await wait(400);
+    p.removeAttribute('style');
+    return p;
+  }],
+  'a shorthand with a variable, taken out': ['one', async () => {
+    sheet(':root { --behind: #fdf } .behind { background-color: var(--behind) }');
+    await wait(300);
+    const p = add('background: var(--behind)', 'one');
+    await wait(300);
+    p.removeAttribute('style');
+    return p;
+  }],
+  'an attribute taken out, and the color after it': ['one', async () => {
+    sheet('.under { background-color: #ffd; border: 1px solid #0a0 }');
+    const p = add('', 'under');
+    p.setAttribute('bgcolor', '#fdf');
+    await wait(300);
+    p.style.color = '#300';
+    await wait(300);
+    p.removeAttribute('bgcolor');
+    return p;
+  }],
+  'a variable taken out of a style': ['one', async () => {
+    sheet(':root { --own: #ffd } .owner { background-color: var(--own); color: #300; border: 1px solid #0a0 }');
+    const p = add('--own: #fdf', 'owner');
+    await wait(300);
+    p.style.removeProperty('--own');
+    return p;
+  }],
+  'a variable that only a style asks for': ['one', async () => {
+    sheet(':root { --only-here: #ffd }');
+    await wait(300);
+    return add('background: var(--only-here, #fff); color: #300; border: 1px solid #0a0');
+  }],
+};
+
+// Components: a style attribute in a shadow root.
+const html = `<p style="${ONE}">text</p>`;
+const part = (content = '', sheets = []) => {
+  const host = document.createElement('x-part');
+  host.root.adoptedStyleSheets = sheets;
+  host.root.innerHTML = content;
+  return main.appendChild(host);
+};
+const inComponents = {
+  'in a component': ['one', () => part(html)],
+  'filled at once': ['one', () => {
+    const host = part();
+    host.root.innerHTML = html;
+    return host;
+  }],
+  'filled later': ['one', async () => {
+    const host = part();
+    await wait(100);
+    host.root.innerHTML = html;
+    return host;
+  }],
+  'written again': ['one', async () => {
+    const host = part(html);
+    await wait(600);
+    host.root.innerHTML = html;
+    return host;
+  }],
+  'written again, three times': ['one', async () => {
+    const host = part(html);
+    for (let i = 0; i < 3; i++) {
+      await wait(400);
+      host.root.innerHTML = html;
+    }
+    return host;
+  }],
+  'written again with a style of its own': ['one', async () => {
+    const all = `<style>p { margin: 1px; color: #123 }</style>${html}`;
+    const host = part(all);
+    await wait(600);
+    host.root.innerHTML = all;
+    return host;
+  }],
+  'changed inside': ['one', async () => {
+    const host = part('<p>text</p>');
+    await wait(600);
+    host.root.querySelector('p').setAttribute('style', ONE);
+    return host;
+  }],
+  'defined late': ['one', async () => {
+    const host = main.appendChild(document.createElement('x-late'));
+    await wait(300);
+    customElements.define('x-late', class extends HTMLElement {
+      constructor() {
+        super();
+        this.root = this.attachShadow({ mode: 'open' });
+        this.root.innerHTML = html;
+      }
+    });
+    return host;
+  }],
+  'one inside another': ['one', async () => {
+    const host = part('<div></div>');
+    await wait(300);
+    const inner = document.createElement('x-part');
+    inner.root.innerHTML = html;
+    host.root.querySelector('div').append(inner);
+    return inner;
+  }],
+  'made of something inside another': ['one', async () => {
+    const host = part('<div></div>');
+    await wait(300);
+    const inner = host.root.querySelector('div');
+    inner.attachShadow({ mode: 'open' }).innerHTML = html;
+    return inner;
+  }],
+};
+
+// Components that share a sheet.
+const REST = ' b { color: #123 } i { color: #234 }';
+const shared = (css) => {
+  const s = new CSSStyleSheet();
+  s.replaceSync(css + REST);
+  return s;
+};
+const one = () => shared(`p { ${ONE} }`);
+const TEXT = '<p>text</p>';
+const since = part(TEXT, [one()]);
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, shared(`.adopted { ${ONE} }`)];
+const adopted = add('', 'adopted');
+const writeEarly = (style) => early.forEach((s, i) => s.replaceSync(`${i ? 'p' : '.early'} { ${style} }${REST}`));
+writeEarly(ONE);
+withEarly.forEach((host) => { host.root.innerHTML = TEXT; });
+withEarly[7].root.querySelector('p').className = 'middle';
+main.append(...withEarly.slice(0, 5), ...withEarly.slice(6));
+const inSheets = {
+  'a sheet adopted since the page was written': ['one', () => since],
+  'a sheet that the page adopts': ['one', () => adopted],
+  'a sheet that a component had before the page, with a rule more': ['two', () => {
+    early[1].insertRule(`p { ${TWO} }`, 1);
+    return withEarly[0];
+  }],
+  'a sheet of a component made before the page, and put in it now': ['two', async () => {
+    main.append(withEarly[5]);
+    await wait(300);
+    early[3].insertRule(`p { ${TWO} }`, 1);
+    return withEarly[5];
+  }],
+  'a sheet adopted before the page, written again': ['two', () => {
+    writeEarly(TWO);
+    return add('', 'early');
+  }],
+  'a sheet with a single rule': ['one', () => {
+    const s = new CSSStyleSheet();
+    s.replaceSync(`p { ${ONE} }`);
+    return part(TEXT, [s]);
+  }],
+  // Not one that something else in the page has: for those 0.8.2 had a variable, which another theme did change.
+  'a sheet with colors of its own': ['one', () => part(TEXT, [shared(`p { ${ALMOST_ONE} }`)])],
+  'a sheet for two': ['one', async () => {
+    const s = one();
+    part(TEXT, [s]);
+    await wait(300);
+    return part(TEXT, [s]);
+  }],
+  'its text replaced': ['two', async () => {
+    const s = one();
+    const first = part(TEXT, [s]);
+    part(TEXT, [s]);
+    await wait(300);
+    s.replaceSync(`p { ${TWO} }${REST}`);
+    return first;
+  }],
+  'its text replaced, for the second': ['two', async () => {
+    const s = one();
+    part(TEXT, [s]);
+    const second = part(TEXT, [s]);
+    await wait(300);
+    s.replaceSync(`p { ${TWO} }${REST}`);
+    return second;
+  }],
+  'its text replaced twice': ['two', async () => {
+    const s = one();
+    const host = part(TEXT, [s]);
+    await wait(300);
+    s.replaceSync(`p { ${OTHER} }${REST}`);
+    await null;
+    s.replaceSync(`p { ${TWO} }${REST}`);
+    return host;
+  }],
+  'a rule more in it': ['two', async () => {
+    const s = one();
+    const host = part(TEXT, [s]);
+    await wait(300);
+    s.insertRule(`p { ${TWO} }`, 1);
+    return host;
+  }],
+  'a rule less in it': ['one', async () => {
+    const s = shared(`p { ${ONE} } p { ${TWO} }`);
+    const host = part(TEXT, [s]);
+    await wait(300);
+    s.deleteRule(1);
+    return host;
+  }],
+  'one more sheet': ['two', async () => {
+    const host = part(TEXT, [one()]);
+    await wait(300);
+    host.root.adoptedStyleSheets.push(shared(`p { ${TWO} }`));
+    return host;
+  }],
+  'its sheets once more': ['one', async () => {
+    const s = one();
+    const host = part(TEXT, [s]);
+    await wait(300);
+    host.root.adoptedStyleSheets = [s];
+    return host;
+  }],
+  'its sheets in another order': ['one', async () => {
+    const [a, b] = [one(), shared(`p { ${TWO} }`)];
+    const host = part(TEXT, [a, b]);
+    await wait(300);
+    host.root.adoptedStyleSheets = [b, a];
+    return host;
+  }],
+  'the same sheet twice': ['one', () => {
+    const s = one();
+    return part(TEXT, [s, shared(`p { ${TWO} }`), s]);
+  }],
+  'a sheet dropped, changed and taken again': ['two', async () => {
+    const s = one();
+    const host = part(TEXT, [s]);
+    await wait(300);
+    host.root.adoptedStyleSheets = [];
+    await wait(100);
+    s.replaceSync(`p { ${TWO} }${REST}`);
+    await wait(100);
+    host.root.adoptedStyleSheets = [s];
+    return host;
+  }],
+  'a sheet changed with its component out, for another': ['two', async () => {
+    const s = one();
+    const host = part(TEXT, [s]);
+    await wait(300);
+    host.remove();
+    await wait(100);
+    s.replaceSync(`p { ${TWO} }${REST}`);
+    await wait(100);
+    return part(TEXT, [s]);
+  }],
+  'an image in a sheet': ['icon', () => part(TEXT, [shared(`p { ${ICON} }`)])],
+  'an image in a sheet that comes later': ['icon', async () => {
+    const host = part(TEXT);
+    await wait(300);
+    host.root.adoptedStyleSheets = [shared(`p { ${ICON} }`)];
+    return host;
+  }],
+  'an image in a sheet, for what comes later': ['icon', async () => {
+    const host = part('<b>text</b>', [shared(`p { ${ICON} }`)]);
+    await wait(300);
+    host.root.append(text());
+    return host;
+  }],
+  'an image in a sheet, for a class given later': ['icon', async () => {
+    const host = part(TEXT, [shared(`.given { ${ICON} }`)]);
+    await wait(300);
+    host.root.querySelector('p').className = 'given';
+    return host;
+  }],
+  'an image in a sheet that three had before the page, for the one in the middle': [
+    (host) => image(inside(host)) === image(document.querySelector('.icon')), () => {
+      early[5].insertRule(`.middle { ${ICON} }`, 1);
+      return withEarly[7];
+    }],
+  'an image for the component itself': [(host) => image(host) === image(document.querySelector('.icon')),
+    () => part(TEXT, [shared(`:host { display: block; ${ICON} }`)])],
+  // Firefox can give a component the rules there were when one of a sheet it shares changes: to one with the
+  // same sheets that took them again, or that comes just then. Not always: a few of each.
+  'a rule more in a sheet of three, after one took it again': [(box) => [...box.children].every((host) => same(host, 'two')), async () => {
+    const sheets = Array.from({ length: 12 }, one);
+    const box = main.appendChild(document.createElement('div'));
+    box.append(...sheets.flatMap((s) => [part(TEXT, [s]), part(TEXT, [s]), part(TEXT, [s])]));
+    await wait(300);
+    sheets.forEach((s, i) => { box.children[i * 3 + 1].root.adoptedStyleSheets = [s]; });
+    await wait(100);
+    sheets.forEach((s) => s.insertRule(`p { ${TWO} }`, 1));
+    return box;
+  }],
+  'an image in a sheet, for the next one with it': [(box) => [...box.children].every((host) => same(host, 'icon')), async () => {
+    const sheets = Array.from({ length: 8 }, () => shared(`.nowhere-yet { ${ICON} }`));
+    sheets.forEach((s) => part('<b>text</b>', [s]));
+    await wait(300);
+    const box = main.appendChild(document.createElement('div'));
+    for (const s of sheets) {
+      box.append(part('<p class="nowhere-yet">text</p>', [s]));
+      await wait(50);
+    }
+    return box;
+  }],
+  'a variable in a sheet, its use with the next one': [(box) => [...box.children].every((host) => same(host, 'one')), async () => {
+    const sheets = Array.from({ length: 8 }, (_, i) => shared(`:host { --back-${i}: #ffd }`));
+    sheets.forEach((s) => part('', [s]));
+    await wait(300);
+    const box = main.appendChild(document.createElement('div'));
+    box.append(...sheets.map((s) => part('', [s])));
+    sheet([...box.children].map((host, i) => {
+      host.className = `with-${i}`;
+      return `.with-${i} { background-color: var(--back-${i}); color: #300; border: 1px solid #0a0 }`;
+    }).join('\n'));
+    return box;
+  }],
+};
+
+// Out of the page for longer than Dark Reader remembers it (LETTING_GO_DELAY).
+const LONG = 13000;
+const longOut = {
+  'a sheet two components had from the start, when one of them is long out': [() => [2, 3].every((i) => same(withEarly[i], 'one')), async () => {
+    withEarly[1].remove();
+    withEarly[4].remove();
+    await wait(LONG);
+    for (const i of [2, 4]) early[i].insertRule(`p { ${ONE} }`, 1); // they had the other look
+    return withEarly[3];
+  }],
+  'a component long out': ['one', async () => {
+    const host = part(TEXT, [one()]);
+    await wait(300);
+    host.remove();
+    await wait(LONG);
+    return main.appendChild(host);
+  }],
+  'a component long out, its sheet changed': ['two', async () => {
+    const s = one();
+    const host = part(TEXT, [s]);
+    await wait(300);
+    host.remove();
+    await wait(LONG);
+    s.replaceSync(`p { ${TWO} }${REST}`);
+    return main.appendChild(host);
+  }],
+  'a component long out, with a style of its own': ['two', async () => {
+    const host = part(`<style>p { ${ONE} }</style>${TEXT}`);
+    await wait(300);
+    host.remove();
+    await wait(LONG);
+    host.root.querySelector('style:not(.darkreader)').textContent = `p { ${TWO} }`;
+    return main.appendChild(host);
+  }],
+  'a component long out, with a style attribute': ['two', async () => {
+    const host = part(html);
+    await wait(300);
+    host.remove();
+    await wait(LONG);
+    host.root.querySelector('p').setAttribute('style', TWO);
+    return main.appendChild(host);
+  }],
+};
+
+// The sheets of the page.
+const inPage = {
+  'a style added': ['one', () => {
+    sheet(`.added { ${ONE} }`);
+    return add('', 'added');
+  }],
+  'a style written again': ['two', async () => {
+    const style = sheet(`.again { ${ONE} }`);
+    await wait(300);
+    style.textContent = `.again { ${TWO} }`;
+    return add('', 'again');
+  }],
+  'a style for wider windows': ['one', () => {
+    sheet(`.wide { ${ONE} }`);
+    sheet(`.wide { ${TWO} }`).media = '(min-width: 90000px)';
+    return add('', 'wide');
+  }],
+  'a style for windows like this one': ['two', async () => {
+    sheet(`.fits { ${ONE} }`);
+    const style = sheet(`.fits { ${TWO} }`);
+    style.media = 'not all';
+    await wait(300);
+    style.media = 'print, (min-width: 10px)';
+    return add('', 'fits');
+  }],
+  'a style for this window now and then': ['two', async () => {
+    sheet(`.by-turns { ${ONE} }`);
+    const style = sheet(`.by-turns { ${TWO} }`);
+    for (const media of ['not all', 'all', 'not all', 'all']) {
+      await wait(150);
+      style.media = media;
+    }
+    return add('', 'by-turns');
+  }],
+  'a style that was for print': ['two', async () => {
+    sheet(`.shown { ${ONE} }`);
+    const style = Object.assign(document.createElement('style'), { media: 'print', textContent: `.shown { ${TWO} }` });
+    main.append(style);
+    await wait(300);
+    style.media = 'all';
+    return add('', 'shown');
+  }],
+  'a style that is for print now': ['one', async () => {
+    sheet(`.printed { ${ONE} }`);
+    const style = sheet(`.printed { ${TWO} }`);
+    await wait(300);
+    style.media = 'print';
+    return add('', 'printed');
+  }],
+  'a link that is for something else now': ['one', async () => {
+    sheet(`.left { ${ONE} }`);
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = URL.createObjectURL(new Blob([`.left { ${TWO} }`], { type: 'text/css' }));
+    main.append(link);
+    await wait(600);
+    link.rel = 'next';
+    return add('', 'left');
+  }],
+  'a link that is moved': ['one', async () => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/slow.css'; // ONE, and it comes again when the link is moved
+    main.append(link);
+    await wait(1000);
+    document.body.prepend(link);
+    return add('', 'moved');
+  }],
+  'a link with another address': ['two', async () => {
+    const link = document.createElement('link');
+    const go = (css) => { link.href = URL.createObjectURL(new Blob([css], { type: 'text/css' })); };
+    link.rel = 'stylesheet';
+    go(`.linked { ${ONE} }`);
+    main.append(link);
+    await wait(600);
+    go(`.linked { ${TWO} }`);
+    return add('', 'linked');
+  }],
+  'a rule added': ['two', async () => {
+    const style = sheet(`.more { ${ONE} }`);
+    await wait(300);
+    style.sheet.insertRule(`.more { ${TWO} }`, 1);
+    return add('', 'more');
+  }],
+  'a rule with others inside, and more of its own after them': ['one', () => {
+    sheet(`.outer { ${OTHER}; .none & { ${TWO} } &.inner { color: #300; @media screen { border: 1px solid #0a0 } } background-color: #ffd }`);
+    return add('', 'outer inner');
+  }],
+  'a rule taken out': ['one', async () => {
+    const style = sheet(`.less { ${ONE} } .less { ${TWO} }`);
+    await wait(300);
+    style.sheet.deleteRule(1);
+    return add('', 'less');
+  }],
+  'a variable whose use comes later': ['one', async () => {
+    const p = add('--color: #ffd', 'variable');
+    await wait(300);
+    sheet('.variable { background-color: var(--color); color: #300; border: 1px solid #0a0 }');
+    return p;
+  }],
+  'variables of the root, that a script moves': ['one', async () => {
+    const { style } = document.documentElement;
+    const give = (...all) => ['--paper', '--ink', '--line'].forEach((name, i) => style.setProperty(name, all[i]));
+    give('#fdf', '#003', '#aa0');
+    sheet('.rooted { background-color: var(--paper); color: var(--ink); border: 1px solid var(--line) }');
+    const p = add('', 'rooted');
+    for (let i = 0; i < 20; i++) {
+      style.setProperty('--seen', `${i}px`);
+      await frame();
+    }
+    give('#ffd', '#300', '#0a0');
+    return p;
+  }],
+  'a variable made of another, made of another': ['one', () => {
+    sheet(':root { --deep: #ffd; --middle: var(--deep); --top: var(--middle) } .chain { background-color: var(--top); color: #300; border: 1px solid #0a0 }');
+    return add('', 'chain');
+  }],
+  'a variable that is also the color of some text': ['one', () => {
+    sheet('.behind-it { background: var(--both); color: #300; border: 1px solid #0a0 } .above-it { color: var(--both) } :root { --both: #ffd }');
+    return add('', 'behind-it');
+  }],
+  'a color for when nobody declares the variables': ['one', () => {
+    sheet('.fallback { background: var(--none, var(--neither, #ffd)); color: #300; border: 1px solid #0a0 }');
+    return add('', 'fallback');
+  }],
+  'a color half transparent in oklch': [(p) => /^rgba\(.*, 0?\.\d+\)$/.test(getComputedStyle(p).backgroundColor), () => {
+    sheet('.veil { background-color: oklch(0.9 0.05 100 / 20%) }');
+    return add('', 'veil');
+  }],
+  'an image for what comes later': ['icon', async () => {
+    sheet(`.later { ${ICON} }`);
+    await wait(600);
+    return add('', 'later');
+  }],
+  'an image for a class given later': ['icon', async () => {
+    sheet(`.given { ${ICON} }`);
+    const p = add();
+    await wait(600);
+    p.className = 'given';
+    return p;
+  }],
+  'an image for an attribute, found with a class given to the page': ['icon', async () => {
+    sheet(`[title] { ${ICON} }`);
+    const p = add();
+    await wait(600);
+    p.title = 'given';
+    document.body.classList.add('given');
+    return p;
+  }],
+  'an image of what is checked or opened': [(box) => [...box.querySelectorAll('.state')].every((el) =>
+    image(el) === image(document.querySelector('.icon'))), async () => {
+    sheet(`.state:checked, [aria-expanded="true"] > .state, details[open]:not(:hover) > .state { ${ICON} }`);
+    const box = main.appendChild(document.createElement('div'));
+    box.innerHTML = '<input type="checkbox" class="state"><p aria-expanded="false"><b class="state"></b></p><details><summary class="state">';
+    await wait(600);
+    box.querySelector('input').checked = true;
+    box.querySelector('p').setAttribute('aria-expanded', 'true');
+    box.querySelector('details').open = true;
+    return box;
+  }],
+  'an image before the text': [(p) => image(p, '::before') === image(document.querySelector('.icon')), () => {
+    sheet(`.before::before { content: ''; display: block; ${ICON} }`);
+    return add('', 'before');
+  }],
+  'an image of a first letter': [(p) => image(p, '::first-letter') === image(document.querySelector('.icon')), () => {
+    sheet(`.lettered > ::first-letter { ${ICON} }`);
+    const box = add('', 'lettered');
+    box.innerHTML = '<b style="display: block">text</b>';
+    return box.firstChild;
+  }],
+  'an image of a rule inside of another': [(p) => image(p, '::before') === image(document.querySelector('.icon')), async () => {
+    const p = add('', 'holder with');
+    await wait(300);
+    sheet(`.holder { ${OTHER}; &.with::before { content: ''; display: block; ${ICON} } }`);
+    return p;
+  }],
+  'an image that can not be read, in two variables': [(p) => image(p) !== 'none', async () => {
+    sheet('.first { --image: url(/none.svg) } .second { --image: url(/none.svg) } .first, .second { background-image: var(--image) }');
+    add('', 'first');
+    const p = add('', 'second');
+    await wait(1000);
+    return p;
+  }],
+  'an icon drawn while the page loads': [(path) => getComputedStyle(path).fill !== 'rgb(0, 0, 0)',
+    () => document.querySelector('path')],
+};
+
+const image = (el, part) => getComputedStyle(el, part).backgroundImage.replace(/blob:[^"]*/, 'blob:');
+const colors = (el) => {
+  const { backgroundColor, color, borderTopColor, filter } = getComputedStyle(el);
+  return [backgroundColor, color, borderTopColor, filter, image(el)].join(' ');
+};
+const inside = (el) => el.shadowRoot?.querySelector('p') ?? el;
+const same = (el, look) => {
+  const [a, b] = [colors(inside(el)), colors(document.querySelector(`.${look}`))].map((all) => all.split(/(\d+)/));
+  return a.length === b.length && a.every((part, i) => (i % 2 ? Math.abs(part - b[i]) < 5 : part === b[i]));
+};
+const right = (el, look) => (typeof look === 'string' ? same(el, look) : look(el));
+const made = [];
+const travel = async ([name, [look, go]]) => {
+  let el;
+  try {
+    el = await go();
+  } catch (e) {
+    return [name, `threw ${e}`];
+  }
+  made.push([name, el, look]);
+  await frame();
+  await frame();
+  const start = performance.now();
+  while (!right(el, look) && performance.now() - start < 3000) await wait(50);
+  return [name, right(el, look) ? Math.round(performance.now() - start) : `is ${colors(inside(el)).slice(0, 160)}`];
+};
+// Every road there was, as it is now: the ones that are not right, and the components with a style left of ours.
+// The sheets of before the page change once more each time.
+let times = 0;
+window.check = async () => {
+  const [look, style] = [['one', ONE], ['two', TWO]][times++ % 2];
+  writeEarly(style);
+  for (const one of made) if (one[0].includes('before the page')) one[2] = look;
+  await wait(500);
+  return {
+    wrong: made.filter(([, el, look]) => typeof look === 'string' && !same(el, look)).map(([name]) => name),
+    styled: made.filter(([, el]) => el.root?.querySelector('.darkreader')).length,
+  };
+};
+addEventListener('load', async () => {
+  await wait(1500);
+  main.insertAdjacentHTML('beforebegin', `<div>${'<i></i>'.repeat(600)}</div>`); // a big page (BIG_NODE)
+  const seen = [];
+  for (const road of Object.entries({ ...inline, ...inComponents, ...inSheets, ...inPage })) seen.push(await travel(road));
+  seen.push(...await Promise.all(Object.entries(longOut).map(travel)));
+  window.roads = Object.fromEntries(seen);
+});
+</script></body></html>

@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { parseColor, lightness, schemeFromMeta, isDarkFromSamples, darkReaderSheets, themeChanged, seenLight, withSeenLight, isPhoto, isDarkIcon } = require('../detector.js');
+const { parseColor, lightness, schemeFromMeta, isDarkFromSamples, darkReaderSheets, themeChanged, canCheck, seenKey, seenAs, withSeen, isPhoto, isDarkIcon } = require('../detector.js');
 
 const WHITE = 'rgb(255, 255, 255)';
 const DARK = 'rgb(30, 30, 30)';
@@ -166,26 +166,67 @@ test("themeChanged ignores Dark Reader's and the detector's own attributes", () 
 
 const DAY = 24 * 3600 * 1000;
 
-test('seenLight: a host seen light today under the same scheme', () => {
-  const seen = { 'a.com': { scheme: 'light', at: 1000 } };
-  assert.equal(seenLight(seen, 'a.com', 'light', 1000 + DAY - 1), true);
-  assert.equal(seenLight(seen, 'a.com', 'light', 1000 + DAY), false, 'a day later it is looked at again');
-  assert.equal(seenLight(seen, 'a.com', 'dark', 2000), false, 'the system turned dark since');
-  assert.equal(seenLight(seen, 'b.com', 'light', 2000), false);
-  assert.equal(seenLight(seen, 'a.com', 'light', 500), false, 'a date from the future');
-  assert.equal(seenLight(undefined, 'a.com', 'light', 2000), false);
-  assert.equal(seenLight('junk', 'a.com', 'light', 2000), false);
+test('seenKey: each host has one of the 32 lists, always the same', () => {
+  const hosts = Array.from({ length: 2000 }, (_, i) => `www.site-${i}.example.com`);
+  const keys = hosts.map(seenKey);
+  assert.deepEqual(keys, hosts.map(seenKey));
+  assert.deepEqual(new Set(keys), new Set(Array.from({ length: 32 }, (_, i) => `seen${i}`)));
+  assert.match(seenKey(''), /^seen\d+$/, 'a page without a host has one too');
 });
 
-test('withSeenLight adds and refreshes light hosts, drops dark ones and keeps the newest', () => {
-  const seen = { 'a.com': { scheme: 'light', at: 1 }, 'b.com': { scheme: 'dark', at: 2 }, bad: null };
-  assert.deepEqual(withSeenLight(seen, 'c.com', true, 'light', 3), {
-    'c.com': { scheme: 'light', at: 3 }, 'b.com': { scheme: 'dark', at: 2 }, 'a.com': { scheme: 'light', at: 1 },
+test('seenAs: a host seen dark stays dark; one seen light, for a day', () => {
+  const seen = { 'a.com': { dark: false, at: 1000 }, 'b.com': { dark: true, at: 1000 } };
+  assert.equal(seenAs(seen, 'a.com', 'light', 1000 + DAY - 1), 'light');
+  assert.equal(seenAs(seen, 'a.com', 'light', 1000 + DAY), null, 'a day later it is looked at again');
+  assert.equal(seenAs(seen, 'a.com', 'light', 500), null, 'a date from the future');
+  assert.equal(seenAs(seen, 'b.com', 'light', 1000 + 90 * DAY), 'dark');
+  assert.equal(seenAs(seen, 'c.com', 'light', 2000), null);
+  assert.equal(seenAs({}, 'constructor', 'light', 2000), null);
+  for (const junk of [undefined, null, 'junk', 7, { 'a.com': null }, { 'a.com': 'light' }]) assert.equal(seenAs(junk, 'a.com', 'light', 2000), null);
+});
+
+test('each system scheme has its own: an iframe under Dark Reader does not undo what its host was seen as', () => {
+  const page = withSeen({}, 'a.com', false, 'light', 1);
+  assert.equal(seenAs(page, 'a.com', 'dark', 2), null);
+  const both = withSeen(page, 'a.com', true, 'dark', 2);
+  assert.deepEqual([seenAs(both, 'a.com', 'light', 3), seenAs(both, 'a.com', 'dark', 3)], ['light', 'dark']);
+  assert.deepEqual([seenAs(withSeen(both, 'a.com', false, 'dark', 4), 'a.com', 'dark', 5), Object.keys(both).length], ['light', 2]);
+});
+
+test('withSeen puts the host first, forgets the light ones of another day and keeps the newest', () => {
+  const seen = { 'a.com': { dark: false, at: 1 }, 'b.com': { dark: true, at: 2 }, bad: null, worse: { at: 'x' } };
+  assert.deepEqual(withSeen(seen, 'c.com', false, 'light', 3), {
+    'c.com': { dark: false, at: 3 }, 'b.com': seen['b.com'], 'a.com': seen['a.com'],
   });
-  assert.deepEqual(withSeenLight(seen, 'a.com', true, 'dark', 5)['a.com'], { scheme: 'dark', at: 5 });
-  assert.deepEqual(Object.keys(withSeenLight(seen, 'a.com', false, 'light', 5)), ['b.com']);
-  assert.deepEqual(Object.keys(withSeenLight(seen, 'c.com', true, 'light', 3, 2)), ['c.com', 'b.com']);
-  assert.deepEqual(withSeenLight(undefined, 'c.com', true, 'light', 3), { 'c.com': { scheme: 'light', at: 3 } });
+  assert.deepEqual(Object.keys(withSeen(seen, 'c.com', false, 'light', 3)), ['c.com', 'b.com', 'a.com']);
+  assert.deepEqual(withSeen(seen, 'a.com', true, 'light', 5)['a.com'], { dark: true, at: 5 }, 'light until now');
+  assert.deepEqual(Object.keys(withSeen(seen, 'c.com', true, 'light', DAY + 5)), ['c.com', 'b.com'], 'dark hosts have no date');
+  assert.deepEqual(Object.keys(withSeen(seen, 'c.com', true, 'light', 3, 2)), ['c.com', 'b.com']);
+  for (const junk of [undefined, null, 'junk']) {
+    assert.deepEqual(withSeen(junk, 'c.com', true, 'light', 3), { 'c.com': { dark: true, at: 3 } });
+  }
+});
+
+// A page as canCheck asks about it: what its <body> has, how tall it is and how much of it has arrived.
+const arriving = ({ children = ['HEADER'], height = 900, readyState = 'loading' } = {}) => ({
+  readyState,
+  querySelector: () => null,
+  documentElement: { style: {} },
+  body: {
+    style: {}, childElementCount: children.length, children: children.map((tagName) => ({ tagName })),
+    scrollHeight: height, clientHeight: height, getBoundingClientRect: () => ({ bottom: height }),
+  },
+  styleSheets: [{ ownerNode: {} }],
+  defaultView: { innerHeight: 800 },
+});
+
+test('canCheck: a page still arriving is judged once it fills the window, a short one when it is all in', () => {
+  assert.equal(canCheck(arriving()), true);
+  assert.equal(canCheck(arriving({ height: 200 })), false, 'its first lines: the rest of the window is not the page yet');
+  assert.equal(canCheck(arriving({ height: 200, readyState: 'interactive' })), true, 'a short page');
+  assert.equal(canCheck(arriving({ height: 20, readyState: 'complete' })), false, 'nothing to see');
+  assert.equal(canCheck(arriving({ children: ['SCRIPT', 'STYLE'] })), false, 'no content');
+  assert.equal(canCheck({ ...arriving(), body: null }), false);
 });
 
 // RGBA pixels from [r, g, b, a] quadruples.

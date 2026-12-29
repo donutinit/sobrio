@@ -1,7 +1,19 @@
 // The switcher's memory: how often and how lately each bookmark was opened from it, and the
-// weight that gives it in the search. Pure; the background stores it as storage.local.stats.
+// weight that gives it in the search. Pure; the background stores it as storage.local.memory, one
+// JSON text: every frame of every tab receives each change of storage, old value and new, and 2,000
+// pages cost each of them 4 ms as objects and 1.3 as a text (Firefox).
 (() => {
   const DAY = 24 * 3600 * 1000;
+
+  // The memory, from what is stored: the text in `memory` or, until there is one, the object that the
+  // versions up to 0.8.2 kept in `stats`. That one stays as they left it, for who goes back to them.
+  function fromStorage({ memory, stats } = {}) {
+    let found = stats;
+    try {
+      if (typeof memory === 'string') found = JSON.parse(memory);
+    } catch {}
+    return found && typeof found === 'object' ? found : {};
+  }
 
   function weightOf(entry, now = Date.now()) {
     if (!entry?.count) return 0;
@@ -26,7 +38,7 @@
     return Object.fromEntries(entries.slice(0, max));
   }
 
-  const api = { weightOf, boostOf, recordOpen, pruneStats };
+  const api = { fromStorage, weightOf, boostOf, recordOpen, pruneStats };
   globalThis.sobrio = globalThis.sobrio || {};
   globalThis.sobrio.stats = api;
   if (typeof module === 'object') module.exports = api;

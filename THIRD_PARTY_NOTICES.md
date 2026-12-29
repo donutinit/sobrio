@@ -5,8 +5,9 @@ The [MIT license for sobrio](LICENSE) covers sobrio’s own code. The bundled co
 ## Dark Reader
 
 - `darkreader.js` is the `darkreader` npm package, version 4.9.135, with the changes of
-  `tools/darkreader.patch` (each marked `sobrio:`): it goes through a page's stylesheets in
-  slices instead of in one go.
+  `tools/darkreader.patch` (each marked `sobrio:`). It reads stylesheets from their text and in
+  slices, writes its colors in its rules and rebuilds only the ones that change, puts no script in
+  the page, and makes dark a few cases that stayed light.
 - `proxy.js` is Dark Reader's `injectProxy` function, copied from `darkreader.js` by
   `tools/vendor-darkreader.py`.
 - `detector.js` is a simplified port of Dark Reader's `src/inject/detector.ts`.

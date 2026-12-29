@@ -55,15 +55,20 @@
     if (rule) timer = setTimeout(render, blocking.nextCheck(rule, now, until) - now);
   }
 
-  // Reuse page.js's per-frame storage read.
+  // Reuse page.js's per-frame storage read. A frame without a rule, nearly all of them, has no
+  // deadline to follow: the clock is only checked again on these events once there has been one.
+  let following = false;
   sobrio.onSettings((settings, stored) => {
-    const next = stored.blockRules?.length && blocking.forHost(blocking.rules(stored.blockRules), location.hostname);
-    const nextExpiry = stored.blockPasses?.[next?.id]?.until;
+    const next = stored?.blockRules?.length ? blocking.forHost(blocking.rules(stored.blockRules), location.hostname) : undefined;
+    const nextExpiry = stored?.blockPasses?.[next?.id]?.until;
     if (JSON.stringify(rule) === JSON.stringify(next) && expiry === nextExpiry) return;
     rule = next;
     expiry = nextExpiry;
+    if (!following) {
+      following = true;
+      addEventListener('pageshow', render);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+    }
     render();
   });
-  addEventListener('pageshow', render);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
 })();

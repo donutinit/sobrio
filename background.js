@@ -5,7 +5,8 @@ const { guard, match } = sobrio;
 
 // The userContent.css theme hook. Firefox runs this in a background page, where
 // userContent.css reaches; Chrome's service worker has no document and no userContent.css.
-if (typeof document !== 'undefined') {
+function readTheme() {
+  if (typeof document === 'undefined') return;
   const style = getComputedStyle(document.documentElement);
   sobrio.settings.storeThemeHook((name) => style.getPropertyValue(name))
     .then((theme) => lightScript(theme?.scheme === 'light'))
@@ -13,8 +14,8 @@ if (typeof document !== 'undefined') {
 }
 
 // With a light theme, light.js goes into every frame at document_start, before page.js reads
-// storage, so no page blinks black. Kept from one session to the next, and checked each time the
-// background starts: Firefox reads userContent.css only when it starts.
+// storage, so no page blinks black. Kept from one session to the next, and checked once in each:
+// Firefox reads userContent.css only when it starts.
 async function lightScript(light) {
   const ids = ['light'];
   const registered = (await chrome.scripting.getRegisteredContentScripts({ ids })).length > 0;
@@ -60,9 +61,34 @@ async function storeSwitcherKey() {
   const keys = sobrio.settings.commandKeys(shortcut, platform.os === 'mac');
   if ((switcherKey ?? null) !== keys) await chrome.storage.local.set({ switcherKey: keys });
 }
-storeSwitcherKey().catch((error) => console.warn('sobrio: cannot read the shortcut', error));
 // Firefox tells when the person changes it; Chrome's worker reads it again each time it starts.
 chrome.commands.onChanged?.addListener(() => storeSwitcherKey().catch(() => {}));
+
+// What every frame starts from, as one text (settings.PAGE_KEYS): written again behind each change of
+// a key, and checked once in each session. One at a time, so the last one holds the last change.
+let paging = Promise.resolve();
+function storePage() {
+  paging = paging.then(async () => {
+    const { page, ...stored } = await chrome.storage.local.get(['page', ...sobrio.settings.PAGE_KEYS]);
+    const text = JSON.stringify(stored);
+    if (text !== page) await chrome.storage.local.set({ page: text });
+  }).catch((error) => console.warn('sobrio: cannot keep the settings for the pages', error));
+}
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && sobrio.settings.PAGE_KEYS.some((key) => changes[key])) storePage();
+});
+
+// What can only have moved while sobrio was not running is checked the first time the background
+// starts in a session (storage.session empties when the browser closes and when sobrio is updated or
+// turned off). It stops after 30 seconds without work, and most of its starts are the first
+// Ctrl+Space in a while, waiting for the list: all this took 4 ms of that.
+chrome.storage.session.get('checked').then(({ checked }) => {
+  if (!checked || !chrome.commands.onChanged) storeSwitcherKey().catch((error) => console.warn('sobrio: cannot read the shortcut', error));
+  if (checked) return;
+  chrome.storage.session.set({ checked: true });
+  readTheme();
+  storePage();
+});
 
 const handlers = {
   fetch: (message) => fetchForDarkReader(message.url),
@@ -72,10 +98,10 @@ const handlers = {
   // waits for the tree.
   bookmarks: async (message) => {
     const { quick, sure } = getBookmarks();
-    const [list, { stats }] = await Promise.all([
-      message.checked ? sure.then((text) => ({ text, checked: true })) : quick, chrome.storage.local.get('stats'),
+    const [list, stored] = await Promise.all([
+      message.checked ? sure.then((text) => ({ text, checked: true })) : quick, storedMemory(),
     ]);
-    return { bookmarks: list.text, checked: list.checked, stats: JSON.stringify(stats && typeof stats === 'object' ? stats : {}) };
+    return { bookmarks: list.text, checked: list.checked, stats: stored.memory ?? JSON.stringify(sobrio.stats.fromStorage(stored)) };
   },
   open: async (message, sender) => {
     await openUrl(message.url, message.newTab, sender.tab);
@@ -124,8 +150,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (sender.id !== chrome.runtime.id) return;
   const handler = handlers[message?.sobrio];
   if (!handler) {
-    // darkreader.js also forwards its own messages here. Answer them empty so
-    // Chrome does not log "receiving end does not exist".
+    // A message nobody here knows: answered empty, or its sender would get an error.
     sendResponse();
     return;
   }
@@ -158,16 +183,16 @@ function grantYouTubeComments(bookmark, message, sender) {
 
 let channelsWork = Promise.resolve();
 
-function changeYouTubeChannels(message, sender) {
-  const options = sender.url?.split('#')[0] === chrome.runtime.getURL('options.html');
-  const page = /(^|\.)youtube\.com$/.test(match.siteHost(sender.url));
-  if (!(options && Array.isArray(message.paths)) && !(page && message.hide === true && typeof message.path === 'string')) {
-    return Promise.resolve(false);
-  }
+// One channel more, or one less, from the settings or from a menu in YouTube.
+function changeYouTubeChannels({ path, hide }, sender) {
+  const known = sender.url?.split('#')[0] === chrome.runtime.getURL('options.html')
+    || /(^|\.)youtube\.com$/.test(match.siteHost(sender.url));
+  if (!known || typeof hide !== 'boolean' || typeof path !== 'string') return Promise.resolve(false);
   const task = channelsWork.then(async () => {
     const { settings: raw } = await chrome.storage.local.get('settings');
     const settings = sobrio.settings.mergeSettings(raw);
-    settings.youtube.hiddenChannels = options ? message.paths : [...settings.youtube.hiddenChannels, message.path];
+    const others = settings.youtube.hiddenChannels.filter((one) => one !== path);
+    settings.youtube.hiddenChannels = hide ? [...others, path] : others;
     await chrome.storage.local.set({ settings: sobrio.settings.mergeSettings(settings) });
     return true;
   });
@@ -319,12 +344,18 @@ async function showSwitcher(tab, mode, from = tab?.url) {
   return true;
 }
 
+// What sobrio.stats.fromStorage reads. The old key is asked for only while there is no other.
+async function storedMemory() {
+  const { memory } = await chrome.storage.local.get('memory');
+  return typeof memory === 'string' ? { memory } : chrome.storage.local.get('stats');
+}
+
 // The switcher's memory: count the bookmark just opened, if memory is on.
 async function remember(url, title) {
-  const { settings, stats } = await chrome.storage.local.get(['settings', 'stats']);
+  const { settings } = await chrome.storage.local.get('settings');
   if (!sobrio.settings.mergeSettings(settings).switcher.memory) return;
-  const next = sobrio.stats.recordOpen(stats && typeof stats === 'object' ? stats : {}, url, title);
-  await chrome.storage.local.set({ stats: sobrio.stats.pruneStats(next) });
+  const next = sobrio.stats.recordOpen(sobrio.stats.fromStorage(await storedMemory()), url, title);
+  await chrome.storage.local.set({ memory: JSON.stringify(sobrio.stats.pruneStats(next)) });
 }
 
 // From a page the tab is the sender's; from the popup it is the active one.
@@ -340,6 +371,8 @@ async function openUrl(url, newTab, tab) {
 
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   excludedScript();
+  // The two lists of every host seen: each has its place in one of the short ones now (detector.seenKey).
+  if (reason === 'update') chrome.storage.local.remove(['ownDark', 'seenLight']);
   const self = await Promise.resolve(chrome.management?.getSelf?.()).catch(() => null);
   if (guard.shouldWelcome(reason, self?.installType)) chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') });
 });

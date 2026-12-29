@@ -22,6 +22,7 @@
   const LISTS = { dark: 'darkOff', css: 'cssOff', exclude: 'excluded' };
   const FRESH = 500; // ms an answer counts as new
   const WARM = 30000; // ms the answers kept are good enough to open with
+  const FONTS = ['17px', '15px', 'bold 15px', '13px', '12px']; // the ones in switcher-css.js
   const cache = {}; // lists: { text, bookmarks, stats }, stored, at
   let asking = null;
 
@@ -75,9 +76,20 @@
   }
 
   // The first key of the shortcut is down (shortcuts.js): what the switcher shows is asked for now,
-  // so it is here when the second key opens it.
+  // so it is here when the second key opens it. So are its texts and its fonts, which Chrome's page
+  // process waits for the browser to send the first time: 17 of the 44 ms the first opening took.
   function warmSwitcher() {
-    if (!sobrio.switcher && !(Date.now() - cache.at < WARM)) ask();
+    if (sobrio.switcher || Date.now() - cache.at < WARM) return;
+    ask();
+    setTimeout(() => {
+      const text = t('hints'); // its arrows can take a font of their own
+      const family = themeVariables(sobrio.theme)['--s-font'] ?? 'system-ui, sans-serif';
+      const pen = new OffscreenCanvas(1, 1).getContext('2d');
+      for (const font of FONTS) {
+        pen.font = `${font} ${family}`;
+        pen.measureText(text);
+      }
+    });
   }
 
   function el(tag, className, ...children) {
@@ -89,6 +101,7 @@
 
   // positions index code points, as match.js reports them.
   function highlight(text, positions) {
+    if (!positions.length) return text;
     const hits = new Set(positions);
     const fragment = document.createDocumentFragment();
     let run = '';
@@ -147,9 +160,9 @@
     box.addEventListener('mousedown', (e) => e.target !== input && e.preventDefault());
 
     const { mergeSettings, siteState, matchingPatterns } = sobrio.settings;
-    let settings = mergeSettings(undefined);
+    let settings;
     let stored = {};
-    // The bookmarks and the memory (storage.local.stats). Until they arrive no bookmark shows,
+    // The bookmarks and the memory (storage.local.memory). Until they arrive no bookmark shows,
     // nothing jumps to an engine, and an early Enter waits for them: a quick "gh" + Enter means
     // the bookmark, not a web search.
     let lists = cache.lists ?? null;
@@ -160,7 +173,7 @@
 
     function useStored(answer) {
       stored = answer;
-      settings = mergeSettings(answer.settings);
+      settings = mergeSettings(answer.settings, { youtube: false });
       for (const [name, value] of Object.entries(themeVariables(answer.theme))) frame.style.setProperty(name, value);
       roundBox(answer.theme);
       if (popup && answer.theme?.background) document.documentElement.style.background = answer.theme.background;
@@ -172,9 +185,12 @@
     const known = sobrio.stored ?? cache.stored;
     const show = () => frame.style.removeProperty('opacity');
     if (known) useStored(known);
-    else if (layout === 'overlay') {
-      frame.style.opacity = '0';
-      setTimeout(show, 150);
+    else {
+      settings = mergeSettings(undefined);
+      if (layout === 'overlay') {
+        frame.style.opacity = '0';
+        setTimeout(show, 150);
+      }
     }
 
     // Round corners when the theme asks for them (settings.roundCorners): the box drawn as an image
@@ -194,15 +210,26 @@
     }
 
     // The answers of a moment ago are the ones it opened with: nothing to draw again.
-    const answers = ask();
     const useLists = (answer) => {
       if (answer === lists) return;
       lists = answer;
       refresh();
       getReady();
     };
-    answers.lists.then(useLists);
-    answers.checked.then(useLists);
+    function follow(answers) {
+      answers.lists.then(useLists);
+      answers.checked.then(useLists);
+      answers.stored?.then((answer) => {
+        show();
+        if (answer === stored) return;
+        useStored(answer);
+        refresh();
+      });
+    }
+    // The new tab lists nothing until something is typed, and asking wakes the background, which
+    // in Firefox runs on this page's own thread: the page is drawn first, then it asks.
+    if (layout === 'inline') requestAnimationFrame(() => setTimeout(() => follow(ask())));
+    else follow(ask());
     // While nothing else is going on, the list is made ready for the first search, so the first
     // letter typed does not pay for it (10 to 20 ms for 1,500 bookmarks).
     const idle = (run) => (window.requestIdleCallback ? window.requestIdleCallback(run) : setTimeout(run, 50));
@@ -211,12 +238,6 @@
       idle(() => match.prepare(bookmarks));
     }
     if (lists) getReady();
-    answers.stored?.then((answer) => {
-      show();
-      if (answer === stored) return;
-      useStored(answer);
-      refresh();
-    });
 
     // New answers under an open switcher: the selection stays on its row if it is still there.
     function refresh() {
@@ -481,7 +502,13 @@
       input.focus();
     }
 
-    return { onKey, onInput: update, focus };
+    // The new tab stays open, and hands over each change of the settings, the theme and the pause.
+    function use(answer) {
+      useStored(answer);
+      refresh();
+    }
+
+    return { onKey, onInput: update, focus, use };
   }
 
   // mode: an engine id to open on, for a search shortcut.

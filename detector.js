@@ -214,14 +214,16 @@
     return null;
   }
 
-  function detectDark(doc) {
+  // dark: whether the page has a dark theme of its own. letGo ends the look: with the page as it will
+  // be seen, now or after Dark Reader's first work, which then restyles the page once for both.
+  function look(doc) {
     const hint = hintFromPage(doc);
-    if (hint !== null) return hint;
+    if (hint !== null) return { dark: hint, letGo() {} };
     const elements = sampleElements(doc);
     const marked = [...new Set([doc.documentElement, doc.body, ...elements].filter(Boolean))];
     // The sampled shadow hosts can take colors from Dark Reader's sheets in their own roots (:host).
     const sheets = [doc, ...marked.map((el) => el.shadowRoot).filter(Boolean)].flatMap(darkReaderSheets);
-    if (!sheets.length) return isDarkFromSamples(readPage(doc, elements));
+    if (!sheets.length) return { dark: isDarkFromSamples(readPage(doc, elements)), letGo() {} };
     // Look at the page without Dark Reader. Everything happens in one task, so it never paints.
     // Transitions go off first, or getComputedStyle reports the color a transition starts from
     // (Dark Reader's) on an element the page gives one.
@@ -230,14 +232,19 @@
     // Back as they were: Dark Reader keeps off the sheets it is still building, in slices.
     const off = sheets.map((s) => s.disabled);
     sheets.forEach((s) => (s.disabled = true));
-    try {
-      return isDarkFromSamples(readPage(doc, elements));
-    } finally {
-      sheets.forEach((s, i) => (s.disabled = off[i]));
+    const letGo = () => {
       // Settle styles before transitions come back, or the marked elements animate back to dark.
       void doc.documentElement.offsetWidth;
       marked.forEach((el) => el.removeAttribute(STILL));
+    };
+    let dark = null;
+    try {
+      dark = isDarkFromSamples(readPage(doc, elements));
+    } finally {
+      sheets.forEach((s, i) => (s.disabled = off[i]));
+      if (dark === null) letGo(); // it failed
     }
+    return { dark, letGo };
   }
 
   // What the page's own styles are now, cheaply: the sheets it has (Dark Reader's apart), their
@@ -279,12 +286,16 @@
     return [...doc.styleSheets].some((s) => s.ownerNode && !s.ownerNode.classList?.contains('darkreader'));
   }
 
+  // Of a page still arriving, not before it fills the window: what is under the body counts as the
+  // page's, with the black text of its <html>, and a dark theme with only its first lines in would
+  // pass for a light one.
   function canCheck(doc) {
     const body = doc.body;
     if (!body || !body.childElementCount) return false;
     if (![...body.children].some((c) => !['SCRIPT', 'STYLE', 'LINK'].includes(c.tagName))) return false;
     if (!hasSomeStyle(doc)) return false;
-    return body.scrollHeight >= 32 && body.clientHeight >= 32;
+    if (body.scrollHeight < 32 || body.clientHeight < 32) return false;
+    return doc.readyState !== 'loading' || body.getBoundingClientRect().bottom >= doc.defaultView.innerHeight;
   }
 
   // Calls back once the page has enough content to judge: as soon as it does, on
@@ -351,30 +362,43 @@
     return opaque > 0 && (pixels - opaque) / pixels >= 0.1 && dark / opaque >= 0.7;
   }
 
-  // The hosts last seen light (storage.local.seenLight: {[host]: {scheme, at}}), with the system's
-  // color scheme then and when. An entry is good for a day and under the same scheme: a site that
-  // follows the system turns dark with it.
+  // What the last look at a host found: a dark theme of its own, or light, under which system scheme
+  // and when. A light one is good for a day and under the same scheme: a site that follows the system
+  // turns dark with it. storage.local keeps them in 32 short lists ({[seenName]: {dark, at}}), by
+  // the host's name: every frame reads its list as it starts, and a write reaches every frame of
+  // every tab. As two lists of 500 hosts that read took 1 ms in Firefox and 2.5 in Chrome.
+  const SEEN_LISTS = 32;
+  const SEEN_MAX = 32; // hosts in each, the newest
   const SEEN_LIGHT_FOR = 24 * 3600 * 1000;
-  const SEEN_LIGHT_MAX = 500;
 
-  function seenLight(seen, host, scheme, now) {
-    const entry = seen && typeof seen === 'object' ? seen[host] : null;
-    return Boolean(entry) && entry.scheme === scheme && now - entry.at >= 0 && now - entry.at < SEEN_LIGHT_FOR;
+  function seenKey(host) {
+    let hash = 0;
+    for (let i = 0; i < host.length; i++) hash = (hash * 31 + host.charCodeAt(i)) >>> 0;
+    return `seen${hash % SEEN_LISTS}`;
   }
 
-  // The list after a look: a light verdict adds or refreshes the host, a dark one takes it out.
-  // At most 500 hosts, the oldest leave first.
-  function withSeenLight(seen, host, light, scheme, now, max = SEEN_LIGHT_MAX) {
-    const entries = Object.entries(seen && typeof seen === 'object' ? seen : {}).filter(
-      ([name, entry]) => name !== host && entry && typeof entry.at === 'number' && typeof entry.scheme === 'string',
-    );
-    if (light) entries.push([host, { scheme, at: now }]);
-    return Object.fromEntries(entries.sort(([, a], [, b]) => b.at - a.at).slice(0, max));
+  // Each system scheme apart: a site may follow it, and to an iframe under Dark Reader the browser
+  // says it is dark, whatever it is for the page around, which may be of the same host.
+  const seenName = (host, scheme) => (scheme === 'dark' ? `${host} dark` : host);
+
+  // 'dark', 'light', or null: to be looked at.
+  function seenAs(seen, host, scheme, now) {
+    const entry = seen && typeof seen === 'object' ? seen[seenName(host, scheme)] : null;
+    if (entry?.dark === true) return 'dark';
+    return entry && now - entry.at >= 0 && now - entry.at < SEEN_LIGHT_FOR ? 'light' : null;
+  }
+
+  // The list after a look: the host first, without the light ones no longer good and at most 32.
+  function withSeen(seen, host, dark, scheme, now, max = SEEN_MAX) {
+    const name = seenName(host, scheme);
+    const others = Object.entries(seen && typeof seen === 'object' ? seen : {}).filter(([other, entry]) =>
+      other !== name && typeof entry?.at === 'number' && (entry.dark === true || now - entry.at < SEEN_LIGHT_FOR));
+    return Object.fromEntries([[name, { dark, at: now }], ...others].sort(([, x], [, y]) => y.at - x.at).slice(0, max));
   }
 
   const api = {
-    parseColor, lightness, schemeFromMeta, isDarkFromSamples, darkReaderSheets, detectDark, whenReady,
-    styleSignature, themeChanged, hintFromPage, seenLight, withSeenLight, isPhoto, isDarkIcon,
+    parseColor, lightness, schemeFromMeta, isDarkFromSamples, darkReaderSheets, look, canCheck, whenReady,
+    styleSignature, themeChanged, hintFromPage, seenKey, seenAs, withSeen, isPhoto, isDarkIcon,
   };
   globalThis.sobrio = globalThis.sobrio || {};
   globalThis.sobrio.detector = api;

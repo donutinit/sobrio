@@ -60,6 +60,10 @@ return new Promise((resolve) => {
   }, 25);
 });
 '''
+# Firefox drops every key until a page has had three frames and 100 ms. Marionette turns that off, and
+# the keys of a test are let through anyway.
+INPUT_DELAY = {'dom.input_events.security.minNumTicks': 3, 'dom.input_events.security.minTimeElapsedInMS': 100,
+               'dom.input_events.security.isUserInputHandlingDelayTest': True}
 GO = '''gBrowser.selectedBrowser.fixupAndLoadURIString(arguments[0],
   {triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal()});'''
 
@@ -78,7 +82,7 @@ def visits(ext_dir, probe, url, binary, secs, count, prefs):
     # The timer of a page is cut to 1 ms steps by default: the waits are read in whole ms anyway.
     with open(os.path.join(profile, 'user.js'), 'w') as f:
         for name, value in {'marionette.port': port, 'browser.shell.checkDefaultBrowser': False,
-                            'datareporting.policy.dataSubmissionEnabled': False, **prefs}.items():
+                            'datareporting.policy.dataSubmissionEnabled': False, **INPUT_DELAY, **prefs}.items():
             f.write(f'user_pref({json.dumps(name)}, {json.dumps(value)});\n')
     proc = subprocess.Popen([binary, '--headless', '--marionette', '-remote-allow-system-access', '--no-remote',
                              '--profile', profile], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,

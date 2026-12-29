@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { weightOf, boostOf, recordOpen, pruneStats } = require('../stats.js');
+const { fromStorage, weightOf, boostOf, recordOpen, pruneStats } = require('../stats.js');
 
 const NOW = Date.UTC(2026, 9, 14, 12);
 const HOUR = 3600000;
@@ -44,4 +44,17 @@ test('pruneStats keeps the heaviest pages', () => {
   };
   assert.deepEqual(Object.keys(pruneStats(stats, 2, NOW)).sort(), ['https://mid.com/', 'https://old.com/']);
   assert.equal(pruneStats(stats, 5, NOW), stats);
+});
+
+test('fromStorage: the text it is stored as, before it the object of 0.8.2, and nothing else', () => {
+  const stats = { 'https://a.com/': { count: 1, last: NOW, title: 'A' } };
+  const memory = JSON.stringify({ 'https://b.com/': { count: 2, last: NOW, title: 'B' } });
+  assert.deepEqual(fromStorage({ memory, stats }), JSON.parse(memory));
+  assert.deepEqual(fromStorage({ memory: '{}', stats }), {}, 'forgotten: the old one does not come back');
+  assert.equal(fromStorage({ stats }), stats);
+  for (const wrong of [undefined, null, '', 'null', '7', '{"https://a.com', 7, true]) {
+    assert.deepEqual(fromStorage({ memory: wrong }), {});
+    assert.deepEqual(fromStorage({ stats: wrong }), {});
+  }
+  assert.deepEqual(fromStorage(), {});
 });

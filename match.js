@@ -144,6 +144,7 @@
       fields = kept.fields;
     } else {
       fields = { title: fold(title), folder: fold(folder), url: fold(shortUrl(url)) };
+      fields.name = fields.title.trim().split(/\s+/).join(' '); // what a query is compared to whole
       if (id !== undefined) foldedById.set(id, { title, folder, url, fields });
     }
     folded.set(bookmark, fields);
@@ -170,7 +171,7 @@
         const fields = foldedFields(bookmark);
         score = scoreBookmark(fields, words, precision, null);
         if (score === null) continue;
-        if (fields.title.trim().split(/\s+/).join(' ') === phrase) score += EXACT_TITLE;
+        if (fields.name === phrase) score += EXACT_TITLE;
       }
       scores[i] = score + boost(bookmark);
       found.push(i);

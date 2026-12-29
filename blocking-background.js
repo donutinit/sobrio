@@ -6,6 +6,9 @@
   const blockedPage = chrome.runtime.getURL('blocked.html') + '#\\1';
   const hostFilter = '^https?://(?:[^/?#]*@)?([^/:?#]+).*$';
   const keys = ['blockRules', 'blockPasses'];
+  // True once the browser has no rule nor alarm of ours left, and nothing to ask it. In Firefox, just
+  // asking for the rules makes it check every request it makes against them until it closes.
+  const IDLE = 'blockingIdle';
   let working = Promise.resolve();
   let timer;
 
@@ -16,11 +19,15 @@
   }
 
   async function read() {
-    const stored = await chrome.storage.local.get(keys);
-    return { rules: blocking.rules(stored.blockRules), passes: stored.blockPasses ?? {} };
+    const stored = await chrome.storage.local.get([...keys, IDLE]);
+    return { rules: blocking.rules(stored.blockRules), passes: stored.blockPasses ?? {}, idle: stored[IDLE] === true };
   }
 
-  async function reconcile({ rules, passes }) {
+  async function reconcile({ rules, passes, idle }) {
+    if (idle) {
+      if (!rules.length) return;
+      await chrome.storage.local.remove(IDLE);
+    }
     const now = Date.now();
     let next = Infinity;
     const domains = [];
@@ -49,8 +56,9 @@
       // A live background can hit a short pass deadline even if alarms are batched.
       timer = setTimeout(refresh, Math.max(0, next - Date.now()));
       await chrome.alarms.create(alarm, { when: next });
-    } else {
+    } else { // no rules: each one has a next check
       await chrome.alarms.clear(alarm);
+      await chrome.storage.local.set({ [IDLE]: true });
     }
   }
 

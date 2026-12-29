@@ -1,8 +1,11 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
 const {
   DEFAULTS,
   DEFAULT_ANIM_OFF,
+  PAGE_KEYS,
   mergeSettings,
   hostMatches,
   normalizePattern,
@@ -90,6 +93,30 @@ test('corrupt or out of range values fall back field by field', () => {
 test('garbage at the top level gives defaults', () => {
   assert.deepEqual(mergeSettings('nope'), DEFAULTS);
   assert.deepEqual(mergeSettings({ css: 'x', dark: [], switcher: null }), DEFAULTS);
+});
+
+test('mergeSettings without YouTube: the same but for its own settings, which stay at their defaults', () => {
+  const stored = {
+    css: { blur: false }, switcher: { defaultEngine: 'youtube' }, newtab: { name: 'Ada' }, shortcuts: [{ keys: 'Alt+S', action: 'switcher' }],
+    youtube: { hideShorts: true, hiddenChannels: ['/@someone'] },
+  };
+  const { youtube, ...rest } = mergeSettings(stored);
+  assert.deepEqual(mergeSettings(stored, { youtube: false }), { ...rest, youtube: DEFAULTS.youtube });
+  assert.equal(youtube.hideShorts, true);
+  assert.deepEqual(mergeSettings(undefined, { youtube: false }), DEFAULTS);
+});
+
+test('PAGE_KEYS has whatever a page, its switcher or the new tab reads from the text of them all', () => {
+  const read = (name) => readFileSync(join(__dirname, '..', name), 'utf8');
+  const quoted = (list) => list.match(/'\w+'/g).map((key) => key.slice(1, -1));
+  const wanted = [
+    ...quoted(/const STORED = (\[.+\]);/.exec(read('switcher.js'))[1]),
+    ...quoted(/chrome\.storage\.local\.get\((\[.+\])\)/.exec(read('newtab-start.js'))[1]),
+    ...['page.js', 'shortcuts.js', 'magnet.js', 'blocking-page.js', 'youtube.js']
+      .flatMap((name) => [...read(name).matchAll(/\bstored(?:\?)?\.(\w+)/g)].map(([, key]) => key)),
+  ];
+  assert.ok(wanted.length > 12);
+  for (const key of new Set(wanted)) assert.ok(PAGE_KEYS.includes(key), key);
 });
 
 test('hostMatches: exact and wildcard', () => {
@@ -627,7 +654,7 @@ test('classifyRateChange: a rate no person picks (0, out of range, not a number)
 test('isLocalHost: this machine and the local network', () => {
   for (const host of ['localhost', 'app.localhost', '127.0.0.1', '127.8.9.10', '0.0.0.0', '10.0.0.5', '172.16.0.1',
     '172.31.255.255', '192.168.1.20', '169.254.10.10', '100.64.0.1', '100.127.255.254', '[::1]', '::1',
-    '[fd12:3456::1]', '[fe80::1]', 'printer.local', 'NAS.LOCAL', 'localhost.']) {
+    '[fd12:3456::1]', '[fe80::1]', '[fe80::abcd]', 'fe80::abcd', 'printer.local', 'NAS.LOCAL', 'localhost.', '10.0.0.5.']) {
     assert.equal(isLocalHost(host), true, host);
   }
   for (const host of ['', 'example.com', 'localhost.example.com', 'mylocal', '172.32.0.1', '192.169.0.1', '11.0.0.1',

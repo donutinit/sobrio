@@ -6,22 +6,9 @@ const vm = require('node:vm');
 
 const read = (name) => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 
-// boot.js as a content script sees it: the extension's messages and the CSSOM it patches.
+// boot.js as a content script sees it.
 function bootContext() {
-  const css = () => {
-    const type = function () {};
-    type.prototype.insertRule = () => 0;
-    type.prototype.deleteRule = () => {};
-    type.prototype.getPropertyValue = () => '';
-    return type;
-  };
-  const context = vm.createContext({
-    chrome: { runtime: { sendMessage() {} } },
-    CSSStyleDeclaration: css(),
-    CSSStyleSheet: css(),
-    CSSGroupingRule: css(),
-    queueMicrotask,
-  });
+  const context = vm.createContext({ chrome: { runtime: { sendMessage() {} } } });
   vm.runInContext(read('boot.js'), context);
   return context;
 }
@@ -53,6 +40,25 @@ test("boot.js keeps Dark Reader's code and runs it once, when asked", () => {
   assert.equal(engine.enable(), 'on');
   assert.equal(context.sobrio.darkReader(), engine);
   assert.equal(runs, 1);
+});
+
+test('boot.js leaves chrome.runtime alone until something is sent, and so does Dark Reader', async () => {
+  const context = bootContext();
+  let touched = 0;
+  const sent = [];
+  context.chrome = {
+    get runtime() {
+      touched += 1;
+      return { sendMessage: async (message) => sent.push(message) };
+    },
+  };
+  vm.runInContext('delete globalThis.define; delete globalThis.sobrio;', context);
+  vm.runInContext(read('boot.js'), context);
+  assert.equal(touched, 0);
+  await context.sobrio.send({ sobrio: 'settings' });
+  assert.deepEqual(sent, [{ sobrio: 'settings' }]);
+  // The npm package puts functions of its own in place of the extension's; the patch takes them out.
+  assert.doesNotMatch(read('darkreader.js'), /chrome\.runtime\.(send|on)Message/);
 });
 
 test('boot.js gives darkreader.js its define: the real bundle stays asleep after both load', () => {
