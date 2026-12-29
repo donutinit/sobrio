@@ -65,6 +65,22 @@
       }
     }
   },
+  "excludeOn": {
+    "message": "$HOST$ 제외: sobrio가 그대로 둡니다",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "excludeOff": {
+    "message": "$HOST$ 제외 해제",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
   "hints": {
     "message": "↑↓ 이동 · ↵ 열기 · ctrl ↵ 새 탭 · tab 검색 엔진 · esc 닫기"
   },
@@ -160,6 +176,12 @@
   },
   "exceptionsHelp": {
     "message": "example.com은 그 사이트만, *.example.com은 하위 도메인까지 포함합니다."
+  },
+  "exceptionsExcluded": {
+    "message": "제외됨"
+  },
+  "exceptionsExcludedHelp": {
+    "message": "이 사이트들에서 sobrio는 아무것도 하지 않습니다. 다크 모드, 스타일시트, YouTube 컨트롤, 미디어 속도, 단축키, 마그넷 링크가 적용되지 않습니다. 열었을 때의 switcher와 차단된 사이트만 그곳에서 계속 작동합니다."
   },
   "exceptionsCss": {
     "message": "사용자 CSS 제외"
@@ -518,27 +540,6 @@
   "mediaPauseAutoplay": {
     "message": "스스로 재생되는 비디오와 오디오 일시정지"
   },
-  "magnetEnable": {
-    "message": "클릭한 magnet 링크를 qBittorrent로 보내기"
-  },
-  "magnetServer": {
-    "message": "서버 주소"
-  },
-  "magnetKey": {
-    "message": "API 키"
-  },
-  "magnetSave": {
-    "message": "저장"
-  },
-  "magnetSaved": {
-    "message": "설정을 저장했습니다"
-  },
-  "magnetSent": {
-    "message": "magnet 링크를 보냈습니다"
-  },
-  "magnetFailed": {
-    "message": "magnet 링크를 보내지 못했습니다"
-  },
   "toastSpeedOff": {
     "message": "설정에서 미디어 속도가 꺼져 있습니다"
   },
@@ -556,6 +557,9 @@
   },
   "commandName_css": {
     "message": "이 사이트의 스타일시트"
+  },
+  "commandName_exclude": {
+    "message": "이 사이트 제외"
   },
   "commandName_pause": {
     "message": "모든 사이트의 다크 모드와 스타일시트 일시 정지"
@@ -713,10 +717,31 @@
     "message": "로컬 주소는 건드리지 않기"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, .local 이름 및 기기나 네트워크의 나머지 주소는 원래 모습을 유지합니다. 스타일시트도 다크 모드도 적용되지 않습니다."
+    "message": "localhost, 127.0.0.1, 192.168.x, .local 이름 및 기기나 네트워크의 나머지 주소는 포트와 관계없이 제외된 것으로 간주합니다. 그곳에서 sobrio는 아무것도 하지 않습니다."
   },
   "localLeftAlone": {
     "message": "로컬 주소는 건드리지 않습니다. 설정에서 바꿀 수 있습니다"
+  },
+  "magnetEnable": {
+    "message": "클릭한 magnet 링크를 qBittorrent로 보내기"
+  },
+  "magnetServer": {
+    "message": "서버 주소"
+  },
+  "magnetKey": {
+    "message": "API 키"
+  },
+  "magnetSave": {
+    "message": "저장"
+  },
+  "magnetSaved": {
+    "message": "설정을 저장했습니다"
+  },
+  "magnetSent": {
+    "message": "magnet 링크를 보냈습니다"
+  },
+  "magnetFailed": {
+    "message": "magnet 링크를 보내지 못했습니다"
   },
   "tab_blocking": {
     "message": "사이트 차단"

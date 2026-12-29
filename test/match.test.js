@@ -244,12 +244,14 @@ test('autoMode with only bookmarks has nowhere to jump', () => {
 test('parseCommand exact only', () => {
   assert.equal(parseCommand(' PZ '), 'dark');
   assert.equal(parseCommand('px'), 'css');
+  assert.equal(parseCommand('Pe'), 'exclude');
   assert.equal(parseCommand('pd'), 'pause');
   assert.equal(parseCommand('Settings'), 'settings');
   assert.equal(parseCommand('td'), null);
   assert.equal(parseCommand('ajustes'), null);
   assert.equal(parseCommand(' options '), 'settings');
   assert.equal(parseCommand('pza'), null);
+  assert.equal(parseCommand('pe5'), null);
   assert.equal(parseCommand('p z'), null);
   assert.equal(parseCommand('setting'), null);
   assert.equal(parseCommand('constructor'), null);

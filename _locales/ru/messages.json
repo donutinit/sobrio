@@ -65,6 +65,22 @@
       }
     }
   },
+  "excludeOn": {
+    "message": "Исключить $HOST$: sobrio оставляет его как есть",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "excludeOff": {
+    "message": "Перестать исключать $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
   "hints": {
     "message": "↑↓ перемещение · ↵ открыть · ctrl ↵ новая вкладка · tab поисковики · esc закрыть"
   },
@@ -160,6 +176,12 @@
   },
   "exceptionsHelp": {
     "message": "example.com относится только к этому сайту; *.example.com включает и его поддомены."
+  },
+  "exceptionsExcluded": {
+    "message": "Исключённые"
+  },
+  "exceptionsExcludedHelp": {
+    "message": "sobrio ничего не делает на этих сайтах: без тёмной темы, без таблицы стилей, без элементов управления YouTube, без скорости медиа, без сочетаний клавиш, без magnet-ссылок. Там работают только switcher, когда вы его открываете, и заблокированные вами сайты."
   },
   "exceptionsCss": {
     "message": "Без CSS"
@@ -518,27 +540,6 @@
   "mediaPauseAutoplay": {
     "message": "Ставить на паузу видео и аудио, которые начинаются сами"
   },
-  "magnetEnable": {
-    "message": "Отправлять нажатые ссылки magnet в qBittorrent"
-  },
-  "magnetServer": {
-    "message": "Адрес сервера"
-  },
-  "magnetKey": {
-    "message": "Ключ API"
-  },
-  "magnetSave": {
-    "message": "Сохранить"
-  },
-  "magnetSaved": {
-    "message": "Настройки сохранены"
-  },
-  "magnetSent": {
-    "message": "Ссылка magnet отправлена"
-  },
-  "magnetFailed": {
-    "message": "Не удалось отправить ссылку magnet"
-  },
   "toastSpeedOff": {
     "message": "Скорость медиа выключена в настройках"
   },
@@ -556,6 +557,9 @@
   },
   "commandName_css": {
     "message": "Таблица стилей на этом сайте"
+  },
+  "commandName_exclude": {
+    "message": "Исключение этого сайта"
   },
   "commandName_pause": {
     "message": "Пауза тёмной темы и таблицы стилей везде"
@@ -713,10 +717,31 @@
     "message": "Не трогать локальные адреса"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, имена .local и другие адреса вашей машины или сети сохраняют свой вид: без таблицы стилей и без тёмной темы."
+    "message": "localhost, 127.0.0.1, 192.168.x, имена .local и другие адреса вашей машины или сети считаются исключёнными, на любом порту: sobrio там ничего не делает."
   },
   "localLeftAlone": {
     "message": "Локальные адреса не трогаются: измените это в настройках"
+  },
+  "magnetEnable": {
+    "message": "Отправлять нажатые ссылки magnet в qBittorrent"
+  },
+  "magnetServer": {
+    "message": "Адрес сервера"
+  },
+  "magnetKey": {
+    "message": "Ключ API"
+  },
+  "magnetSave": {
+    "message": "Сохранить"
+  },
+  "magnetSaved": {
+    "message": "Настройки сохранены"
+  },
+  "magnetSent": {
+    "message": "Ссылка magnet отправлена"
+  },
+  "magnetFailed": {
+    "message": "Не удалось отправить ссылку magnet"
   },
   "tab_blocking": {
     "message": "Блокировка сайтов"

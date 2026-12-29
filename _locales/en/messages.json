@@ -65,6 +65,22 @@
       }
     }
   },
+  "excludeOn": {
+    "message": "Exclude $HOST$: sobrio leaves it as it is",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "excludeOff": {
+    "message": "Stop excluding $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
   "hints": {
     "message": "↑↓ move · ↵ open · ctrl ↵ new tab · tab engines · esc close"
   },
@@ -160,6 +176,12 @@
   },
   "exceptionsHelp": {
     "message": "example.com is that site only; *.example.com also covers its subdomains."
+  },
+  "exceptionsExcluded": {
+    "message": "Excluded"
+  },
+  "exceptionsExcludedHelp": {
+    "message": "sobrio does nothing on these sites: no dark mode, no stylesheet, no YouTube controls, no media speed, no shortcuts, no magnet links. Only the switcher, when you open it, and your blocked sites still work there."
   },
   "exceptionsCss": {
     "message": "Without the stylesheet"
@@ -536,6 +558,9 @@
   "commandName_css": {
     "message": "Stylesheet on this site"
   },
+  "commandName_exclude": {
+    "message": "Exclude this site"
+  },
   "commandName_pause": {
     "message": "Pause dark mode and the stylesheet everywhere"
   },
@@ -692,7 +717,7 @@
     "message": "Leave local addresses alone"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, .local names and the other addresses of your machine or network keep their own look: no stylesheet, no dark mode."
+    "message": "localhost, 127.0.0.1, 192.168.x, .local names and the other addresses of your machine or network count as excluded, on any port: sobrio does nothing there."
   },
   "localLeftAlone": {
     "message": "Local addresses are left alone: change it in the settings"

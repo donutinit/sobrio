@@ -1,14 +1,14 @@
 // The settings page. Saved changes apply live in open tabs.
 (() => {
-  const { mergeSettings, normalizePattern, storeThemeHook, DEFAULT_ANIM_OFF, isCommandWord, makeBackup, readBackup, backupDetails, ACTIONS, normalizeKeys, isValidShortcutKeys, roundCorners, squircleBorder, squircleClip } = sobrio.settings;
+  const { mergeSettings, normalizePattern, storeThemeHook, DEFAULT_ANIM_OFF, DEFAULT_EXCLUDED, excludedList, isCommandWord, makeBackup, readBackup, backupDetails, ACTIONS, normalizeKeys, isValidShortcutKeys, roundCorners, squircleBorder, squircleClip } = sobrio.settings;
   const { ENGINES, allEngines, shortUrl } = sobrio.match;
   const { weightOf } = sobrio.stats;
   const t = (key, ...substitutions) => chrome.i18n.getMessage(key, substitutions) || key;
-  const KEYS = ['settings', 'theme', 'darkOff', 'cssOff', 'animOff', 'stats', 'blockRules'];
+  const KEYS = ['settings', 'theme', 'excluded', 'darkOff', 'cssOff', 'animOff', 'stats', 'blockRules'];
 
   let settings = mergeSettings(undefined);
   let theme = null;
-  let lists = { cssOff: [], darkOff: [], animOff: DEFAULT_ANIM_OFF };
+  let lists = { excluded: DEFAULT_EXCLUDED, cssOff: [], darkOff: [], animOff: DEFAULT_ANIM_OFF };
   let stats = {};
   let blockRules = [];
   const syncs = []; // each one repaints a control from settings, theme and lists
@@ -235,7 +235,7 @@
       el('div', { className: 'adder' }, pattern, value, add), status, items);
   }
 
-  // fallback: the list while nothing is saved (animOff starts with ChatGPT).
+  // fallback: the list while nothing is saved (excluded and animOff start with some sites).
   function exceptionList(key, title, { help, fallback = [] } = {}) {
     const input = el('input', { className: 'text', placeholder: t('patternPlaceholder'), spellcheck: false });
     const add = el('button', { type: 'button', textContent: t('add') });
@@ -583,7 +583,7 @@
   // A switcher command's word: one word, and not another command's.
   function commandNameRow(kind) {
     return textRow(`switcher.commandNames.${kind}`, `commandName_${kind}`, {
-      placeholder: { dark: 'pz', css: 'px', pause: 'pd', settings: 'settings' }[kind],
+      placeholder: { dark: 'pz', css: 'px', exclude: 'pe', pause: 'pd', settings: 'settings' }[kind],
       hint: kind === 'pause' ? 'commandName_pauseHint' : undefined,
       showIf: () => settings.switcher.commands,
       valid: (value) => isCommandWord(value) && !Object.entries(settings.switcher.commandNames)
@@ -624,7 +624,7 @@
     };
     guide.addEventListener('click', () => chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') }));
     save.addEventListener('click', async () => {
-      const stored = await chrome.storage.local.get(['settings', 'cssOff', 'darkOff', 'animOff', 'stats', 'blockRules']);
+      const stored = await chrome.storage.local.get(['settings', 'excluded', 'cssOff', 'darkOff', 'animOff', 'stats', 'blockRules']);
       const backup = makeBackup(stored, chrome.runtime.getManifest().version);
       backup.blockRules = sobrio.blocking.rules(stored.blockRules);
       const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
@@ -641,14 +641,17 @@
         file.click();
         return;
       }
-      const { animOff, ...values } = pending;
+      const { excluded, animOff, ...values } = pending;
       if (values.blockRules) values.blockPasses = {};
       disarm();
       try {
         // Everything in one write, so every tab sees the restored state at once (a file with no
-        // animOff list clears it first: the default comes back).
-        if (!animOff) await chrome.storage.local.remove('animOff');
-        await chrome.storage.local.set(animOff ? { ...values, animOff } : values);
+        // excluded or animOff list clears it first: the default comes back).
+        for (const [key, list] of Object.entries({ excluded, animOff })) {
+          if (list) values[key] = list;
+          else await chrome.storage.local.remove(key);
+        }
+        await chrome.storage.local.set(values);
         flash(status, t('backupImported'));
       } catch (error) {
         console.error('sobrio: restore failed', error);
@@ -670,7 +673,7 @@
       if (Array.isArray(raw.blockRules)) backup.blockRules = sobrio.blocking.rules(raw.blockRules);
       pending = backup;
       restore.textContent = t('backupConfirm');
-      const exceptions = backup.cssOff.length + backup.darkOff.length + (backup.animOff?.length ?? 0);
+      const exceptions = (backup.excluded?.length ?? 0) + backup.cssOff.length + backup.darkOff.length + (backup.animOff?.length ?? 0);
       status.textContent = t('backupSummary', String(backup.settings.shortcuts.length), String(exceptions),
         String(Object.keys(backup.stats).length));
       describe(backup);
@@ -880,6 +883,7 @@
       panel('exceptions',
         switchRow('exceptions.local', 'exceptionsLocal', { hint: 'exceptionsLocalHint' }),
         el('p', { className: 'help', textContent: t('exceptionsHelp') }),
+        exceptionList('excluded', 'exceptionsExcluded', { help: 'exceptionsExcludedHelp', fallback: DEFAULT_EXCLUDED }),
         exceptionList('cssOff', 'exceptionsCss'),
         exceptionList('darkOff', 'exceptionsDark'),
         exceptionList('animOff', 'exceptionsAnimations', { help: 'exceptionsAnimationsHelp', fallback: DEFAULT_ANIM_OFF })),
@@ -900,7 +904,7 @@
         }),
         switchRow('switcher.autoSearch', 'switcherAutoSearch'),
         switchRow('switcher.commands', 'switcherCommands', { hint: 'switcherCommandsHint' }),
-        ...['dark', 'css', 'pause', 'settings'].map(commandNameRow),
+        ...['dark', 'css', 'exclude', 'pause', 'settings'].map(commandNameRow),
         switchRow('switcher.hints', 'switcherHints'),
         switcherStatus,
         customEngines()),
@@ -1014,6 +1018,7 @@
     theme = stored.theme ?? null;
     const array = (value) => (Array.isArray(value) ? value.filter((p) => typeof p === 'string') : []);
     lists = {
+      excluded: array(excludedList(stored)),
       cssOff: array(stored.cssOff),
       darkOff: array(stored.darkOff),
       animOff: Array.isArray(stored.animOff) ? array(stored.animOff) : DEFAULT_ANIM_OFF,

@@ -65,6 +65,22 @@
       }
     }
   },
+  "excludeOn": {
+    "message": "$HOST$ kizárása: a sobrio érintetlenül hagyja",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "excludeOff": {
+    "message": "$HOST$ kizárásának megszüntetése",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
   "hints": {
     "message": "↑↓ mozgás · ↵ megnyitás · ctrl ↵ új lap · tab keresőmotorok · esc bezárás"
   },
@@ -160,6 +176,12 @@
   },
   "exceptionsHelp": {
     "message": "Az example.com csak ezt a webhelyet jelöli; a *.example.com az aldomainjeit is lefedi."
+  },
+  "exceptionsExcluded": {
+    "message": "Kizárva"
+  },
+  "exceptionsExcludedHelp": {
+    "message": "A sobrio nem tesz semmit ezeken a webhelyeken: nincs sötét mód, nincs stíluslap, nincsenek YouTube-vezérlők, nincs médiasebesség, nincsenek billentyűparancsok, nincsenek mágneslinkek. Csak a switcher, ha megnyitod, és a letiltott webhelyek működnek ott továbbra is."
   },
   "exceptionsCss": {
     "message": "CSS nélkül"
@@ -518,27 +540,6 @@
   "mediaPauseAutoplay": {
     "message": "Szünetelteti a magától induló videót és hangot"
   },
-  "magnetEnable": {
-    "message": "A rákattintott magnet hivatkozások küldése a qBittorrentnek"
-  },
-  "magnetServer": {
-    "message": "Szerver címe"
-  },
-  "magnetKey": {
-    "message": "API-kulcs"
-  },
-  "magnetSave": {
-    "message": "Mentés"
-  },
-  "magnetSaved": {
-    "message": "A beállítások mentve"
-  },
-  "magnetSent": {
-    "message": "A magnet hivatkozás elküldve"
-  },
-  "magnetFailed": {
-    "message": "Nem sikerült elküldeni a magnet hivatkozást"
-  },
   "toastSpeedOff": {
     "message": "A média sebessége ki van kapcsolva a beállításokban"
   },
@@ -556,6 +557,9 @@
   },
   "commandName_css": {
     "message": "Stíluslap ezen a webhelyen"
+  },
+  "commandName_exclude": {
+    "message": "A webhely kizárása"
   },
   "commandName_pause": {
     "message": "Sötét mód és stíluslap szüneteltetése mindenhol"
@@ -713,10 +717,31 @@
     "message": "Hagyd érintetlenül a helyi címeket"
   },
   "exceptionsLocalHint": {
-    "message": "A localhost, a 127.0.0.1, a 192.168.x, a .local nevek és a géped vagy a hálózatod többi címe megtartja a saját megjelenését: nincs stíluslap, nincs sötét mód."
+    "message": "A localhost, a 127.0.0.1, a 192.168.x, a .local nevek és a géped vagy a hálózatod többi címe kizártnak számít, bármelyik porton: a sobrio nem csinál ott semmit."
   },
   "localLeftAlone": {
     "message": "A helyi címek érintetlenek maradnak: a beállításokban módosíthatod"
+  },
+  "magnetEnable": {
+    "message": "A rákattintott magnet hivatkozások küldése a qBittorrentnek"
+  },
+  "magnetServer": {
+    "message": "Szerver címe"
+  },
+  "magnetKey": {
+    "message": "API-kulcs"
+  },
+  "magnetSave": {
+    "message": "Mentés"
+  },
+  "magnetSaved": {
+    "message": "A beállítások mentve"
+  },
+  "magnetSent": {
+    "message": "A magnet hivatkozás elküldve"
+  },
+  "magnetFailed": {
+    "message": "Nem sikerült elküldeni a magnet hivatkozást"
   },
   "tab_blocking": {
     "message": "Webhelyek blokkolása"

@@ -5,7 +5,7 @@
   const { DEFAULTS, desiredSpeed, stepSpeed, hostMatches, classifyRateChange, speedKey } = sobrio.settings;
   const t = (key, ...substitutions) => chrome.i18n.getMessage(key, substitutions);
   const host = location.hostname;
-  let speed = DEFAULTS.speed; // until page.js has the settings
+  let speed = { ...DEFAULTS.speed, enabled: false }; // nothing until page.js has the settings: the site may be excluded
   let pauseAutoplay = false;
   let target = 1; // what sobrio wants here
   let pageOwn = null; // a speed the page chose itself (its own menu): left alone until navigation

@@ -34,13 +34,14 @@ test('the background sends one magnet to the configured server and handles both 
     chrome: {
       commands: { getAll: async () => [], onCommand: { addListener() {} } },
       permissions: { getAll: async () => ({ data_collection: consent }), onRemoved: { addListener() {} } },
-      storage: { local: { get: async () => stored } },
+      storage: { local: { get: async () => stored }, onChanged: { addListener() {} } },
       bookmarks: {},
       runtime: {
         id: 'sobrio',
         getPlatformInfo: async () => ({ os: 'linux' }),
         getURL: (path) => `moz-extension://sobrio/${path}`,
         onInstalled: { addListener() {} },
+        onStartup: { addListener() {} },
         onMessage: { addListener: (listener) => { onMessage = listener; } },
       },
     },

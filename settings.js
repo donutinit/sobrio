@@ -17,7 +17,7 @@
       bookmarks: true, autoSearch: true, commands: true, hints: true,
       engines: { google: true, duckduckgo: true, youtube: true, wikipedia: true, github: true },
       precision: 'normal', defaultEngine: 'google', customEngines: [], memory: true,
-      commandNames: { dark: 'pz', css: 'px', pause: 'pd', settings: 'settings' },
+      commandNames: { dark: 'pz', css: 'px', exclude: 'pe', pause: 'pd', settings: 'settings' },
     },
     newtab: {
       style: 'editorial', locales: [], clock: 'auto', date: true, time: true, switcher: true,
@@ -95,7 +95,7 @@
       defaultEngine: (v) => typeof v === 'string',
       customEngines: Array.isArray,
       memory: bool,
-      commandNames: { dark: isCommandWord, css: isCommandWord, pause: isCommandWord, settings: isCommandWord },
+      commandNames: { dark: isCommandWord, css: isCommandWord, exclude: isCommandWord, pause: isCommandWord, settings: isCommandWord },
     },
     newtab: {
       style: oneOf('editorial', 'suizo', 'maquina', 'libro', 'tema', 'custom'), locales: Array.isArray,
@@ -188,6 +188,9 @@
     // The switcher's commands: one word each, lower case, and no two alike (else the defaults).
     const names = settings.switcher.commandNames;
     for (const kind of Object.keys(names)) names[kind] = names[kind].trim().toLowerCase();
+    // Saved before pe existed, with pe as the word of another command: the words saved stay.
+    if (!isCommandWord(stored?.switcher?.commandNames?.exclude)
+      && Object.keys(names).some((kind) => kind !== 'exclude' && names[kind] === names.exclude)) names.exclude = 'exclude';
     if (new Set(Object.values(names)).size < Object.keys(names).length) {
       settings.switcher.commandNames = structuredClone(DEFAULTS.switcher.commandNames);
     }
@@ -208,7 +211,7 @@
     return settings;
   }
 
-  // A backup of everything the person chose: the settings, the three exception lists and the
+  // A backup of everything the person chose: the settings, the four exception lists and the
   // switcher's memory. Not the theme, which comes from this machine's userContent.css.
   function makeBackup(stored, version, now = new Date()) {
     const list = (value) => (Array.isArray(value) ? value.filter((p) => typeof p === 'string') : []);
@@ -219,14 +222,15 @@
       settings: mergeSettings(stored?.settings),
       cssOff: list(stored?.cssOff),
       darkOff: list(stored?.darkOff),
+      ...(Array.isArray(stored?.excluded) && { excluded: list(stored.excluded) }),
       ...(Array.isArray(stored?.animOff) && { animOff: list(stored.animOff) }),
       stats: isObject(stored?.stats) ? stored.stats : {},
     };
   }
 
   // A backup file back into storage values, every field checked as on any read: what is wrong is
-  // dropped and the rest comes in. Not a sobrio backup: null. No animOff list: undefined (the
-  // default stays).
+  // dropped and the rest comes in. Not a sobrio backup: null. No excluded or animOff list:
+  // undefined (the default stays).
   function readBackup(text) {
     let data;
     try {
@@ -241,6 +245,7 @@
       : []);
     return {
       settings: mergeSettings(data.settings),
+      excluded: Array.isArray(data.excluded) ? patterns(data.excluded) : undefined,
       cssOff: patterns(data.cssOff),
       darkOff: patterns(data.darkOff),
       animOff: Array.isArray(data.animOff) ? patterns(data.animOff) : undefined,
@@ -320,7 +325,7 @@
     return (Array.isArray(list) ? list : []).filter((p) => typeof p === 'string' && hostMatches(p, host));
   }
 
-  // pz and px: turning a site off adds its exact host; turning it on removes every pattern that
+  // pz, px and pe: turning a site off adds its exact host; turning it on removes every pattern that
   // covers it, wildcards included.
   function toggledPatterns(list, host) {
     const patterns = Array.isArray(list) ? list.filter((p) => typeof p === 'string') : [];
@@ -328,13 +333,17 @@
     return covering.length ? patterns.filter((p) => !covering.includes(p)) : [...patterns, host];
   }
 
-  // storage.local holds {darkOff: string[], cssOff: string[]} of patterns; true means on.
+  // storage.local holds {darkOff: string[], cssOff: string[], excluded: string[]} of patterns; true
+  // means on, except excluded: true there means sobrio does nothing to the page (pe).
   // Sites where the stylesheet leaves animations and transitions alone (animOff), until the
   // person saves a list of their own. ChatGPT's view drifts while it writes if they are cut.
   const DEFAULT_ANIM_OFF = ['chatgpt.com'];
+  // The excluded sites, also until the person saves a list of their own (pe on any site does).
+  const DEFAULT_EXCLUDED = ['*.songsterr.com', '*.vondiego.com'];
+  const excludedList = (stored) => (Array.isArray(stored?.excluded) ? stored.excluded : DEFAULT_EXCLUDED);
 
-  // local: an address of this machine or the local network, left alone (exceptions.local, on by
-  // default): what runs there is the person's own work, to be seen as it is.
+  // local: an address of this machine or the local network, any port, excluded as a whole
+  // (exceptions.local, on by default): what runs there is the person's own work, to be seen as it is.
   // top: the site in the address bar, for a frame inside it. Its exceptions count too, so a site
   // turned off is off in everything it shows (a claude.ai artifact, a video from another site).
   function siteState(stored, host, top = host) {
@@ -344,12 +353,34 @@
     // settings.exceptions.local as mergeSettings would read it, without merging everything else.
     const keepLocal = stored?.settings?.exceptions?.local;
     const local = (typeof keepLocal === 'boolean' ? keepLocal : DEFAULTS.exceptions.local) && hosts.some(isLocalHost);
+    const excluded = local || off(excludedList(stored));
     return {
-      dark: !local && !off(stored?.darkOff),
-      css: !local && !off(stored?.cssOff),
+      dark: !excluded && !off(stored?.darkOff),
+      css: !excluded && !off(stored?.cssOff),
       animations: !off(animOff),
       local,
+      excluded,
     };
+  }
+
+  // The settings as an excluded site gets them: no YouTube controls, no media speed nor its keys, no
+  // pause of autoplay, no shortcuts. page.js holds back the rest (magnet links, the switcher's key).
+  function excludedSettings(settings) {
+    return {
+      ...settings,
+      youtube: structuredClone(DEFAULTS.youtube),
+      speed: { ...settings.speed, enabled: false },
+      media: { ...settings.media, pauseAutoplay: false },
+      shortcuts: [],
+    };
+  }
+
+  // The excluded sites as the browser's match patterns, for excluded.js. One it does not take would
+  // refuse them all, so what is not a plain host stays out, and a number has no subdomains.
+  function excludedMatches(list) {
+    const patterns = (Array.isArray(list) ? list : []).map(normalizePattern).filter(Boolean)
+      .map((pattern) => (/^\*\.[\d.]+$/.test(pattern) ? pattern.slice(2) : pattern));
+    return [...new Set(patterns)].sort().map((pattern) => `*://${pattern}/*`);
   }
 
   // pd pauses dark mode and the stylesheet everywhere: storage.local.darkPause is when the pause ends (ms since the
@@ -635,7 +666,7 @@
   }
 
   const api = {
-    DEFAULTS, DEFAULT_ANIM_OFF, ACTIONS, PAUSE_MINUTES, PAUSE_MAX, pauseLeft, isCommandWord, mergeSettings, makeBackup, readBackup, backupDetails, hostMatches, normalizePattern, matchingPatterns, siteState, isLocalHost,
+    DEFAULTS, DEFAULT_ANIM_OFF, DEFAULT_EXCLUDED, excludedList, ACTIONS, PAUSE_MINUTES, PAUSE_MAX, pauseLeft, isCommandWord, mergeSettings, makeBackup, readBackup, backupDetails, hostMatches, normalizePattern, matchingPatterns, siteState, excludedSettings, excludedMatches, isLocalHost,
     parseThemeHook, storeThemeHook, roundCorners, squircleCorner, squircleBorder, squircleClip, darkTheme, desiredSpeed, stepSpeed, classifyRateChange, speedKey,
     normalizeKeys, commandKeys, isValidShortcutKeys, cleanUrl, toggledPatterns, snapSpeed,
   };

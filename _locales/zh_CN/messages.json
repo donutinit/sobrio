@@ -65,6 +65,22 @@
       }
     }
   },
+  "excludeOn": {
+    "message": "排除 $HOST$：sobrio 保持原样",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "excludeOff": {
+    "message": "停止排除 $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
   "hints": {
     "message": "↑↓ 移动 · ↵ 打开 · ctrl ↵ 新标签页 · tab 搜索引擎 · esc 关闭"
   },
@@ -160,6 +176,12 @@
   },
   "exceptionsHelp": {
     "message": "example.com 只作用于该网站；*.example.com 同时包括它的子域名。"
+  },
+  "exceptionsExcluded": {
+    "message": "已排除"
+  },
+  "exceptionsExcludedHelp": {
+    "message": "这些网站上 sobrio 完全不做任何处理：没有深色模式、样式表、YouTube 控件和媒体速度，也没有快捷键和磁力链接。只有你打开的 switcher 和你设置的网站屏蔽在那里仍然有效。"
   },
   "exceptionsCss": {
     "message": "不使用样式表"
@@ -518,27 +540,6 @@
   "mediaPauseAutoplay": {
     "message": "暂停自动播放的视频和音频"
   },
-  "magnetEnable": {
-    "message": "将点击的 magnet 链接发送到 qBittorrent"
-  },
-  "magnetServer": {
-    "message": "服务器地址"
-  },
-  "magnetKey": {
-    "message": "API 密钥"
-  },
-  "magnetSave": {
-    "message": "保存"
-  },
-  "magnetSaved": {
-    "message": "设置已保存"
-  },
-  "magnetSent": {
-    "message": "magnet 链接已发送"
-  },
-  "magnetFailed": {
-    "message": "无法发送 magnet 链接"
-  },
   "toastSpeedOff": {
     "message": "设置中已关闭媒体速度"
   },
@@ -556,6 +557,9 @@
   },
   "commandName_css": {
     "message": "此网站的样式表"
+  },
+  "commandName_exclude": {
+    "message": "排除此网站"
   },
   "commandName_pause": {
     "message": "暂停所有网站的深色模式和样式表"
@@ -713,10 +717,31 @@
     "message": "不处理本地地址"
   },
   "exceptionsLocalHint": {
-    "message": "localhost、127.0.0.1、192.168.x、.local 名称以及你的设备或网络的其他地址保持原样：没有样式表，没有深色模式。"
+    "message": "localhost、127.0.0.1、192.168.x、.local 名称以及你的设备或网络的其他地址都视为已排除，无论哪个端口：sobrio 在这些地址上完全不做处理。"
   },
   "localLeftAlone": {
     "message": "本地地址不做处理：可在设置中更改"
+  },
+  "magnetEnable": {
+    "message": "将点击的 magnet 链接发送到 qBittorrent"
+  },
+  "magnetServer": {
+    "message": "服务器地址"
+  },
+  "magnetKey": {
+    "message": "API 密钥"
+  },
+  "magnetSave": {
+    "message": "保存"
+  },
+  "magnetSaved": {
+    "message": "设置已保存"
+  },
+  "magnetSent": {
+    "message": "magnet 链接已发送"
+  },
+  "magnetFailed": {
+    "message": "无法发送 magnet 链接"
   },
   "tab_blocking": {
     "message": "网站屏蔽"

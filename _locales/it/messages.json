@@ -65,6 +65,22 @@
       }
     }
   },
+  "excludeOn": {
+    "message": "Escludi $HOST$: sobrio lo lascia com'è",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "excludeOff": {
+    "message": "Smetti di escludere $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
   "hints": {
     "message": "↑↓ muovi · ↵ apri · ctrl ↵ nuova scheda · tab motori · esc chiudi"
   },
@@ -160,6 +176,12 @@
   },
   "exceptionsHelp": {
     "message": "example.com riguarda solo quel sito; *.example.com vale anche per i suoi sottodomini."
+  },
+  "exceptionsExcluded": {
+    "message": "Esclusi"
+  },
+  "exceptionsExcludedHelp": {
+    "message": "sobrio non fa nulla su questi siti: niente modalità scura, niente foglio di stile, niente controlli di YouTube, niente velocità dei media, niente scorciatoie, niente link magnet. Solo lo switcher, se lo apri, e i siti bloccati continuano a funzionare lì."
   },
   "exceptionsCss": {
     "message": "Senza il foglio di stile"
@@ -518,27 +540,6 @@
   "mediaPauseAutoplay": {
     "message": "Metti in pausa video e audio che partono da soli"
   },
-  "magnetEnable": {
-    "message": "Invia i link magnet cliccati a qBittorrent"
-  },
-  "magnetServer": {
-    "message": "Indirizzo del server"
-  },
-  "magnetKey": {
-    "message": "Chiave API"
-  },
-  "magnetSave": {
-    "message": "Salva"
-  },
-  "magnetSaved": {
-    "message": "Impostazioni salvate"
-  },
-  "magnetSent": {
-    "message": "Link magnet inviato"
-  },
-  "magnetFailed": {
-    "message": "Impossibile inviare il link magnet"
-  },
   "toastSpeedOff": {
     "message": "La velocità dei media è disattivata nelle impostazioni"
   },
@@ -556,6 +557,9 @@
   },
   "commandName_css": {
     "message": "Foglio di stile su questo sito"
+  },
+  "commandName_exclude": {
+    "message": "Escludi questo sito"
   },
   "commandName_pause": {
     "message": "Sospendi la modalità scura e il foglio di stile ovunque"
@@ -713,14 +717,70 @@
     "message": "Lascia in pace gli indirizzi locali"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, i nomi .local e gli altri indirizzi della tua macchina o della tua rete mantengono il loro aspetto: nessun foglio di stile, nessuna modalità scura."
+    "message": "localhost, 127.0.0.1, 192.168.x, i nomi .local e gli altri indirizzi della tua macchina o della tua rete contano come esclusi, su qualsiasi porta: sobrio non fa nulla lì."
   },
   "localLeftAlone": {
     "message": "Gli indirizzi locali vengono lasciati in pace: cambialo nelle impostazioni"
-  }
-,
+  },
+  "magnetEnable": {
+    "message": "Invia i link magnet cliccati a qBittorrent"
+  },
+  "magnetServer": {
+    "message": "Indirizzo del server"
+  },
+  "magnetKey": {
+    "message": "Chiave API"
+  },
+  "magnetSave": {
+    "message": "Salva"
+  },
+  "magnetSaved": {
+    "message": "Impostazioni salvate"
+  },
+  "magnetSent": {
+    "message": "Link magnet inviato"
+  },
+  "magnetFailed": {
+    "message": "Impossibile inviare il link magnet"
+  },
   "tab_blocking": {
     "message": "Blocco dei siti"
+  },
+  "blockSite": {
+    "message": "Sito bloccato"
+  },
+  "blockDomains": {
+    "message": "Domini e sottodomini"
+  },
+  "blockDays": {
+    "message": "Giorni"
+  },
+  "blockAllDay": {
+    "message": "Tutto il giorno"
+  },
+  "blockStart": {
+    "message": "Ora di inizio"
+  },
+  "blockEnd": {
+    "message": "Ora di fine"
+  },
+  "blockMax": {
+    "message": "Tempo massimo per sessione"
+  },
+  "blockHelp": {
+    "message": "Usa l'ora locale. Nello switcher, aggiungi $$5 o $$5' al titolo di un segnalibro per cinque minuti, oppure $$30\" per trenta secondi."
+  },
+  "blockInvalid": {
+    "message": "Controlla i domini, i giorni, gli orari e il tempo massimo. Ogni dominio può appartenere a una sola regola."
+  },
+  "blockPass": {
+    "message": "Pass temporaneo"
+  },
+  "blockNoRule": {
+    "message": "Questo segnalibro non ha una regola di blocco."
+  },
+  "blockLimit": {
+    "message": "Massimo per sessione"
   },
   "tab_youtube": {
     "message": "YouTube"
@@ -1033,41 +1093,5 @@
   },
   "youtubeHideChannel": {
     "message": "Nascondi canale"
-  },
-  "blockSite": {
-    "message": "Sito bloccato"
-  },
-  "blockDomains": {
-    "message": "Domini e sottodomini"
-  },
-  "blockDays": {
-    "message": "Giorni"
-  },
-  "blockAllDay": {
-    "message": "Tutto il giorno"
-  },
-  "blockStart": {
-    "message": "Ora di inizio"
-  },
-  "blockEnd": {
-    "message": "Ora di fine"
-  },
-  "blockMax": {
-    "message": "Tempo massimo per sessione"
-  },
-  "blockHelp": {
-    "message": "Usa l'ora locale. Nello switcher, aggiungi $$5 o $$5' al titolo di un segnalibro per cinque minuti, oppure $$30\" per trenta secondi."
-  },
-  "blockInvalid": {
-    "message": "Controlla i domini, i giorni, gli orari e il tempo massimo. Ogni dominio può appartenere a una sola regola."
-  },
-  "blockPass": {
-    "message": "Pass temporaneo"
-  },
-  "blockNoRule": {
-    "message": "Questo segnalibro non ha una regola di blocco."
-  },
-  "blockLimit": {
-    "message": "Massimo per sessione"
   }
 }

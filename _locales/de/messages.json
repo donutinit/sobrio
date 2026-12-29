@@ -65,6 +65,22 @@
       }
     }
   },
+  "excludeOn": {
+    "message": "$HOST$ ausschließen: sobrio lässt die Website, wie sie ist",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "excludeOff": {
+    "message": "Ausschluss von $HOST$ aufheben",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
   "hints": {
     "message": "↑↓ bewegen · ↵ öffnen · ctrl ↵ neuer Tab · tab Suchmaschinen · esc schließen"
   },
@@ -160,6 +176,12 @@
   },
   "exceptionsHelp": {
     "message": "example.com betrifft nur diese Website; *.example.com umfasst auch ihre Subdomains."
+  },
+  "exceptionsExcluded": {
+    "message": "Ausgeschlossen"
+  },
+  "exceptionsExcludedHelp": {
+    "message": "sobrio tut auf diesen Websites nichts: kein Dunkelmodus, kein Stylesheet, keine YouTube-Steuerelemente, keine Medien-Geschwindigkeit, keine Tastenkürzel, keine Magnet-Links. Nur der Switcher, wenn du ihn öffnest, und deine gesperrten Websites funktionieren dort weiter."
   },
   "exceptionsCss": {
     "message": "Ohne das Stylesheet"
@@ -536,6 +558,9 @@
   "commandName_css": {
     "message": "Stylesheet auf dieser Website"
   },
+  "commandName_exclude": {
+    "message": "Diese Website ausschließen"
+  },
   "commandName_pause": {
     "message": "Dunkelmodus und Stylesheet überall pausieren"
   },
@@ -692,7 +717,7 @@
     "message": "Lokale Adressen unberührt lassen"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, .local-Namen und die anderen Adressen deines Rechners oder Netzwerks behalten ihr eigenes Aussehen: kein Stylesheet, kein Dunkelmodus."
+    "message": "localhost, 127.0.0.1, 192.168.x, .local-Namen und die anderen Adressen deines Rechners oder Netzwerks zählen als ausgeschlossen, auf jedem Port: sobrio tut dort nichts."
   },
   "localLeftAlone": {
     "message": "Lokale Adressen bleiben unberührt: Das ändert man in den Einstellungen"
@@ -798,8 +823,7 @@
   },
   "youtubeTidyGuide": {
     "message": "Seitenleiste und Abos aufräumen"
-  }
-,
+  },
   "youtubePrioritizeSubscriptions": {
     "message": "Abos im Hauptmenü wieder anzeigen"
   },

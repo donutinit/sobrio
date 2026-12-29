@@ -65,6 +65,22 @@
       }
     }
   },
+  "excludeOn": {
+    "message": "Exclure $HOST$ : sobrio le laisse tel quel",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "excludeOff": {
+    "message": "Ne plus exclure $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
   "hints": {
     "message": "↑↓ déplacer · ↵ ouvrir · ctrl ↵ nouvel onglet · tab moteurs · esc fermer"
   },
@@ -160,6 +176,12 @@
   },
   "exceptionsHelp": {
     "message": "example.com ne vise que ce site ; *.example.com couvre aussi ses sous-domaines."
+  },
+  "exceptionsExcluded": {
+    "message": "Exclus"
+  },
+  "exceptionsExcludedHelp": {
+    "message": "Sur ces sites, sobrio ne fait rien : ni mode sombre, ni feuille de style, ni commandes YouTube, ni vitesse des médias, ni vos raccourcis, ni les liens magnet. Seuls le switcher, si vous l’ouvrez, et vos sites bloqués y fonctionnent encore."
   },
   "exceptionsCss": {
     "message": "Sans la feuille de style"
@@ -518,27 +540,6 @@
   "mediaPauseAutoplay": {
     "message": "Mettre en pause les vidéos et l'audio qui se lancent seuls"
   },
-  "magnetEnable": {
-    "message": "Envoyer les liens magnet cliqués à qBittorrent"
-  },
-  "magnetServer": {
-    "message": "Adresse du serveur"
-  },
-  "magnetKey": {
-    "message": "Clé API"
-  },
-  "magnetSave": {
-    "message": "Enregistrer"
-  },
-  "magnetSaved": {
-    "message": "Paramètres enregistrés"
-  },
-  "magnetSent": {
-    "message": "Lien magnet envoyé"
-  },
-  "magnetFailed": {
-    "message": "Impossible d'envoyer le lien magnet"
-  },
   "toastSpeedOff": {
     "message": "La vitesse des médias est désactivée dans les paramètres"
   },
@@ -556,6 +557,9 @@
   },
   "commandName_css": {
     "message": "Feuille de style sur ce site"
+  },
+  "commandName_exclude": {
+    "message": "Exclure ce site"
   },
   "commandName_pause": {
     "message": "Mettre en pause le mode sombre et la feuille de style partout"
@@ -713,10 +717,31 @@
     "message": "Ne pas toucher aux adresses locales"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, les noms .local et les autres adresses de votre machine ou de votre réseau gardent leur apparence : ni feuille de style, ni mode sombre."
+    "message": "localhost, 127.0.0.1, 192.168.x, les noms .local et les autres adresses de votre machine ou de votre réseau comptent comme exclus, sur n’importe quel port : sobrio n’y fait rien."
   },
   "localLeftAlone": {
     "message": "Les adresses locales ne sont pas touchées : modifiez-le dans les paramètres"
+  },
+  "magnetEnable": {
+    "message": "Envoyer les liens magnet cliqués à qBittorrent"
+  },
+  "magnetServer": {
+    "message": "Adresse du serveur"
+  },
+  "magnetKey": {
+    "message": "Clé API"
+  },
+  "magnetSave": {
+    "message": "Enregistrer"
+  },
+  "magnetSaved": {
+    "message": "Paramètres enregistrés"
+  },
+  "magnetSent": {
+    "message": "Lien magnet envoyé"
+  },
+  "magnetFailed": {
+    "message": "Impossible d'envoyer le lien magnet"
   },
   "tab_blocking": {
     "message": "Blocage de sites"

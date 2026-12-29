@@ -17,7 +17,9 @@
   // (the popup, the new tab, a tab from before sobrio was installed) they come from storage.
   // The last answers stay for the next open on this page, which starts complete with them; asked
   // twice within a moment, the same answers serve both.
-  const STORED = ['settings', 'theme', 'darkOff', 'cssOff', 'darkPause'];
+  const STORED = ['settings', 'theme', 'darkOff', 'cssOff', 'excluded', 'darkPause'];
+  // The list of sites each command changes.
+  const LISTS = { dark: 'darkOff', css: 'cssOff', exclude: 'excluded' };
   const FRESH = 500; // ms an answer counts as new
   const WARM = 30000; // ms the answers kept are good enough to open with
   const cache = {}; // lists: { text, bookmarks, stats }, stored, at
@@ -227,7 +229,7 @@
 
     // record: the title to remember the page under (bookmarks only; searches are not counted).
     const open = (url, newTab, record) => send({ sobrio: 'open', url, newTab, record });
-    // The dark and css commands change the site's exceptions. In a page they need page.js
+    // The dark, css and exclude commands change the site's exceptions. In a page they need page.js
     // (sobrio.send, from boot.js), else nothing would change until a reload; the popup acts on the
     // active tab's site. The settings and the pause are not about a site: they work anywhere.
     const commandAllowed = (kind) =>
@@ -288,19 +290,30 @@
       }
       if (kind === 'pause') return pauseRow(query);
       const sub = settings.switcher.commandNames[kind];
-      // A local address is left alone as a whole: the switch for that is in the settings.
-      if (siteState(stored, hostname).local) {
+      const site = siteState(stored, hostname);
+      // A local address is excluded as a whole: the switch for that is in the settings.
+      if (site.local) {
         return { title: t('localLeftAlone'), sub, run: () => send({ sobrio: 'settings' }) };
+      }
+      // On an excluded site nothing else is on: pz and px offer to bring it back too.
+      if (kind === 'exclude' || site.excluded) {
+        const title = site.excluded ? t('excludeOff', hostname) + removed('exclude') : t('excludeOn', hostname);
+        return { title, sub, run: () => toggle('exclude') };
       }
       if (kind === 'dark' && !settings.dark.enabled) {
         return { title: t('darkOnEverywhere'), sub, run: () => toggle(kind) };
       }
-      const key = kind === 'dark' ? 'darkOff' : 'cssOff';
-      const on = siteState(stored, hostname)[kind];
-      const wildcards = matchingPatterns(stored[key], hostname).filter((p) => p.startsWith('*.'));
+      const on = site[kind];
       const name = kind === 'dark' ? (on ? 'darkOff' : 'darkOn') : on ? 'cssOff' : 'cssOn';
-      const title = t(name, hostname) + (!on && wildcards.length ? ` ${t('removesPatterns', wildcards.join(', '))}` : '');
-      return { title, sub, run: () => toggle(kind) };
+      return { title: t(name, hostname) + (on ? '' : removed(kind)), sub, run: () => toggle(kind) };
+    }
+
+    const listOf = (kind, from) => (kind === 'exclude' ? sobrio.settings.excludedList(from) : from[LISTS[kind]]);
+
+    // Bringing a site back also takes out the wildcards that cover it: said before it is done.
+    function removed(kind) {
+      const wildcards = matchingPatterns(listOf(kind, stored), hostname).filter((p) => p.startsWith('*.'));
+      return wildcards.length ? ` ${t('removesPatterns', wildcards.join(', '))}` : '';
     }
 
     // Dark mode and the stylesheet off on every site for a few minutes (pd, pd15), back on by
@@ -325,8 +338,8 @@
         await chrome.storage.local.set({ settings: next });
         return;
       }
-      const key = kind === 'dark' ? 'darkOff' : 'cssOff';
-      const next = sobrio.settings.toggledPatterns((await chrome.storage.local.get(key))[key], hostname);
+      const key = LISTS[kind];
+      const next = sobrio.settings.toggledPatterns(listOf(kind, await chrome.storage.local.get(key)), hostname);
       await chrome.storage.local.set({ [key]: next });
     }
 

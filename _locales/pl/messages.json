@@ -65,6 +65,22 @@
       }
     }
   },
+  "excludeOn": {
+    "message": "Wyklucz $HOST$: sobrio zostawia ją bez zmian",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "excludeOff": {
+    "message": "Przestań wykluczać $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
   "hints": {
     "message": "↑↓ przejdź · ↵ otwórz · ctrl ↵ nowa karta · tab wyszukiwarki · esc zamknij"
   },
@@ -160,6 +176,12 @@
   },
   "exceptionsHelp": {
     "message": "example.com dotyczy tylko tej witryny; *.example.com obejmuje także jej subdomeny."
+  },
+  "exceptionsExcluded": {
+    "message": "Wykluczone"
+  },
+  "exceptionsExcludedHelp": {
+    "message": "sobrio nie robi nic na tych witrynach: bez trybu ciemnego, bez arkusza stylów, bez elementów sterujących YouTube, bez szybkości mediów, bez skrótów, bez linków magnet. Nadal działają tam tylko switcher, gdy go otworzysz, i zablokowane przez ciebie strony."
   },
   "exceptionsCss": {
     "message": "Bez arkusza stylów"
@@ -536,6 +558,9 @@
   "commandName_css": {
     "message": "Arkusz stylów w tej witrynie"
   },
+  "commandName_exclude": {
+    "message": "Wyklucz tę witrynę"
+  },
   "commandName_pause": {
     "message": "Wstrzymaj tryb ciemny i arkusz stylów wszędzie"
   },
@@ -692,7 +717,7 @@
     "message": "Zostaw adresy lokalne w spokoju"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, nazwy .local i pozostałe adresy twojego komputera lub sieci zachowują swój wygląd: bez arkusza stylów, bez trybu ciemnego."
+    "message": "localhost, 127.0.0.1, 192.168.x, nazwy .local i pozostałe adresy twojego komputera lub sieci liczą się jako wykluczone, na dowolnym porcie: sobrio tam nic nie robi."
   },
   "localLeftAlone": {
     "message": "Adresy lokalne zostają w spokoju: zmień to w ustawieniach"

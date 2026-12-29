@@ -65,6 +65,22 @@
       }
     }
   },
+  "excludeOn": {
+    "message": "Loại trừ $HOST$: sobrio để nguyên trang này",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "excludeOff": {
+    "message": "Ngừng loại trừ $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
   "hints": {
     "message": "↑↓ di chuyển · ↵ mở · ctrl ↵ thẻ mới · tab công cụ tìm · esc đóng"
   },
@@ -160,6 +176,12 @@
   },
   "exceptionsHelp": {
     "message": "example.com chỉ áp dụng cho trang đó; *.example.com áp dụng cả các tên miền phụ của nó."
+  },
+  "exceptionsExcluded": {
+    "message": "Đã loại trừ"
+  },
+  "exceptionsExcludedHelp": {
+    "message": "sobrio không làm gì trên các trang này: không có chế độ tối, không có kiểu CSS, không có điều khiển YouTube, không đổi tốc độ phương tiện, không có phím tắt, không có liên kết magnet. Chỉ switcher, khi bạn mở nó, và các trang bị chặn của bạn vẫn hoạt động ở đó."
   },
   "exceptionsCss": {
     "message": "Không dùng CSS"
@@ -328,6 +350,437 @@
   },
   "tab_media": {
     "message": "Phương tiện"
+  },
+  "tab_stats": {
+    "message": "Thống kê"
+  },
+  "styleHideScrollbars": {
+    "message": "Ẩn thanh cuộn"
+  },
+  "styleUnderlineLinks": {
+    "message": "Gạch chân liên kết"
+  },
+  "styleSelectableText": {
+    "message": "Cho phép chọn mọi văn bản"
+  },
+  "styleNoUppercase": {
+    "message": "Không ép CHỮ HOA"
+  },
+  "styleGrayscaleMedia": {
+    "message": "Hình ảnh và video thang xám"
+  },
+  "styleFocusRing": {
+    "message": "Viền rõ ràng quanh phần tử đang có tiêu điểm"
+  },
+  "styleCustom": {
+    "message": "CSS của bạn"
+  },
+  "styleCustomHelp": {
+    "message": "Được thêm sau tất cả những gì ở trên, trong một trang kiểu riêng, trên mọi trang web có bật CSS; @import phải nằm ở đầu. px tắt nó cùng với các mục khác. Dùng !important để ghi đè trang web. Trang web có thể đọc được, cũng như mọi kiểu trên trang của họ."
+  },
+  "switcherPrecision": {
+    "message": "Độ chính xác khi tìm"
+  },
+  "precision_strict": {
+    "message": "Chặt: từng từ đúng như đã gõ"
+  },
+  "precision_normal": {
+    "message": "Bình thường"
+  },
+  "precision_loose": {
+    "message": "Lỏng: các chữ cái theo thứ tự, ở bất kỳ đâu"
+  },
+  "switcherMemory": {
+    "message": "Ghi nhớ những gì bạn mở và xếp lên cao hơn"
+  },
+  "switcherDefaultEngine": {
+    "message": "Công cụ mặc định"
+  },
+  "customEngines": {
+    "message": "Công cụ của bạn"
+  },
+  "customEnginesHelp": {
+    "message": "%s trong địa chỉ sẽ được thay bằng những gì bạn gõ."
+  },
+  "engineName": {
+    "message": "Tên"
+  },
+  "invalidEngine": {
+    "message": "Một tên và một địa chỉ http(s) có %s"
+  },
+  "shortcutsHelp": {
+    "message": "Nhấn các phím trên nút, chọn chúng làm gì rồi thêm vào. Phím phải có Ctrl, Alt hoặc Meta, hoặc một phím chức năng. Alt với một chữ cái có thể trùng với trình duyệt (Alt+D chuyển đến thanh địa chỉ): Ctrl+Shift hoặc Alt+Shift an toàn hơn."
+  },
+  "shortcutRecord": {
+    "message": "Ghi phím"
+  },
+  "shortcutPress": {
+    "message": "Nhấn các phím…"
+  },
+  "invalidShortcut": {
+    "message": "Hãy ghi một tổ hợp có Ctrl, Alt hoặc Meta, hoặc một phím chức năng"
+  },
+  "duplicateShortcut": {
+    "message": "Những phím này đã dùng cho việc khác"
+  },
+  "invalidShortcutParam": {
+    "message": "Hành động đó cần một giá trị hợp lệ"
+  },
+  "action_switcher": {
+    "message": "Mở switcher"
+  },
+  "action_search": {
+    "message": "Tìm trên"
+  },
+  "action_searchSelection": {
+    "message": "Tìm phần đã chọn trên"
+  },
+  "action_toggleDark": {
+    "message": "Chế độ tối trên trang này"
+  },
+  "action_toggleCss": {
+    "message": "CSS trên trang này"
+  },
+  "action_toggleDarkEverywhere": {
+    "message": "Chế độ tối ở mọi nơi"
+  },
+  "action_openUrl": {
+    "message": "Mở một địa chỉ"
+  },
+  "action_openUrlNewTab": {
+    "message": "Mở một địa chỉ trong thẻ mới"
+  },
+  "action_speed": {
+    "message": "Tốc độ phương tiện"
+  },
+  "action_copyCleanUrl": {
+    "message": "Sao chép liên kết không theo dõi"
+  },
+  "action_settings": {
+    "message": "Mở cài đặt"
+  },
+  "statsHelp": {
+    "message": "Mỗi dấu trang được mở từ switcher. Trọng số tăng theo số lần mở và giảm theo thời gian; chính trọng số này đưa một trang lên cao trong kết quả tìm kiếm."
+  },
+  "statsPage": {
+    "message": "Trang"
+  },
+  "statsOpens": {
+    "message": "Lượt mở"
+  },
+  "statsWeight": {
+    "message": "Trọng số"
+  },
+  "statsLast": {
+    "message": "Lần cuối"
+  },
+  "statsReset": {
+    "message": "Đặt lại"
+  },
+  "statsResetAll": {
+    "message": "Đặt lại tất cả"
+  },
+  "statsResetConfirm": {
+    "message": "Nhấn lần nữa để đặt lại"
+  },
+  "statsEmpty": {
+    "message": "Chưa có gì"
+  },
+  "newtabLayout": {
+    "message": "Bố cục"
+  },
+  "layout_clasico": {
+    "message": "Cổ điển"
+  },
+  "layout_hora": {
+    "message": "Chỉ giờ"
+  },
+  "layout_linea": {
+    "message": "Một dòng"
+  },
+  "layout_apilado": {
+    "message": "Xếp chồng"
+  },
+  "layout_esquina": {
+    "message": "Góc"
+  },
+  "layout_analogico": {
+    "message": "Kim"
+  },
+  "newtabStyle_custom": {
+    "message": "Phông của bạn"
+  },
+  "newtabCustomTimeFont": {
+    "message": "Phông của giờ"
+  },
+  "newtabCustomTimeWeight": {
+    "message": "Độ đậm của giờ"
+  },
+  "newtabCustomDateFont": {
+    "message": "Phông của ngày"
+  },
+  "fontPlaceholder": {
+    "message": "Một phông được cài đặt ở đây"
+  },
+  "newtabGreeting": {
+    "message": "Lời chào"
+  },
+  "newtabName": {
+    "message": "Tên của bạn"
+  },
+  "newtabNamePlaceholder": {
+    "message": "Không bắt buộc"
+  },
+  "newtabFocusPage": {
+    "message": "Lấy tiêu điểm khỏi thanh địa chỉ"
+  },
+  "newtabFocusPageHint": {
+    "message": "Thẻ được thay bằng một thẻ mới ở cùng vị trí, nên thanh địa chỉ hiển thị địa chỉ của trang thay vì để trống."
+  },
+  "mediaPauseAutoplay": {
+    "message": "Tạm dừng video và âm thanh tự phát"
+  },
+  "toastSpeedOff": {
+    "message": "Tốc độ phương tiện đang tắt trong cài đặt"
+  },
+  "exceptionsAnimations": {
+    "message": "Giữ hoạt ảnh riêng"
+  },
+  "exceptionsAnimationsHelp": {
+    "message": "Phần CSS còn lại của sobrio vẫn áp dụng, nhưng hoạt ảnh và chuyển động không bị cắt. ChatGPT cần điều này: nếu không có chúng, khung hiển thị của nó sẽ trôi khi đang viết."
+  },
+  "switcherCommandsHint": {
+    "message": "Mỗi lệnh là một từ gồm chữ cái hoặc số, khác với các lệnh còn lại."
+  },
+  "commandName_dark": {
+    "message": "Chế độ tối trên trang này"
+  },
+  "commandName_css": {
+    "message": "Kiểu CSS trên trang này"
+  },
+  "commandName_exclude": {
+    "message": "Loại trừ trang này"
+  },
+  "commandName_pause": {
+    "message": "Tạm tắt chế độ tối và kiểu CSS ở mọi nơi"
+  },
+  "commandName_pauseHint": {
+    "message": "Trong 3 phút; số viết ngay sau từ sẽ đặt số phút."
+  },
+  "commandName_settings": {
+    "message": "Mở cài đặt"
+  },
+  "backupLabel": {
+    "message": "Sao lưu"
+  },
+  "backupExport": {
+    "message": "Xuất"
+  },
+  "backupImport": {
+    "message": "Nhập…"
+  },
+  "backupConfirm": {
+    "message": "Thay toàn bộ bằng bản sao lưu này"
+  },
+  "backupExported": {
+    "message": "Đã lưu vào thư mục tải xuống"
+  },
+  "backupInvalid": {
+    "message": "Tệp đó không phải là bản sao lưu của sobrio"
+  },
+  "backupImported": {
+    "message": "Đã khôi phục bản sao lưu"
+  },
+  "welcomeOpen": {
+    "message": "Hướng dẫn bắt đầu"
+  },
+  "backupSummary": {
+    "message": "Phím tắt: $SHORTCUTS$ · ngoại lệ: $EXCEPTIONS$ · trang đã ghi nhớ: $PAGES$. Nó thay thế những gì đang có ở đây.",
+    "placeholders": {
+      "shortcuts": {
+        "content": "$1"
+      },
+      "exceptions": {
+        "content": "$2"
+      },
+      "pages": {
+        "content": "$3"
+      }
+    }
+  },
+  "welcomeTitle": {
+    "message": "Chào mừng bạn đến với sobrio."
+  },
+  "welcomeLead": {
+    "message": "Web đen trắng, yên tĩnh hơn, và chỉ cách một phím tắt. Năm điều đáng biết."
+  },
+  "welcomeSwitcher": {
+    "message": "Mở switcher trên bất kỳ trang nào: gõ để tìm trong dấu trang, Tab để chuyển giữa các công cụ tìm kiếm, Enter để mở, Ctrl+Enter để mở trong thẻ mới. Nút trên thanh công cụ cũng mở nó."
+  },
+  "welcomeNewtabTitle": {
+    "message": "Thẻ mới của bạn"
+  },
+  "welcomeNewtab": {
+    "message": "Trình duyệt có thể hỏi bạn có giữ thẻ mới mà sobrio đặt không: hãy giữ lại. Thẻ này lấy tiêu điểm khỏi thanh địa chỉ, để bạn gõ vào switcher ngay."
+  },
+  "welcomeShortcutsTitle": {
+    "message": "Phím tắt riêng của bạn"
+  },
+  "welcomeShortcuts": {
+    "message": "Ghi bất kỳ tổ hợp phím nào trong cài đặt để mở một địa chỉ, tìm phần đã chọn, đặt tốc độ phương tiện hoặc sao chép liên kết không theo dõi."
+  },
+  "welcomeSystemTitle": {
+    "message": "Hệ thống tối"
+  },
+  "welcomeSystem": {
+    "message": "Đặt hệ thống sang giao diện tối: các trang có giao diện tối riêng sẽ chuyển sang, và sobrio để yên cho chúng."
+  },
+  "welcomeSettings": {
+    "message": "Mở cài đặt"
+  },
+  "welcomeFooter": {
+    "message": "Cài đặt có một bản sao lưu, để mang tất cả sang trình duyệt khác."
+  },
+  "welcomeCommandsTitle": {
+    "message": "$DARK$ và $CSS$",
+    "placeholders": {
+      "dark": {
+        "content": "$1"
+      },
+      "css": {
+        "content": "$2"
+      }
+    }
+  },
+  "welcomeCommands": {
+    "message": "Mỗi trang đều chuyển sang màu đen, từng màu một. Nếu một trang trông sai, gõ $DARK$ trong switcher để tắt chế độ tối ở đó, hoặc $CSS$ để bỏ kiểu CSS của sobrio trên trang đó. Có thể đổi cả hai từ trong cài đặt.",
+    "placeholders": {
+      "dark": {
+        "content": "$1"
+      },
+      "css": {
+        "content": "$2"
+      }
+    }
+  },
+  "shortcutReload": {
+    "message": "Tải lại trang này để dùng sobrio ở đây"
+  },
+  "backupCss": {
+    "message": "CSS của bạn: $CHARS$ ký tự",
+    "placeholders": {
+      "chars": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupLoadsFrom": {
+    "message": "đang tải từ $HOSTS$",
+    "placeholders": {
+      "hosts": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupEngine": {
+    "message": "Công cụ $NAME$ tại $HOST$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "host": {
+        "content": "$2"
+      }
+    }
+  },
+  "backupAddress": {
+    "message": "$KEYS$ mở $HOST$",
+    "placeholders": {
+      "keys": {
+        "content": "$1"
+      },
+      "host": {
+        "content": "$2"
+      }
+    }
+  },
+  "backupDefault": {
+    "message": "(mặc định)"
+  },
+  "backupFailed": {
+    "message": "Không khôi phục được"
+  },
+  "welcomeNoShortcut": {
+    "message": "Nút trên thanh công cụ"
+  },
+  "exceptionsLocal": {
+    "message": "Để yên các địa chỉ cục bộ"
+  },
+  "exceptionsLocalHint": {
+    "message": "localhost, 127.0.0.1, 192.168.x, tên .local và các địa chỉ khác của máy hoặc mạng của bạn được tính là đã loại trừ, trên mọi cổng: sobrio không làm gì ở đó."
+  },
+  "localLeftAlone": {
+    "message": "Các địa chỉ cục bộ được để yên: thay đổi trong cài đặt"
+  },
+  "magnetEnable": {
+    "message": "Gửi liên kết magnet được nhấp đến qBittorrent"
+  },
+  "magnetServer": {
+    "message": "Địa chỉ máy chủ"
+  },
+  "magnetKey": {
+    "message": "API key"
+  },
+  "magnetSave": {
+    "message": "Lưu"
+  },
+  "magnetSaved": {
+    "message": "Đã lưu cài đặt"
+  },
+  "magnetSent": {
+    "message": "Đã gửi liên kết magnet"
+  },
+  "magnetFailed": {
+    "message": "Không gửi được liên kết magnet"
+  },
+  "tab_blocking": {
+    "message": "Chặn trang web"
+  },
+  "blockSite": {
+    "message": "Trang web bị chặn"
+  },
+  "blockDomains": {
+    "message": "Tên miền và tên miền phụ"
+  },
+  "blockDays": {
+    "message": "Ngày"
+  },
+  "blockAllDay": {
+    "message": "Cả ngày"
+  },
+  "blockStart": {
+    "message": "Giờ bắt đầu"
+  },
+  "blockEnd": {
+    "message": "Giờ kết thúc"
+  },
+  "blockMax": {
+    "message": "Thời lượng tối đa mỗi lượt"
+  },
+  "blockHelp": {
+    "message": "Dùng giờ địa phương. Trong switcher, thêm $$5 hoặc $$5' vào tiêu đề dấu trang để mở tạm trong năm phút, hoặc $$30\" để mở tạm trong ba mươi giây."
+  },
+  "blockInvalid": {
+    "message": "Kiểm tra tên miền, ngày, giờ và thời lượng tối đa. Mỗi tên miền chỉ có thể thuộc một quy tắc."
+  },
+  "blockPass": {
+    "message": "Mở tạm thời"
+  },
+  "blockNoRule": {
+    "message": "Dấu trang này không có quy tắc chặn."
+  },
+  "blockLimit": {
+    "message": "Thời lượng tối đa mỗi lượt"
   },
   "tab_youtube": {
     "message": "YouTube"
@@ -640,433 +1093,5 @@
   },
   "youtubeHideChannel": {
     "message": "Ẩn kênh"
-  },
-  "tab_stats": {
-    "message": "Thống kê"
-  },
-  "styleHideScrollbars": {
-    "message": "Ẩn thanh cuộn"
-  },
-  "styleUnderlineLinks": {
-    "message": "Gạch chân liên kết"
-  },
-  "styleSelectableText": {
-    "message": "Cho phép chọn mọi văn bản"
-  },
-  "styleNoUppercase": {
-    "message": "Không ép CHỮ HOA"
-  },
-  "styleGrayscaleMedia": {
-    "message": "Hình ảnh và video thang xám"
-  },
-  "styleFocusRing": {
-    "message": "Viền rõ ràng quanh phần tử đang có tiêu điểm"
-  },
-  "styleCustom": {
-    "message": "CSS của bạn"
-  },
-  "styleCustomHelp": {
-    "message": "Được thêm sau tất cả những gì ở trên, trong một trang kiểu riêng, trên mọi trang web có bật CSS; @import phải nằm ở đầu. px tắt nó cùng với các mục khác. Dùng !important để ghi đè trang web. Trang web có thể đọc được, cũng như mọi kiểu trên trang của họ."
-  },
-  "switcherPrecision": {
-    "message": "Độ chính xác khi tìm"
-  },
-  "precision_strict": {
-    "message": "Chặt: từng từ đúng như đã gõ"
-  },
-  "precision_normal": {
-    "message": "Bình thường"
-  },
-  "precision_loose": {
-    "message": "Lỏng: các chữ cái theo thứ tự, ở bất kỳ đâu"
-  },
-  "switcherMemory": {
-    "message": "Ghi nhớ những gì bạn mở và xếp lên cao hơn"
-  },
-  "switcherDefaultEngine": {
-    "message": "Công cụ mặc định"
-  },
-  "customEngines": {
-    "message": "Công cụ của bạn"
-  },
-  "customEnginesHelp": {
-    "message": "%s trong địa chỉ sẽ được thay bằng những gì bạn gõ."
-  },
-  "engineName": {
-    "message": "Tên"
-  },
-  "invalidEngine": {
-    "message": "Một tên và một địa chỉ http(s) có %s"
-  },
-  "shortcutsHelp": {
-    "message": "Nhấn các phím trên nút, chọn chúng làm gì rồi thêm vào. Phím phải có Ctrl, Alt hoặc Meta, hoặc một phím chức năng. Alt với một chữ cái có thể trùng với trình duyệt (Alt+D chuyển đến thanh địa chỉ): Ctrl+Shift hoặc Alt+Shift an toàn hơn."
-  },
-  "shortcutRecord": {
-    "message": "Ghi phím"
-  },
-  "shortcutPress": {
-    "message": "Nhấn các phím…"
-  },
-  "invalidShortcut": {
-    "message": "Hãy ghi một tổ hợp có Ctrl, Alt hoặc Meta, hoặc một phím chức năng"
-  },
-  "duplicateShortcut": {
-    "message": "Những phím này đã dùng cho việc khác"
-  },
-  "invalidShortcutParam": {
-    "message": "Hành động đó cần một giá trị hợp lệ"
-  },
-  "action_switcher": {
-    "message": "Mở switcher"
-  },
-  "action_search": {
-    "message": "Tìm trên"
-  },
-  "action_searchSelection": {
-    "message": "Tìm phần đã chọn trên"
-  },
-  "action_toggleDark": {
-    "message": "Chế độ tối trên trang này"
-  },
-  "action_toggleCss": {
-    "message": "CSS trên trang này"
-  },
-  "action_toggleDarkEverywhere": {
-    "message": "Chế độ tối ở mọi nơi"
-  },
-  "action_openUrl": {
-    "message": "Mở một địa chỉ"
-  },
-  "action_openUrlNewTab": {
-    "message": "Mở một địa chỉ trong thẻ mới"
-  },
-  "action_speed": {
-    "message": "Tốc độ phương tiện"
-  },
-  "action_copyCleanUrl": {
-    "message": "Sao chép liên kết không theo dõi"
-  },
-  "action_settings": {
-    "message": "Mở cài đặt"
-  },
-  "statsHelp": {
-    "message": "Mỗi dấu trang được mở từ switcher. Trọng số tăng theo số lần mở và giảm theo thời gian; chính trọng số này đưa một trang lên cao trong kết quả tìm kiếm."
-  },
-  "statsPage": {
-    "message": "Trang"
-  },
-  "statsOpens": {
-    "message": "Lượt mở"
-  },
-  "statsWeight": {
-    "message": "Trọng số"
-  },
-  "statsLast": {
-    "message": "Lần cuối"
-  },
-  "statsReset": {
-    "message": "Đặt lại"
-  },
-  "statsResetAll": {
-    "message": "Đặt lại tất cả"
-  },
-  "statsResetConfirm": {
-    "message": "Nhấn lần nữa để đặt lại"
-  },
-  "statsEmpty": {
-    "message": "Chưa có gì"
-  },
-  "newtabLayout": {
-    "message": "Bố cục"
-  },
-  "layout_clasico": {
-    "message": "Cổ điển"
-  },
-  "layout_hora": {
-    "message": "Chỉ giờ"
-  },
-  "layout_linea": {
-    "message": "Một dòng"
-  },
-  "layout_apilado": {
-    "message": "Xếp chồng"
-  },
-  "layout_esquina": {
-    "message": "Góc"
-  },
-  "layout_analogico": {
-    "message": "Kim"
-  },
-  "newtabStyle_custom": {
-    "message": "Phông của bạn"
-  },
-  "newtabCustomTimeFont": {
-    "message": "Phông của giờ"
-  },
-  "newtabCustomTimeWeight": {
-    "message": "Độ đậm của giờ"
-  },
-  "newtabCustomDateFont": {
-    "message": "Phông của ngày"
-  },
-  "fontPlaceholder": {
-    "message": "Một phông được cài đặt ở đây"
-  },
-  "newtabGreeting": {
-    "message": "Lời chào"
-  },
-  "newtabName": {
-    "message": "Tên của bạn"
-  },
-  "newtabNamePlaceholder": {
-    "message": "Không bắt buộc"
-  },
-  "newtabFocusPage": {
-    "message": "Lấy tiêu điểm khỏi thanh địa chỉ"
-  },
-  "newtabFocusPageHint": {
-    "message": "Thẻ được thay bằng một thẻ mới ở cùng vị trí, nên thanh địa chỉ hiển thị địa chỉ của trang thay vì để trống."
-  },
-  "mediaPauseAutoplay": {
-    "message": "Tạm dừng video và âm thanh tự phát"
-  },
-  "toastSpeedOff": {
-    "message": "Tốc độ phương tiện đang tắt trong cài đặt"
-  },
-  "exceptionsAnimations": {
-    "message": "Giữ hoạt ảnh riêng"
-  },
-  "exceptionsAnimationsHelp": {
-    "message": "Phần CSS còn lại của sobrio vẫn áp dụng, nhưng hoạt ảnh và chuyển động không bị cắt. ChatGPT cần điều này: nếu không có chúng, khung hiển thị của nó sẽ trôi khi đang viết."
-  },
-  "switcherCommandsHint": {
-    "message": "Mỗi lệnh là một từ gồm chữ cái hoặc số, khác với các lệnh còn lại."
-  },
-  "commandName_dark": {
-    "message": "Chế độ tối trên trang này"
-  },
-  "commandName_css": {
-    "message": "Kiểu CSS trên trang này"
-  },
-  "commandName_pause": {
-    "message": "Tạm tắt chế độ tối và kiểu CSS ở mọi nơi"
-  },
-  "commandName_pauseHint": {
-    "message": "Trong 3 phút; số viết ngay sau từ sẽ đặt số phút."
-  },
-  "commandName_settings": {
-    "message": "Mở cài đặt"
-  },
-  "backupLabel": {
-    "message": "Sao lưu"
-  },
-  "backupExport": {
-    "message": "Xuất"
-  },
-  "backupImport": {
-    "message": "Nhập…"
-  },
-  "backupConfirm": {
-    "message": "Thay toàn bộ bằng bản sao lưu này"
-  },
-  "backupExported": {
-    "message": "Đã lưu vào thư mục tải xuống"
-  },
-  "backupInvalid": {
-    "message": "Tệp đó không phải là bản sao lưu của sobrio"
-  },
-  "backupImported": {
-    "message": "Đã khôi phục bản sao lưu"
-  },
-  "welcomeOpen": {
-    "message": "Hướng dẫn bắt đầu"
-  },
-  "backupSummary": {
-    "message": "Phím tắt: $SHORTCUTS$ · ngoại lệ: $EXCEPTIONS$ · trang đã ghi nhớ: $PAGES$. Nó thay thế những gì đang có ở đây.",
-    "placeholders": {
-      "shortcuts": {
-        "content": "$1"
-      },
-      "exceptions": {
-        "content": "$2"
-      },
-      "pages": {
-        "content": "$3"
-      }
-    }
-  },
-  "welcomeTitle": {
-    "message": "Chào mừng bạn đến với sobrio."
-  },
-  "welcomeLead": {
-    "message": "Web đen trắng, yên tĩnh hơn, và chỉ cách một phím tắt. Năm điều đáng biết."
-  },
-  "welcomeSwitcher": {
-    "message": "Mở switcher trên bất kỳ trang nào: gõ để tìm trong dấu trang, Tab để chuyển giữa các công cụ tìm kiếm, Enter để mở, Ctrl+Enter để mở trong thẻ mới. Nút trên thanh công cụ cũng mở nó."
-  },
-  "welcomeNewtabTitle": {
-    "message": "Thẻ mới của bạn"
-  },
-  "welcomeNewtab": {
-    "message": "Trình duyệt có thể hỏi bạn có giữ thẻ mới mà sobrio đặt không: hãy giữ lại. Thẻ này lấy tiêu điểm khỏi thanh địa chỉ, để bạn gõ vào switcher ngay."
-  },
-  "welcomeShortcutsTitle": {
-    "message": "Phím tắt riêng của bạn"
-  },
-  "welcomeShortcuts": {
-    "message": "Ghi bất kỳ tổ hợp phím nào trong cài đặt để mở một địa chỉ, tìm phần đã chọn, đặt tốc độ phương tiện hoặc sao chép liên kết không theo dõi."
-  },
-  "welcomeSystemTitle": {
-    "message": "Hệ thống tối"
-  },
-  "welcomeSystem": {
-    "message": "Đặt hệ thống sang giao diện tối: các trang có giao diện tối riêng sẽ chuyển sang, và sobrio để yên cho chúng."
-  },
-  "welcomeSettings": {
-    "message": "Mở cài đặt"
-  },
-  "welcomeFooter": {
-    "message": "Cài đặt có một bản sao lưu, để mang tất cả sang trình duyệt khác."
-  },
-  "welcomeCommandsTitle": {
-    "message": "$DARK$ và $CSS$",
-    "placeholders": {
-      "dark": {
-        "content": "$1"
-      },
-      "css": {
-        "content": "$2"
-      }
-    }
-  },
-  "welcomeCommands": {
-    "message": "Mỗi trang đều chuyển sang màu đen, từng màu một. Nếu một trang trông sai, gõ $DARK$ trong switcher để tắt chế độ tối ở đó, hoặc $CSS$ để bỏ kiểu CSS của sobrio trên trang đó. Có thể đổi cả hai từ trong cài đặt.",
-    "placeholders": {
-      "dark": {
-        "content": "$1"
-      },
-      "css": {
-        "content": "$2"
-      }
-    }
-  },
-  "shortcutReload": {
-    "message": "Tải lại trang này để dùng sobrio ở đây"
-  },
-  "backupCss": {
-    "message": "CSS của bạn: $CHARS$ ký tự",
-    "placeholders": {
-      "chars": {
-        "content": "$1"
-      }
-    }
-  },
-  "backupLoadsFrom": {
-    "message": "đang tải từ $HOSTS$",
-    "placeholders": {
-      "hosts": {
-        "content": "$1"
-      }
-    }
-  },
-  "backupEngine": {
-    "message": "Công cụ $NAME$ tại $HOST$",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "host": {
-        "content": "$2"
-      }
-    }
-  },
-  "backupAddress": {
-    "message": "$KEYS$ mở $HOST$",
-    "placeholders": {
-      "keys": {
-        "content": "$1"
-      },
-      "host": {
-        "content": "$2"
-      }
-    }
-  },
-  "backupDefault": {
-    "message": "(mặc định)"
-  },
-  "backupFailed": {
-    "message": "Không khôi phục được"
-  },
-  "welcomeNoShortcut": {
-    "message": "Nút trên thanh công cụ"
-  },
-  "exceptionsLocal": {
-    "message": "Để yên các địa chỉ cục bộ"
-  },
-  "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, các tên .local và các địa chỉ khác của máy hoặc mạng của bạn giữ nguyên diện mạo riêng: không có kiểu CSS, không có chế độ tối."
-  },
-  "localLeftAlone": {
-    "message": "Các địa chỉ cục bộ được để yên: thay đổi trong cài đặt"
-  },
-  "magnetEnable": {
-    "message": "Gửi liên kết magnet được nhấp đến qBittorrent"
-  },
-  "magnetServer": {
-    "message": "Địa chỉ máy chủ"
-  },
-  "magnetKey": {
-    "message": "API key"
-  },
-  "magnetSave": {
-    "message": "Lưu"
-  },
-  "magnetSaved": {
-    "message": "Đã lưu cài đặt"
-  },
-  "magnetSent": {
-    "message": "Đã gửi liên kết magnet"
-  },
-  "magnetFailed": {
-    "message": "Không gửi được liên kết magnet"
-  },
-  "tab_blocking": {
-    "message": "Chặn trang web"
-  },
-  "blockSite": {
-    "message": "Trang web bị chặn"
-  },
-  "blockDomains": {
-    "message": "Tên miền và tên miền phụ"
-  },
-  "blockDays": {
-    "message": "Ngày"
-  },
-  "blockAllDay": {
-    "message": "Cả ngày"
-  },
-  "blockStart": {
-    "message": "Giờ bắt đầu"
-  },
-  "blockEnd": {
-    "message": "Giờ kết thúc"
-  },
-  "blockMax": {
-    "message": "Thời lượng tối đa mỗi lượt"
-  },
-  "blockHelp": {
-    "message": "Dùng giờ địa phương. Trong switcher, thêm $$5 hoặc $$5' vào tiêu đề dấu trang để mở tạm trong năm phút, hoặc $$30\" để mở tạm trong ba mươi giây."
-  },
-  "blockInvalid": {
-    "message": "Kiểm tra tên miền, ngày, giờ và thời lượng tối đa. Mỗi tên miền chỉ có thể thuộc một quy tắc."
-  },
-  "blockPass": {
-    "message": "Mở tạm thời"
-  },
-  "blockNoRule": {
-    "message": "Dấu trang này không có quy tắc chặn."
-  },
-  "blockLimit": {
-    "message": "Thời lượng tối đa mỗi lượt"
   }
 }

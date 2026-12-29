@@ -59,8 +59,9 @@ already have a dark theme of their own keep it.
 A switcher. Ctrl+Space opens a box in the middle of the page, like Obsidian's quick switcher.
 Type to search your bookmarks; Tab moves through Google, DuckDuckGo, YouTube, Wikipedia, GitHub
 and engines of your own (any address with %s, such as a SearXNG instance). It remembers what you
-open and ranks it higher. pz and px toggle dark mode and the stylesheet on the current site, and
-pd pauses both everywhere for 3 minutes (pd15 for 15).
+open and ranks it higher. pz and px toggle dark mode and the stylesheet on the current site, pe
+excludes the site from everything sobrio does to a page, and pd pauses dark mode and the
+stylesheet everywhere for 3 minutes (pd15 for 15).
 
 A new tab with the date and the time set with care: six layouts, four typographic styles or
 fonts of your own, an optional greeting, the date in a language picked at random from your list,
@@ -140,7 +141,7 @@ Permissions:
 - <all_urls> and the content scripts: the stylesheet and dark mode apply to every site; the
   switcher waits in each top frame for Ctrl+Space.
 - scripting: opens the switcher from the address bar, iframes and tabs older than the
-  install; registers light.js for a light theme.
+  install; registers light.js for a light theme and excluded.js on excluded sites.
 - bookmarks: the switcher searches the person's bookmarks.
 - storage: settings, exceptions, the switcher's memory and hosts seen with their own dark
   theme (storage.local); the bookmark list (storage.session).
@@ -150,8 +151,7 @@ and redirects to public HTTPS hosts. User CSS can request URLs. Opt-in magnet fo
 (Settings > Media) sends a clicked link and optional key to the user's HTTPS qBittorrent server.
 No cookies or redirects.
 
-On a real install (not a temporary one, per management.getSelf()) sobrio opens welcome.html
-once.
+A real install (not temporary, per management.getSelf()) opens welcome.html once.
 
 scripts/pack.sh adds chrome_settings_overrides.homepage (the new tab as home page), the only
 difference from the repository's manifest.json.
@@ -162,7 +162,6 @@ audio, and keeps m.youtube.com playing when hidden. No network.
 
 Site shortcuts pressed in an iframe run in the top frame (tabs.sendMessage, frameId 0).
 
-To try it: open any site (it turns black), press Ctrl+Space, type a bookmark's name or pz, open
-a new tab and the settings.
+To try it: open any site (it turns black), press Ctrl+Space, type a bookmark's name or pz.
 Source and tests: https://github.com/donutinit/sobrio (node --test).
 ```

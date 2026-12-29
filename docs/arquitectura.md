@@ -42,7 +42,21 @@ en `cdp.py`: sobrio también corre en `file://` en el Chromium de pruebas.
   costaban medio segundo), salvo que la página diga que es oscura (clase o meta); un cambio de
   tema en vivo sí la tiene. `cssOff`, `darkOff` y
   `animOff` son listas de patrones; `animOff` sin guardar vale `DEFAULT_ANIM_OFF`
-  (`['chatgpt.com']`). `darkPause` es cuándo termina la pausa de `pd` (ms desde la época): mientras
+  (`['chatgpt.com']`). `excluded` es la lista de `pe`; sin guardar vale
+  `DEFAULT_EXCLUDED` (`*.songsterr.com` y `*.vondiego.com`) y se lee siempre con `excludedList`. Las
+  direcciones locales, con cualquier puerto, cuentan como excluidas mientras `exceptions.local` esté
+  prendido, sin estar en la lista. En un sitio excluido, y en lo que muestra en
+  iframes, sobrio no hace nada: `siteState` apaga el modo oscuro y la hoja de estilo, y `page.js` les da a los demás
+  scripts los ajustes de `excludedSettings`: YouTube en sus defaults (por eso todos tienen que
+  significar apagado), sin velocidad, sin pausa del autoplay y sin atajos propios; tampoco les pasa
+  los enlaces magnet ni la tecla del switcher, así que cada tecla llega primero a la página. Quedan
+  dos cosas: el switcher, que abre el atajo o el botón del navegador (sin él no se podría deshacer
+  `pe`), y el bloqueo de sitios, que es otra regla. Para que no salga ni la tapa negra, el
+  background registra `excluded.js` solo en esos sitios (`excludedScript`): corre en
+  `document_start`, antes de que conteste `storage`, y como `light.js` puede correr antes o después
+  de `page.js`. Un iframe de otro sitio dentro de una página excluida no lo recibe, porque los
+  patrones del navegador miran la dirección del frame, y en Firefox puede salir negro un cuadro.
+  `darkPause` es cuándo termina la pausa de `pd` (ms desde la época): mientras
   dura, `page.js` apaga Dark Reader y la hoja de estilo en todos los sitios y deja un timer para volver a prenderlos. `pd`
   solo son 3 minutos, `pd15` son 15 (de 1 a 999) y `pd` durante una pausa la termina. No va en el
   respaldo. `switcherKey` son las teclas del atajo del navegador que abre el switcher
@@ -50,14 +64,18 @@ en `cdp.py`: sobrio también corre en `file://` en el Chromium de pruebas.
   escribe al arrancar y cuando Firefox avisa que cambiaron, y tampoco va en el respaldo.
 - Atajos, velocidad, aviso y pausa del autoplay solo actúan con eventos `isTrusted`: una página
   no debe poder disparar acciones de la extensión.
-- `darkreader.js`, `proxy.js`, `fonts/` y `fonts.css` no se editan: se regeneran con
-  `tools/vendor-*.py`, que verifican el sha512 del registro (`proxy.js` es el `injectProxy` de
-  `darkreader.js`; `vendor-darkreader.py --proxy-only` lo rehace). Al actualizar Dark Reader,
+- `proxy.js`, `fonts/` y `fonts.css` no se editan: se regeneran con `tools/vendor-*.py`, que
+  verifican el sha512 del registro (`proxy.js` es el `injectProxy` de `darkreader.js`;
+  `vendor-darkreader.py --proxy-only` lo rehace). Al actualizar Dark Reader o cambiar su parche,
   repetir las pruebas de navegador de [regresiones conocidas](desarrollo.md#regresiones-conocidas).
-- `darkreader.js` es el archivo de npm más `tools/darkreader.patch` (Diego lo aprobó el
-  2026-11-24), y nada más: `test/darkreader.test.js` deshace el parche y compara el sha256 con el
-  de `docs/amo.md`, y `git apply -R tools/darkreader.patch` hace lo mismo a mano. Cada cambio del
-  parche lleva un comentario `sobrio:`. Para cambiarlo: editar `darkreader.js`, sacar el archivo
+- Dark Reader se parcha con libertad: desde el 2026-12-27 Diego autoriza de antemano todo cambio
+  que lo haga funcionar mejor o con menos trabajo, y no hay que preguntarle. Si algo se arregla
+  mejor dentro del motor, va en el parche y no en un rodeo desde fuera. Cada cambio se mide contra
+  la versión anterior en Firefox y Chromium, y se comparan los colores.
+- `darkreader.js` es el archivo de npm más `tools/darkreader.patch`, y nada más:
+  `test/darkreader.test.js` deshace el parche y compara el sha256 con el de `docs/amo.md`, y
+  `git apply -R tools/darkreader.patch` hace lo mismo a mano. Cada cambio del parche lleva un
+  comentario `sobrio:`. Para cambiarlo: editar `darkreader.js`, sacar el archivo
   original con `vendor-darkreader.py <versión> --pristine RUTA` y rehacer el parche con
   `diff -u --label a/darkreader.js --label b/darkreader.js RUTA darkreader.js`. El archivo tiene
   fines de línea CRLF: al editarlo con Python hay que abrirlo con `newline=''`, o el parche pasa

@@ -65,6 +65,22 @@
       }
     }
   },
+  "excludeOn": {
+    "message": "排除 $HOST$：sobrio 維持原狀",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "excludeOff": {
+    "message": "停止排除 $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
   "hints": {
     "message": "↑↓ 移動 · ↵ 開啟 · ctrl ↵ 新分頁 · tab 搜尋引擎 · esc 關閉"
   },
@@ -160,6 +176,12 @@
   },
   "exceptionsHelp": {
     "message": "example.com 只代表該網站；*.example.com 也涵蓋其子網域。"
+  },
+  "exceptionsExcluded": {
+    "message": "已排除"
+  },
+  "exceptionsExcludedHelp": {
+    "message": "這些網站上 sobrio 完全不作用：不套用深色模式、不套用樣式表、沒有 YouTube 控制項，也不調整媒體速度，快速鍵和磁力連結也不會作用。只有你開啟時的 switcher，以及你封鎖的網站，在這裡仍然照常運作。"
   },
   "exceptionsCss": {
     "message": "不套用樣式表"
@@ -536,6 +558,9 @@
   "commandName_css": {
     "message": "此網站的樣式表"
   },
+  "commandName_exclude": {
+    "message": "排除此網站"
+  },
   "commandName_pause": {
     "message": "暫停所有網站的深色模式與樣式表"
   },
@@ -692,7 +717,7 @@
     "message": "不處理本機網址"
   },
   "exceptionsLocalHint": {
-    "message": "localhost、127.0.0.1、192.168.x、.local 名稱，以及你電腦或網路上的其他位址，會保持原貌：不套用樣式表，也不套用深色模式。"
+    "message": "localhost、127.0.0.1、192.168.x、.local 名稱，以及你電腦或網路上的其他位址，不論哪個連接埠，都算作已排除：sobrio 在這些位址上完全不作用。"
   },
   "localLeftAlone": {
     "message": "本機網址不會被處理：請在設定中變更"

@@ -68,12 +68,13 @@ It remembers what you open from it: a bookmark you open often, and lately, climb
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | next / previous engine |
 | <kbd>Esc</kbd> | close |
 
-Four commands, typed in the switcher. They work from the toolbar button too, on the site of the active tab, and their words are yours to change in Settings › Switcher:
+Five commands, typed in the switcher. They work from the toolbar button too, on the site of the active tab, and their words are yours to change in Settings › Switcher:
 
 | Command | |
 |---|---|
 | `pz` | dark mode on or off for the current site |
 | `px` | the stylesheet on or off for the current site |
+| `pe` | exclude the current site: it loads as if sobrio were not there, until you type `pe` again |
 | `pd` | dark mode and the stylesheet off everywhere for 3 minutes, then back on by themselves; a number right after it sets the minutes (`pd15`, from 1 to 999), and `pd` during a pause ends it |
 | `settings` | the settings (`options` works too) |
 
@@ -111,9 +112,9 @@ Record a key combination in the settings and pick what it does: open the switche
 
 A backup at the bottom of every tab saves everything (settings, exceptions, shortcuts and the switcher's memory) to a file, and restores it in another browser. The welcome guide, which opens once on install, is there too.
 
-Local addresses (`localhost`, `127.0.0.1`, `192.168.x`, `.local` names and the rest of your machine or network) are left alone by default, so your own work shows as it is; a switch at the top of the Exceptions tab changes that.
+Local addresses (`localhost`, `127.0.0.1`, `192.168.x`, `.local` names and the rest of your machine or network, on any port) are excluded by default, so your own work shows as it is; a switch at the top of the Exceptions tab changes that.
 
-Exceptions take sites as `example.com` (that site only) or `*.example.com` (the site and its subdomains), for the stylesheet and for dark mode separately. A third list keeps a site's own animations and transitions while the rest of the stylesheet applies; it starts with `chatgpt.com`, whose view drifts while it writes if its animations are cut.
+Exceptions take sites as `example.com` (that site only) or `*.example.com` (the site and its subdomains). The first list, the one `pe` fills, excludes a site from everything sobrio does to a page: no dark mode, no stylesheet, no YouTube controls, no media speed, no shortcuts, no magnet links. Only the switcher, when you open it, and your blocked sites still work there. It starts with `*.songsterr.com` and `*.vondiego.com`; take them out if you want. Two more lists leave out only the stylesheet or only dark mode. The last one keeps a site's own animations and transitions while the rest of the stylesheet applies; it starts with `chatgpt.com`, whose view drifts while it writes if its animations are cut.
 
 ### Theme it from `userContent.css`
 

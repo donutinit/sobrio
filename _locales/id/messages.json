@@ -65,6 +65,22 @@
       }
     }
   },
+  "excludeOn": {
+    "message": "Kecualikan $HOST$: sobrio membiarkannya apa adanya",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "excludeOff": {
+    "message": "Berhenti mengecualikan $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
   "hints": {
     "message": "↑↓ pindah · ↵ buka · ctrl ↵ tab baru · tab mesin · esc tutup"
   },
@@ -160,6 +176,12 @@
   },
   "exceptionsHelp": {
     "message": "example.com hanya untuk situs itu; *.example.com juga mencakup subdomainnya."
+  },
+  "exceptionsExcluded": {
+    "message": "Dikecualikan"
+  },
+  "exceptionsExcludedHelp": {
+    "message": "sobrio tidak melakukan apa pun di situs ini: tanpa mode gelap, tanpa stylesheet, tanpa kontrol YouTube, tanpa kecepatan media, tanpa pintasan, tanpa tautan magnet. Hanya switcher, jika kamu membukanya, dan situs yang kamu blokir yang tetap berfungsi di sana."
   },
   "exceptionsCss": {
     "message": "Tanpa stylesheet"
@@ -536,6 +558,9 @@
   "commandName_css": {
     "message": "Stylesheet di situs ini"
   },
+  "commandName_exclude": {
+    "message": "Kecualikan situs ini"
+  },
   "commandName_pause": {
     "message": "Jeda mode gelap dan stylesheet di semua situs"
   },
@@ -692,7 +717,7 @@
     "message": "Biarkan alamat lokal"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, nama .local dan alamat lain di mesin atau jaringanmu mempertahankan tampilannya sendiri: tanpa stylesheet, tanpa mode gelap."
+    "message": "localhost, 127.0.0.1, 192.168.x, nama .local dan alamat lain di mesin atau jaringanmu dihitung sebagai dikecualikan, di port mana pun: sobrio tidak melakukan apa pun di sana."
   },
   "localLeftAlone": {
     "message": "Alamat lokal dibiarkan: ubah di pengaturan"

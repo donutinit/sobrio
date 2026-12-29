@@ -1,10 +1,10 @@
 // The person's own keyboard shortcuts (settings.shortcuts): each combination runs an action.
 // Every frame listens, since the focus may be inside an iframe (Google Docs, an embedded player).
-// What concerns the site (pz, px, copying its link) runs in the top frame, the site in the address
+// What concerns the site (dark mode, the stylesheet, copying its link) runs in the top frame, the site in the address
 // bar; everything else runs where the key was pressed (the speed of the player that has the focus).
 (() => {
   const top = window === window.top;
-  const { DEFAULTS, mergeSettings, normalizeKeys, toggledPatterns, siteState, cleanUrl, isLocalHost } = sobrio.settings;
+  const { DEFAULTS, mergeSettings, normalizeKeys, toggledPatterns, matchingPatterns, cleanUrl } = sobrio.settings;
   const t = (key, ...substitutions) => chrome.i18n.getMessage(key, substitutions);
   const send = (message) => (sobrio.send ?? chrome.runtime.sendMessage.bind(chrome.runtime))(message);
   const extensionPage = location.protocol.endsWith('-extension:');
@@ -122,7 +122,7 @@
     const key = kind === 'dark' ? 'darkOff' : 'cssOff';
     const next = toggledPatterns((await chrome.storage.local.get(key))[key], location.hostname);
     await chrome.storage.local.set({ [key]: next });
-    return siteState({ [key]: next }, location.hostname)[kind];
+    return !matchingPatterns(next, location.hostname).length;
   }
 
   async function copy(text) {
@@ -141,10 +141,7 @@
 
   async function run({ action, param }) {
     const toast = sobrio.toast ?? (() => {});
-    const localSite = onPage && settings.exceptions.local && isLocalHost(location.hostname);
-    if ((action === 'toggleDark' || action === 'toggleCss') && localSite) {
-      toast(t('localLeftAlone'), location.hostname);
-    } else if (action === 'toggleDark' && onPage && !settings.dark.enabled) {
+    if (action === 'toggleDark' && onPage && !settings.dark.enabled) {
       // Like pz: with dark mode off everywhere, it turns it back on.
       await setDarkEverywhere(true);
       toast(t('toastDarkEverywhereOn'));

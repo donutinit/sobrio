@@ -8,8 +8,8 @@
   // the top as "null". Then the background tells, from the tab.
   let topHost = window === window.top ? hostname : ancestorHost();
   const { detector, buildCss, customCss, youtubeHost } = sobrio;
-  const { DEFAULTS, mergeSettings, siteState, darkTheme, isLocalHost, pauseLeft } = sobrio.settings;
-  const KEYS = ['darkOff', 'cssOff', 'animOff', 'settings', 'theme', 'darkPause', 'switcherKey', 'magnetEnabled', 'blockRules', 'blockPasses'];
+  const { DEFAULTS, mergeSettings, siteState, excludedSettings, darkTheme, isLocalHost, pauseLeft } = sobrio.settings;
+  const KEYS = ['excluded', 'darkOff', 'cssOff', 'animOff', 'settings', 'theme', 'darkPause', 'switcherKey', 'magnetEnabled', 'blockRules', 'blockPasses'];
   if (youtubeHost(hostname)) KEYS.push('youtubeCommentsUntil');
   // The hosts last seen with a dark theme of their own, newest first: read once, at the start.
   const OWN_DARK = 'ownDark';
@@ -19,8 +19,9 @@
   const SEEN_LIGHT = 'seenLight';
 
   // Both go in before storage answers, with the defaults: the usual case waits for nothing. A local
-  // address is left alone by default, so there neither goes in (no black blink on a dev server).
-  const leftAlone = DEFAULTS.exceptions.local && (isLocalHost(hostname) || isLocalHost(topHost));
+  // address is left alone by default, so there neither goes in (no black blink on a dev server), nor
+  // on an excluded site, which excluded.js announces at the start.
+  const leftAlone = sobrio.excluded === true || (DEFAULTS.exceptions.local && (isLocalHost(hostname) || isLocalHost(topHost)));
   const css = leftAlone ? Object.assign(document.createElement('style'), { id: 'sobrio-css' }) : addStyle('sobrio-css', buildCss(DEFAULTS.css, null, hostname));
   // The person's CSS (settings.css.custom), right after sobrio's; in once storage answers.
   const custom = document.createElement('style');
@@ -39,6 +40,12 @@
   let cover = leftAlone || sobrio.light === true ? null : Object.assign(addStyle('sobrio-fallback', coverText), { className: 'darkreader' });
   // light.js may come after this script, still before anything paints.
   sobrio.onLight = () => uncover();
+  // excluded.js too: what went in with the defaults comes out.
+  sobrio.onExcluded = () => {
+    uncover();
+    css.remove();
+    cutTransitions = false;
+  };
   let rendering = false; // Dark Reader is on and still going through the stylesheets
   let settling = 0; // the timer that takes the cover off once the stylesheets stop coming
   const afterRendering = []; // what waits to look at the page as it will be
@@ -107,7 +114,12 @@
     const settings = mergeSettings(stored?.settings);
     // For the switcher, which lives in the top frame: what it reads of this, without the lists of hosts.
     if (stored && window === window.top) sobrio.stored = Object.fromEntries(KEYS.map((key) => [key, stored[key]]));
-    for (const listener of settingsListeners) listener(settings, stored);
+    const state = siteState(stored, hostname, topHost);
+    // pe: an excluded site loads as if sobrio were not there. Its keys and clicks are its own too: the
+    // switcher opens there only from the browser's shortcut or button. A blocked site stays blocked.
+    const given = state.excluded ? excludedSettings(settings) : settings;
+    const told = state.excluded ? { ...stored, magnetEnabled: false, switcherKey: null } : stored;
+    for (const listener of settingsListeners) listener(given, told);
     const theme = stored?.theme ?? null;
     sobrio.theme = theme; // for toast.js
     // pd: dark mode and the stylesheet off everywhere until storage.local.darkPause, then back on by
@@ -115,7 +127,6 @@
     const paused = pauseLeft(stored?.darkPause, Date.now());
     clearTimeout(pauseTimer);
     if (paused) pauseTimer = setTimeout(() => chrome.storage.local.get(KEYS).then(apply), paused + 50);
-    const state = siteState(stored, hostname, topHost);
     if (paused) state.dark = state.css = false;
     // On a site that keeps its animations, the rest of the stylesheet still applies.
     const switches = state.animations ? settings.css : { ...settings.css, animations: false };

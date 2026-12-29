@@ -358,6 +358,10 @@ button:hover {
   gap: 8px;
 }
 
+.list h3 + .help + .adder {
+  margin-top: 8px;
+}
+
 .adder.wrap {
   flex-wrap: wrap;
 }

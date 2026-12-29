@@ -65,6 +65,22 @@
       }
     }
   },
+  "excludeOn": {
+    "message": "Undanta $HOST$: sobrio lämnar den som den är",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "excludeOff": {
+    "message": "Sluta undanta $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
   "hints": {
     "message": "↑↓ flytta · ↵ öppna · ctrl ↵ ny flik · tab sökmotorer · esc stäng"
   },
@@ -160,6 +176,12 @@
   },
   "exceptionsHelp": {
     "message": "example.com gäller bara den webbplatsen; *.example.com gäller även dess underdomäner."
+  },
+  "exceptionsExcluded": {
+    "message": "Undantagna"
+  },
+  "exceptionsExcludedHelp": {
+    "message": "På dessa webbplatser gör sobrio ingenting: inget mörkt läge, ingen stilmall, inga YouTube-kontroller, ingen mediehastighet, inga genvägar, inga magnetlänkar. Bara switcher, när du öppnar den, och dina blockerade webbplatser fortsätter att fungera där."
   },
   "exceptionsCss": {
     "message": "Utan stilmallen"
@@ -518,27 +540,6 @@
   "mediaPauseAutoplay": {
     "message": "Pausa video och ljud som startar av sig själva"
   },
-  "magnetEnable": {
-    "message": "Skicka klickade magnetlänkar till qBittorrent"
-  },
-  "magnetServer": {
-    "message": "Serveradress"
-  },
-  "magnetKey": {
-    "message": "API-nyckel"
-  },
-  "magnetSave": {
-    "message": "Spara"
-  },
-  "magnetSaved": {
-    "message": "Inställningarna har sparats"
-  },
-  "magnetSent": {
-    "message": "Magnetlänken har skickats"
-  },
-  "magnetFailed": {
-    "message": "Det gick inte att skicka magnetlänken"
-  },
   "toastSpeedOff": {
     "message": "Mediehastighet är av i inställningarna"
   },
@@ -556,6 +557,9 @@
   },
   "commandName_css": {
     "message": "Stilmall på den här webbplatsen"
+  },
+  "commandName_exclude": {
+    "message": "Undanta den här webbplatsen"
   },
   "commandName_pause": {
     "message": "Pausa mörkt läge och stilmallen överallt"
@@ -713,10 +717,31 @@
     "message": "Lämna lokala adresser ifred"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, .local-namn och de andra adresserna på din dator eller ditt nätverk behåller sitt eget utseende: ingen stilmall, inget mörkt läge."
+    "message": "localhost, 127.0.0.1, 192.168.x, .local-namn och de andra adresserna på din dator eller ditt nätverk räknas som undantagna, på vilken port som helst: sobrio gör ingenting där."
   },
   "localLeftAlone": {
     "message": "Lokala adresser lämnas ifred: ändra det i inställningarna"
+  },
+  "magnetEnable": {
+    "message": "Skicka klickade magnetlänkar till qBittorrent"
+  },
+  "magnetServer": {
+    "message": "Serveradress"
+  },
+  "magnetKey": {
+    "message": "API-nyckel"
+  },
+  "magnetSave": {
+    "message": "Spara"
+  },
+  "magnetSaved": {
+    "message": "Inställningarna har sparats"
+  },
+  "magnetSent": {
+    "message": "Magnetlänken har skickats"
+  },
+  "magnetFailed": {
+    "message": "Det gick inte att skicka magnetlänken"
   },
   "tab_blocking": {
     "message": "Blockering av webbplatser"

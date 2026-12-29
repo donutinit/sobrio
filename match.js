@@ -221,7 +221,7 @@
     return { mode: engine, manual: false };
   }
 
-  const DEFAULT_COMMANDS = { dark: 'pz', css: 'px', pause: 'pd', settings: 'settings' };
+  const DEFAULT_COMMANDS = { dark: 'pz', css: 'px', exclude: 'pe', pause: 'pd', settings: 'settings' };
   const PAUSE_MINUTES = 3;
 
   // names: the person's words (settings.switcher.commandNames). "options" also opens the
@@ -247,7 +247,7 @@
     return minutes >= 1 ? minutes : null;
   }
 
-  // The site a tab shows, for pz and px from the popup: only http(s) pages have one.
+  // The site a tab shows, for pz, px and pe from the popup: only http(s) pages have one.
   function siteHost(url) {
     try {
       const parsed = new URL(url);

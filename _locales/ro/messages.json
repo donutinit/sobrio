@@ -65,6 +65,22 @@
       }
     }
   },
+  "excludeOn": {
+    "message": "Exclude $HOST$: sobrio îl lasă așa cum este",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "excludeOff": {
+    "message": "Nu mai exclude $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
   "hints": {
     "message": "↑↓ mută · ↵ deschide · ctrl ↵ filă nouă · tab motoare · esc închide"
   },
@@ -160,6 +176,12 @@
   },
   "exceptionsHelp": {
     "message": "example.com înseamnă doar acel site; *.example.com include și subdomeniile lui."
+  },
+  "exceptionsExcluded": {
+    "message": "Excluse"
+  },
+  "exceptionsExcludedHelp": {
+    "message": "sobrio nu face nimic pe aceste site-uri: fără mod întunecat, fără foaie de stiluri, fără comenzi YouTube, fără viteză pentru media, fără comenzi rapide, fără linkuri magnet. Acolo continuă să funcționeze doar switcher-ul, când îl deschizi, și site-urile blocate."
   },
   "exceptionsCss": {
     "message": "Fără foaia de stiluri"
@@ -518,27 +540,6 @@
   "mediaPauseAutoplay": {
     "message": "Oprește video și audio care pornesc singure"
   },
-  "magnetEnable": {
-    "message": "Trimite linkurile magnet accesate către qBittorrent"
-  },
-  "magnetServer": {
-    "message": "Adresa serverului"
-  },
-  "magnetKey": {
-    "message": "Cheia API"
-  },
-  "magnetSave": {
-    "message": "Salvează"
-  },
-  "magnetSaved": {
-    "message": "Setări salvate"
-  },
-  "magnetSent": {
-    "message": "Link magnet trimis"
-  },
-  "magnetFailed": {
-    "message": "Nu s-a putut trimite linkul magnet"
-  },
   "toastSpeedOff": {
     "message": "Viteza media este dezactivată în setări"
   },
@@ -556,6 +557,9 @@
   },
   "commandName_css": {
     "message": "Foaia de stiluri pe acest site"
+  },
+  "commandName_exclude": {
+    "message": "Exclude acest site"
   },
   "commandName_pause": {
     "message": "Pauză la modul întunecat și foaia de stiluri peste tot"
@@ -713,10 +717,31 @@
     "message": "Lasă adresele locale neatinse"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, numele .local și celelalte adrese ale mașinii sau rețelei tale își păstrează aspectul: fără foaie de stiluri, fără mod întunecat."
+    "message": "localhost, 127.0.0.1, 192.168.x, numele .local și celelalte adrese ale mașinii sau rețelei tale sunt considerate excluse, pe orice port: sobrio nu face nimic acolo."
   },
   "localLeftAlone": {
     "message": "Adresele locale sunt lăsate neatinse: schimbă în setări"
+  },
+  "magnetEnable": {
+    "message": "Trimite linkurile magnet accesate către qBittorrent"
+  },
+  "magnetServer": {
+    "message": "Adresa serverului"
+  },
+  "magnetKey": {
+    "message": "Cheia API"
+  },
+  "magnetSave": {
+    "message": "Salvează"
+  },
+  "magnetSaved": {
+    "message": "Setări salvate"
+  },
+  "magnetSent": {
+    "message": "Link magnet trimis"
+  },
+  "magnetFailed": {
+    "message": "Nu s-a putut trimite linkul magnet"
   },
   "tab_blocking": {
     "message": "Blocarea site-urilor"

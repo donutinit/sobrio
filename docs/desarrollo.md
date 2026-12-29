@@ -6,7 +6,7 @@ Primero corre `node --test`. Si cambias lo que corre en una página, compara con
 
 ```sh
 node --test                                         # tests: lo mismo que CI
-python3 -I tools/cdp.py . <url>... --eval '<js>'    # Chromium headless (en freya no está instalado)
+python3 -I tools/cdp.py . <url>... --eval '<js>'    # Chromium headless (en freya, chromium-browser)
 python3 -I tools/marionette.py . <url>... --eval '<js>'  # LibreWolf headless (en la máquina de Diego)
 python3 -I tools/perf.py . <url>...                 # CPU de la página con sobrio y sin él (Chromium)
 python3 -I tools/ffperf.py . <url>...               # lo mismo en Firefox (todos los hilos, 1a y 2a visita)
@@ -66,7 +66,7 @@ cambian los demás.
 - Las traducciones siempre las hace un modelo barato (Haiku, o GPT Luna), un agente por idioma
   con un mismo brief; nunca el modelo principal. Diego lo pidió así. El modelo principal solo
   escribe el brief y revisa el resultado (test, validación y una mirada en el navegador).
-- No se traducen: `sobrio`, `switcher`, `pz`, `px`, `pd`, `settings`, `options`, las teclas, `%s` y los
+- No se traducen: `sobrio`, `switcher`, `pz`, `px`, `pe`, `pd`, `settings`, `options`, las teclas, `%s` y los
   nombres de productos y fuentes. Sin rayas.
 - `cdp.py --lang de` abre Chromium en otro idioma para revisarlas.
 - Árabe y hebreo esperan a que las páginas sepan escribir de derecha a izquierda.
@@ -236,7 +236,8 @@ Las cifras de esta sección corresponden a las pruebas en que se observó cada p
   arrancan sus vigilantes (unos 45 ms cada uno en GitHub) y rehacer el CSS de una hoja ya
   oscurecida.
 - Pruebas de navegador que conviene repetir: Wikipedia queda negra; GitHub con `--dark` usa su
-  tema propio y sin él queda negro; `pz`/`px`, la pausa `pd` y los ajustes cambian en vivo; el switcher en
+  tema propio y sin él queda negro; `pz`/`px`/`pe`, la pausa `pd` y los ajustes cambian en vivo; un sitio
+  excluido con `pe` recarga sin una hoja, una marca ni un cuadro negro de sobrio; el switcher en
   GitHub no deja pasar la `s` al sitio; Ctrl+Space en una página que sigue cargando (sale al
   momento y lo tecleado no llega a la página), con el foco dentro de un iframe y en una pestaña
   de antes de instalar; una página pesada cuadro por cuadro (ninguna caja clara mientras Dark

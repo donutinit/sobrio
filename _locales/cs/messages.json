@@ -65,6 +65,22 @@
       }
     }
   },
+  "excludeOn": {
+    "message": "Vyjmout $HOST$: sobrio ho nechá být",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "excludeOff": {
+    "message": "Přestat vyjímat $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
   "hints": {
     "message": "↑↓ pohyb · ↵ otevřít · ctrl ↵ nová karta · tab vyhledávače · esc zavřít"
   },
@@ -160,6 +176,12 @@
   },
   "exceptionsHelp": {
     "message": "example.com platí jen pro ten web; *.example.com platí i pro jeho subdomény."
+  },
+  "exceptionsExcluded": {
+    "message": "Vyjmuté"
+  },
+  "exceptionsExcludedHelp": {
+    "message": "Na těchto webech sobrio nedělá nic: bez tmavého režimu, bez stylu, bez ovládání YouTube, bez změny rychlosti médií, bez zkratek a bez magnetových odkazů. Na nich fungují jen switcher, pokud jej otevřete, a vaše blokované weby."
   },
   "exceptionsCss": {
     "message": "Bez stylů"
@@ -518,27 +540,6 @@
   "mediaPauseAutoplay": {
     "message": "Pozastavit video a zvuk, které se spouštějí samy"
   },
-  "magnetEnable": {
-    "message": "Odesílat kliknuté magnet odkazy do qBittorrentu"
-  },
-  "magnetServer": {
-    "message": "Adresa serveru"
-  },
-  "magnetKey": {
-    "message": "Klíč API"
-  },
-  "magnetSave": {
-    "message": "Uložit"
-  },
-  "magnetSaved": {
-    "message": "Nastavení uloženo"
-  },
-  "magnetSent": {
-    "message": "Magnet odkaz odeslán"
-  },
-  "magnetFailed": {
-    "message": "Magnet odkaz se nepodařilo odeslat"
-  },
   "toastSpeedOff": {
     "message": "Rychlost médií je v nastavení vypnutá"
   },
@@ -556,6 +557,9 @@
   },
   "commandName_css": {
     "message": "Styl na tomto webu"
+  },
+  "commandName_exclude": {
+    "message": "Vyjmout tento web"
   },
   "commandName_pause": {
     "message": "Pozastavit tmavý režim a styl všude"
@@ -713,10 +717,31 @@
     "message": "Místní adresy nechat být"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, názvy .local a další adresy vašeho počítače nebo sítě si zachovají svůj vzhled: bez stylu a bez tmavého režimu."
+    "message": "localhost, 127.0.0.1, 192.168.x, názvy .local a další adresy vašeho počítače nebo sítě se počítají mezi vyjmuté, a to na libovolném portu: sobrio tam nedělá nic."
   },
   "localLeftAlone": {
     "message": "Místní adresy zůstávají nedotčené: změníte to v nastavení"
+  },
+  "magnetEnable": {
+    "message": "Odesílat kliknuté magnet odkazy do qBittorrentu"
+  },
+  "magnetServer": {
+    "message": "Adresa serveru"
+  },
+  "magnetKey": {
+    "message": "Klíč API"
+  },
+  "magnetSave": {
+    "message": "Uložit"
+  },
+  "magnetSaved": {
+    "message": "Nastavení uloženo"
+  },
+  "magnetSent": {
+    "message": "Magnet odkaz odeslán"
+  },
+  "magnetFailed": {
+    "message": "Magnet odkaz se nepodařilo odeslat"
   },
   "tab_blocking": {
     "message": "Blokování webů"

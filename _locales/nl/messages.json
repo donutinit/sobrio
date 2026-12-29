@@ -65,6 +65,22 @@
       }
     }
   },
+  "excludeOn": {
+    "message": "$HOST$ uitsluiten: sobrio laat de site zoals hij is",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "excludeOff": {
+    "message": "$HOST$ niet langer uitsluiten",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
   "hints": {
     "message": "↑↓ bewegen · ↵ openen · ctrl ↵ nieuw tabblad · tab zoekmachines · esc sluiten"
   },
@@ -160,6 +176,12 @@
   },
   "exceptionsHelp": {
     "message": "example.com is alleen die site; *.example.com geldt ook voor de subdomeinen ervan."
+  },
+  "exceptionsExcluded": {
+    "message": "Uitgesloten"
+  },
+  "exceptionsExcludedHelp": {
+    "message": "sobrio doet niets op deze sites: geen donkere modus, geen stijlpagina, geen YouTube-bediening, geen mediasnelheid, geen sneltoetsen, geen magnetlinks. Alleen de switcher, als je hem opent, en je geblokkeerde sites blijven daar werken."
   },
   "exceptionsCss": {
     "message": "Zonder de stijlpagina"
@@ -515,27 +537,6 @@
   "newtabFocusPageHint": {
     "message": "Het tabblad wordt vervangen door een nieuw op dezelfde plek, zodat de adresbalk het adres van de pagina toont in plaats van leeg te blijven."
   },
-  "magnetEnable": {
-    "message": "Geklikte magnet-links naar qBittorrent sturen"
-  },
-  "magnetServer": {
-    "message": "Serveradres"
-  },
-  "magnetKey": {
-    "message": "API-sleutel"
-  },
-  "magnetSave": {
-    "message": "Opslaan"
-  },
-  "magnetSaved": {
-    "message": "Instellingen opgeslagen"
-  },
-  "magnetSent": {
-    "message": "Magnet-link verzonden"
-  },
-  "magnetFailed": {
-    "message": "Kon de magnet-link niet verzenden"
-  },
   "mediaPauseAutoplay": {
     "message": "Video en audio die vanzelf afspelen pauzeren"
   },
@@ -556,6 +557,9 @@
   },
   "commandName_css": {
     "message": "Stijlpagina op deze site"
+  },
+  "commandName_exclude": {
+    "message": "Deze site uitsluiten"
   },
   "commandName_pause": {
     "message": "Donkere modus en de stijlpagina overal pauzeren"
@@ -713,10 +717,31 @@
     "message": "Lokale adressen met rust laten"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, .local-namen en de andere adressen van je computer of netwerk behouden hun eigen uiterlijk: geen stijlpagina, geen donkere modus."
+    "message": "localhost, 127.0.0.1, 192.168.x, .local-namen en de andere adressen van je computer of netwerk tellen als uitgesloten, op elke poort: sobrio doet daar niets."
   },
   "localLeftAlone": {
     "message": "Lokale adressen blijven met rust: wijzig dat in de instellingen"
+  },
+  "magnetEnable": {
+    "message": "Geklikte magnet-links naar qBittorrent sturen"
+  },
+  "magnetServer": {
+    "message": "Serveradres"
+  },
+  "magnetKey": {
+    "message": "API-sleutel"
+  },
+  "magnetSave": {
+    "message": "Opslaan"
+  },
+  "magnetSaved": {
+    "message": "Instellingen opgeslagen"
+  },
+  "magnetSent": {
+    "message": "Magnet-link verzonden"
+  },
+  "magnetFailed": {
+    "message": "Kon de magnet-link niet verzenden"
   },
   "tab_blocking": {
     "message": "Websites blokkeren"

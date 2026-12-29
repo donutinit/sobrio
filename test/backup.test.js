@@ -5,21 +5,25 @@ const { makeBackup, readBackup, backupDetails, mergeSettings, DEFAULT_ANIM_OFF }
 const NOW = new Date('2026-10-14T20:00:00Z');
 const STORED = {
   settings: { css: { corners: false, custom: 'p {}' }, switcher: { commandNames: { dark: 'oscuro', css: 'ta', settings: 'settings' } } },
+  excluded: ['figma.com'],
   cssOff: ['news.ycombinator.com'],
   darkOff: ['*.github.com'],
   stats: { 'https://doc.rust-lang.org/book/': { count: 4, last: 1760000000000, title: 'Rust' } },
   theme: { background: '#07090f' },
 };
 
-test('a backup holds the settings, the three lists and the memory, not the theme', () => {
+test('a backup holds the settings, the four lists and the memory, not the theme', () => {
   const backup = makeBackup(STORED, '0.4.0', NOW);
   assert.equal(backup.sobrio, 1);
   assert.equal(backup.version, '0.4.0');
   assert.equal(backup.exported, '2026-10-14T20:00:00.000Z');
   assert.deepEqual(backup.settings, mergeSettings(STORED.settings));
+  assert.deepEqual(backup.excluded, ['figma.com']);
   assert.deepEqual(backup.cssOff, ['news.ycombinator.com']);
   assert.deepEqual(backup.darkOff, ['*.github.com']);
   assert.equal('animOff' in backup, false); // not saved: the default stays a default
+  assert.equal('excluded' in makeBackup({}, '0.4.0', NOW), false);
+  assert.deepEqual(makeBackup({ excluded: [] }, '0.4.0', NOW).excluded, []); // emptied by the person: empty
   assert.deepEqual(backup.stats, STORED.stats);
   assert.equal('theme' in backup, false);
 });
@@ -27,6 +31,7 @@ test('a backup holds the settings, the three lists and the memory, not the theme
 test('reading a backup gives back what was saved', () => {
   const read = readBackup(JSON.stringify(makeBackup(STORED, '0.4.0', NOW)));
   assert.deepEqual(read.settings, mergeSettings(STORED.settings));
+  assert.deepEqual(read.excluded, ['figma.com']);
   assert.deepEqual(read.cssOff, ['news.ycombinator.com']);
   assert.deepEqual(read.darkOff, ['*.github.com']);
   assert.equal(read.animOff, undefined);
@@ -57,7 +62,8 @@ test('every field is checked: the bad ones are dropped, the rest comes in', () =
   assert.equal(read.settings.dark.brightness, 100);
   assert.deepEqual(read.cssOff, ['ok.example']);
   assert.deepEqual(read.darkOff, []);
-  assert.equal(read.animOff, undefined); // missing: the default list stays
+  assert.equal(read.excluded, undefined); // a backup from before pe has none: the default list stays
+  assert.equal(read.animOff, undefined); // so does this one
   // Memory is only looked up and shown as text, never opened: any address is kept; a bad count is not.
   assert.deepEqual(Object.keys(read.stats).sort(), ['https://a.example/', 'https://c.example/', 'javascript:alert(1)']);
   assert.equal(read.stats['https://c.example/'].title.length, 200);
@@ -72,6 +78,7 @@ test('a backup is held to sane sizes: lists, rules, locales and memory', () => {
       speed: { rules: many(1000, (i) => ({ pattern: `s${i}.example`, speed: 1.5 })) },
       newtab: { locales: many(100000, () => 'fr') },
     },
+    excluded: many(2000, (i) => `e${i}.example`),
     cssOff: many(2000, (i) => `c${i}.example`),
     darkOff: many(2000, (i) => `d${i}.example`),
     animOff: many(2000, (i) => `a${i}.example`),
@@ -84,6 +91,7 @@ test('a backup is held to sane sizes: lists, rules, locales and memory', () => {
       'https://past.example/': { count: 1, last: -5, title: 'before 1970' },
     },
   }));
+  assert.equal(read.excluded.length, 500);
   assert.equal(read.cssOff.length, 500);
   assert.equal(read.darkOff.length, 500);
   assert.equal(read.animOff.length, 500);

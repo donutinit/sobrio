@@ -65,6 +65,22 @@
       }
     }
   },
+  "excludeOn": {
+    "message": "$HOST$ hariç tut: sobrio ona dokunmaz",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "excludeOff": {
+    "message": "$HOST$ hariç tutmayı durdur",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
   "hints": {
     "message": "↑↓ taşı · ↵ aç · ctrl ↵ yeni sekme · tab arama motorları · esc kapat"
   },
@@ -160,6 +176,12 @@
   },
   "exceptionsHelp": {
     "message": "example.com yalnızca o siteyi kapsar; *.example.com alt alan adlarını da kapsar."
+  },
+  "exceptionsExcluded": {
+    "message": "Hariç tutulanlar"
+  },
+  "exceptionsExcludedHelp": {
+    "message": "Bu sitelerde sobrio hiçbir şey yapmaz: karanlık mod yok, stil sayfası yok, YouTube denetimleri yok, medya hızı yok, kısayollar yok, magnet bağlantıları yok. Yalnızca siz açtığınızda switcher ve engellenen siteleriniz orada çalışmaya devam eder."
   },
   "exceptionsCss": {
     "message": "Özel CSS olmadan"
@@ -518,27 +540,6 @@
   "mediaPauseAutoplay": {
     "message": "Kendiliğinden çalan video ve sesi duraklat"
   },
-  "magnetEnable": {
-    "message": "Tıklanan magnet bağlantılarını qBittorrent'a gönder"
-  },
-  "magnetServer": {
-    "message": "Sunucu adresi"
-  },
-  "magnetKey": {
-    "message": "API anahtarı"
-  },
-  "magnetSave": {
-    "message": "Kaydet"
-  },
-  "magnetSaved": {
-    "message": "Ayarlar kaydedildi"
-  },
-  "magnetSent": {
-    "message": "Magnet bağlantısı gönderildi"
-  },
-  "magnetFailed": {
-    "message": "Magnet bağlantısı gönderilemedi"
-  },
   "toastSpeedOff": {
     "message": "Medya hızı ayarlarda kapalı"
   },
@@ -556,6 +557,9 @@
   },
   "commandName_css": {
     "message": "Bu sitede stil sayfası"
+  },
+  "commandName_exclude": {
+    "message": "Bu siteyi hariç tut"
   },
   "commandName_pause": {
     "message": "Her yerde karanlık modu ve stil sayfasını duraklat"
@@ -713,10 +717,31 @@
     "message": "Yerel adresleri olduğu gibi bırak"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, .local adları ve makinenizin ya da ağınızın diğer adresleri kendi görünümünü korur: stil sayfası yok, karanlık mod yok."
+    "message": "localhost, 127.0.0.1, 192.168.x, .local adları ve makinenizin ya da ağınızın diğer adresleri her bağlantı noktasında hariç tutulmuş sayılır: bu adreslerde sobrio hiçbir şey yapmaz."
   },
   "localLeftAlone": {
     "message": "Yerel adresler olduğu gibi bırakılır: ayarlardan değiştirin"
+  },
+  "magnetEnable": {
+    "message": "Tıklanan magnet bağlantılarını qBittorrent'a gönder"
+  },
+  "magnetServer": {
+    "message": "Sunucu adresi"
+  },
+  "magnetKey": {
+    "message": "API anahtarı"
+  },
+  "magnetSave": {
+    "message": "Kaydet"
+  },
+  "magnetSaved": {
+    "message": "Ayarlar kaydedildi"
+  },
+  "magnetSent": {
+    "message": "Magnet bağlantısı gönderildi"
+  },
+  "magnetFailed": {
+    "message": "Magnet bağlantısı gönderilemedi"
   },
   "tab_blocking": {
     "message": "Site engelleme"

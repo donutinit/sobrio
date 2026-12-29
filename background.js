@@ -27,6 +27,28 @@ async function lightScript(light) {
   }
 }
 
+// The excluded sites (pe) get excluded.js at document_start, before page.js reads storage, so not
+// even the black cover shows there. The browser keeps it from one session to the next; an update of
+// sobrio drops it. One change at a time: two quick ones must not register it twice.
+let excluding = Promise.resolve();
+function excludedScript() {
+  excluding = excluding.then(async () => {
+    const ids = ['excluded'];
+    const matches = sobrio.settings.excludedMatches(sobrio.settings.excludedList(await chrome.storage.local.get('excluded')));
+    const [registered] = await chrome.scripting.getRegisteredContentScripts({ ids });
+    if (registered && JSON.stringify([...registered.matches].sort()) === JSON.stringify([...matches].sort())) return;
+    if (registered) await chrome.scripting.unregisterContentScripts({ ids });
+    if (!matches.length) return;
+    await chrome.scripting.registerContentScripts([{
+      id: 'excluded', js: ['excluded.js'], matches, runAt: 'document_start', allFrames: true, matchOriginAsFallback: true,
+    }]);
+  }).catch((error) => console.warn('sobrio: cannot register the excluded sites', error));
+}
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && changes.excluded) excludedScript();
+});
+chrome.runtime.onStartup.addListener(excludedScript);
+
 // The keys of the shortcut that opens the switcher, for the pages (storage.local.switcherKey):
 // where the browser hands a key to the page first, shortcuts.js opens the switcher at the keydown,
 // without a trip here. Written only when it changed: every page hears a storage change.
@@ -317,6 +339,7 @@ async function openUrl(url, newTab, tab) {
 }
 
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
+  excludedScript();
   const self = await Promise.resolve(chrome.management?.getSelf?.()).catch(() => null);
   if (guard.shouldWelcome(reason, self?.installType)) chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') });
 });

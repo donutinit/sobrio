@@ -65,6 +65,22 @@
       }
     }
   },
+  "excludeOn": {
+    "message": "Виключити $HOST$: sobrio залишає його без змін",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "excludeOff": {
+    "message": "Більше не виключати $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
   "hints": {
     "message": "↑↓ рух · ↵ відкрити · ctrl ↵ нова вкладка · tab пошукові системи · esc закрити"
   },
@@ -160,6 +176,12 @@
   },
   "exceptionsHelp": {
     "message": "example.com стосується лише цього сайту; *.example.com охоплює також його піддомени."
+  },
+  "exceptionsExcluded": {
+    "message": "Виключені"
+  },
+  "exceptionsExcludedHelp": {
+    "message": "sobrio на цих сайтах не робить нічого: без темного режиму, без аркуша стилів, без елементів керування YouTube, без зміни швидкості медіа, без комбінацій клавіш і без магнітних посилань. Лише switcher, коли ви його відкриваєте, і заблоковані сайти продовжують тут працювати."
   },
   "exceptionsCss": {
     "message": "Без CSS"
@@ -328,27 +350,6 @@
   },
   "tab_media": {
     "message": "Медіа"
-  },
-  "magnetEnable": {
-    "message": "Надсилати натиснуті magnet-посилання до qBittorrent"
-  },
-  "magnetServer": {
-    "message": "Адреса сервера"
-  },
-  "magnetKey": {
-    "message": "Ключ API"
-  },
-  "magnetSave": {
-    "message": "Зберегти"
-  },
-  "magnetSaved": {
-    "message": "Налаштування збережено"
-  },
-  "magnetSent": {
-    "message": "Magnet-посилання надіслано"
-  },
-  "magnetFailed": {
-    "message": "Не вдалося надіслати magnet-посилання"
   },
   "tab_stats": {
     "message": "Статистика"
@@ -557,6 +558,9 @@
   "commandName_css": {
     "message": "Аркуш стилів на цьому сайті"
   },
+  "commandName_exclude": {
+    "message": "Виключити цей сайт"
+  },
   "commandName_pause": {
     "message": "Призупинити темний режим і аркуш стилів скрізь"
   },
@@ -713,10 +717,31 @@
     "message": "Не чіпати локальні адреси"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, назви .local та інші адреси вашого комп'ютера або мережі зберігають свій вигляд: без аркуша стилів і без темного режиму."
+    "message": "localhost, 127.0.0.1, 192.168.x, назви .local та інші адреси вашого комп'ютера або мережі вважаються виключеними на будь-якому порту: sobrio там нічого не робить."
   },
   "localLeftAlone": {
     "message": "Локальні адреси не чіпаються: змінити це можна в налаштуваннях"
+  },
+  "magnetEnable": {
+    "message": "Надсилати натиснуті magnet-посилання до qBittorrent"
+  },
+  "magnetServer": {
+    "message": "Адреса сервера"
+  },
+  "magnetKey": {
+    "message": "Ключ API"
+  },
+  "magnetSave": {
+    "message": "Зберегти"
+  },
+  "magnetSaved": {
+    "message": "Налаштування збережено"
+  },
+  "magnetSent": {
+    "message": "Magnet-посилання надіслано"
+  },
+  "magnetFailed": {
+    "message": "Не вдалося надіслати magnet-посилання"
   },
   "tab_blocking": {
     "message": "Блокування сайтів"

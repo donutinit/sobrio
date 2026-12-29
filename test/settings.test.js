@@ -7,6 +7,10 @@ const {
   hostMatches,
   normalizePattern,
   siteState,
+  excludedSettings,
+  excludedMatches,
+  excludedList,
+  DEFAULT_EXCLUDED,
   isLocalHost,
   matchingPatterns,
   parseThemeHook,
@@ -116,30 +120,30 @@ test('normalizePattern rejects what is not a site', () => {
 
 test('siteState with patterns', () => {
   const stored = { darkOff: ['*.github.com'], cssOff: ['news.ycombinator.com'] };
-  assert.deepEqual(siteState(stored, 'gist.github.com'), { dark: false, css: true, animations: true, local: false });
-  assert.deepEqual(siteState(stored, 'github.com'), { dark: false, css: true, animations: true, local: false });
-  assert.deepEqual(siteState(stored, 'news.ycombinator.com'), { dark: true, css: false, animations: true, local: false });
-  assert.deepEqual(siteState(stored, 'ycombinator.com'), { dark: true, css: true, animations: true, local: false });
+  assert.deepEqual(siteState(stored, 'gist.github.com'), { dark: false, css: true, animations: true, local: false, excluded: false });
+  assert.deepEqual(siteState(stored, 'github.com'), { dark: false, css: true, animations: true, local: false, excluded: false });
+  assert.deepEqual(siteState(stored, 'news.ycombinator.com'), { dark: true, css: false, animations: true, local: false, excluded: false });
+  assert.deepEqual(siteState(stored, 'ycombinator.com'), { dark: true, css: true, animations: true, local: false, excluded: false });
 });
 
 test('siteState in a frame: the site in the address bar turned off turns it off too', () => {
   const stored = { darkOff: ['claude.ai'], cssOff: ['*.youtube.com'], animOff: [] };
   const artifact = siteState(stored, 'www.claudeusercontent.com', 'claude.ai');
-  assert.deepEqual(artifact, { dark: false, css: true, animations: true, local: false });
+  assert.deepEqual(artifact, { dark: false, css: true, animations: true, local: false, excluded: false });
   // Its own host still counts: a video from a site turned off stays off inside another one.
-  assert.deepEqual(siteState(stored, 'www.youtube.com', 'blog.example'), { dark: true, css: false, animations: true, local: false });
-  assert.deepEqual(siteState(stored, 'cdn.example', 'blog.example'), { dark: true, css: true, animations: true, local: false });
+  assert.deepEqual(siteState(stored, 'www.youtube.com', 'blog.example'), { dark: true, css: false, animations: true, local: false, excluded: false });
+  assert.deepEqual(siteState(stored, 'cdn.example', 'blog.example'), { dark: true, css: true, animations: true, local: false, excluded: false });
   // A blank frame has no host of its own: only the site's.
-  assert.deepEqual(siteState(stored, '', 'claude.ai'), { dark: false, css: true, animations: true, local: false });
+  assert.deepEqual(siteState(stored, '', 'claude.ai'), { dark: false, css: true, animations: true, local: false, excluded: false });
   // Inside a local page, left alone like the page.
-  assert.deepEqual(siteState(stored, 'www.youtube.com', 'localhost'), { dark: false, css: false, animations: true, local: true });
+  assert.deepEqual(siteState(stored, 'www.youtube.com', 'localhost'), { dark: false, css: false, animations: true, local: true, excluded: true });
   // No site in the address bar (a file, a browser page): its own host only.
-  assert.deepEqual(siteState(stored, 'claude.ai', ''), { dark: false, css: true, animations: true, local: false });
+  assert.deepEqual(siteState(stored, 'claude.ai', ''), { dark: false, css: true, animations: true, local: false, excluded: false });
 });
 
 test('siteState with nothing stored means everything on', () => {
-  assert.deepEqual(siteState(undefined, 'a.com'), { dark: true, css: true, animations: true, local: false });
-  assert.deepEqual(siteState({ darkOff: 'junk', cssOff: [null, 3], animOff: [null] }, 'a.com'), { dark: true, css: true, animations: true, local: false });
+  assert.deepEqual(siteState(undefined, 'a.com'), { dark: true, css: true, animations: true, local: false, excluded: false });
+  assert.deepEqual(siteState({ darkOff: 'junk', cssOff: [null, 3], animOff: [null] }, 'a.com'), { dark: true, css: true, animations: true, local: false, excluded: false });
 });
 
 test('matchingPatterns lists every pattern that covers the site', () => {
@@ -518,14 +522,75 @@ test('siteState: ChatGPT keeps its animations until the list is saved', () => {
   assert.equal(siteState({ animOff: 'junk' }, 'chatgpt.com').animations, false);
 });
 
-test('command names: pz, px, pd and settings by default; yours if each is one word and different', () => {
-  const defaults = { dark: 'pz', css: 'px', pause: 'pd', settings: 'settings' };
+test('siteState: an excluded site gets nothing, nor does what it frames', () => {
+  const stored = { excluded: ['figma.com', '*.notion.so'] };
+  for (const [host, top] of [['figma.com'], ['www.notion.so'], ['cdn.example', 'figma.com'], ['figma.com', 'blog.example']]) {
+    const { excluded, dark, css } = siteState(stored, host, top);
+    assert.deepEqual({ excluded, dark, css }, { excluded: true, dark: false, css: false }, `${host} in ${top}`);
+  }
+  assert.equal(siteState(stored, 'www.figma.com').excluded, false); // figma.com is that host only
+  assert.equal(siteState({ excluded: ['localhost'] }, 'localhost').excluded, true); // a local one too
+  assert.equal(siteState({ excluded: 'figma.com' }, 'figma.com').excluded, false);
+});
+
+test('excludedList: some sites from the start, until the person has a list', () => {
+  assert.deepEqual(excludedList(undefined), DEFAULT_EXCLUDED);
+  assert.deepEqual(excludedList({ excluded: 'junk' }), DEFAULT_EXCLUDED);
+  assert.deepEqual(excludedList({ excluded: [] }), []);
+  for (const host of ['songsterr.com', 'www.songsterr.com', 'vondiego.com', 'soli.vondiego.com', 'a.b.vondiego.com']) {
+    assert.equal(siteState(undefined, host).excluded, true, host);
+    assert.equal(siteState({ excluded: [] }, host).excluded, false, host);
+  }
+  for (const host of ['notsongsterr.com', 'vondiego.com.example', 'example.com']) assert.equal(siteState(undefined, host).excluded, false, host);
+  // Every one is a pattern as the settings page writes it, and one a browser takes.
+  assert.deepEqual(DEFAULT_EXCLUDED.map(normalizePattern), DEFAULT_EXCLUDED);
+  assert.equal(excludedMatches(DEFAULT_EXCLUDED).length, DEFAULT_EXCLUDED.length);
+  // pe on another site keeps them; pe on one of them takes it out.
+  assert.deepEqual(toggledPatterns(excludedList({}), 'a.example'), [...DEFAULT_EXCLUDED, 'a.example']);
+  assert.deepEqual(toggledPatterns(excludedList({}), 'www.songsterr.com'), ['*.vondiego.com']);
+});
+
+test('excludedSettings: what reaches a page is off, the rest stays as it was', () => {
+  const settings = mergeSettings({
+    youtube: { hideShorts: true, gridColumns: 5, nativeTheme: 'dark', hiddenChannels: ['/@a'] },
+    speed: { enabled: true, speed: 2 }, media: { pauseAutoplay: true },
+    shortcuts: [{ keys: 'Ctrl+Shift+U', action: 'copyCleanUrl' }],
+  });
+  const given = excludedSettings(settings);
+  assert.deepEqual(given.youtube, DEFAULTS.youtube);
+  assert.equal(given.speed.enabled, false);
+  assert.equal(given.media.pauseAutoplay, false);
+  assert.deepEqual(given.shortcuts, []);
+  assert.deepEqual(given.switcher, settings.switcher);
+  // What was read is not changed: it is what the settings page and the next change start from.
+  assert.equal(settings.youtube.hideShorts, true);
+  assert.equal(settings.speed.enabled, true);
+  assert.equal(settings.media.pauseAutoplay, true);
+  assert.equal(settings.shortcuts.length, 1);
+  // The YouTube defaults are how an excluded site turns every control off: none may start on.
+  for (const [key, value] of Object.entries(DEFAULTS.youtube)) {
+    assert.ok(value === false || value === 0 || value === 'auto' || (Array.isArray(value) && !value.length), key);
+  }
+});
+
+test('excludedMatches: the excluded sites as match patterns, none that a browser refuses', () => {
+  assert.deepEqual(excludedMatches(['figma.com', '*.notion.so', 'Figma.com']), ['*://*.notion.so/*', '*://figma.com/*']);
+  assert.deepEqual(excludedMatches(['*.192.168.1.20', '192.168.1.20']), ['*://192.168.1.20/*']);
+  assert.deepEqual(excludedMatches(['[::1]', 'a b', '', 3, null]), []);
+  for (const list of [undefined, null, 'figma.com', {}]) assert.deepEqual(excludedMatches(list), [], String(list));
+});
+
+test('command names: pz, px, pe, pd and settings by default; yours if each is one word and different', () => {
+  const defaults = { dark: 'pz', css: 'px', exclude: 'pe', pause: 'pd', settings: 'settings' };
   assert.deepEqual(DEFAULTS.switcher.commandNames, defaults);
   const own = mergeSettings({ switcher: { commandNames: { dark: ' Oscuro ', css: 'css', pause: 'Pausa', settings: 'ajustes' } } });
-  assert.deepEqual(own.switcher.commandNames, { dark: 'oscuro', css: 'css', pause: 'pausa', settings: 'ajustes' });
+  assert.deepEqual(own.switcher.commandNames, { dark: 'oscuro', css: 'css', exclude: 'pe', pause: 'pausa', settings: 'ajustes' });
   // Saved before the pause existed: it comes with its default word.
   assert.deepEqual(mergeSettings({ switcher: { commandNames: { dark: 'td', css: 'ta', settings: 'settings' } } }).switcher.commandNames,
-    { dark: 'td', css: 'ta', pause: 'pd', settings: 'settings' });
+    { dark: 'td', css: 'ta', exclude: 'pe', pause: 'pd', settings: 'settings' });
+  // Saved before pe existed, with pe as a word of theirs: it stays, and the new command takes another.
+  assert.deepEqual(mergeSettings({ switcher: { commandNames: { dark: 'pe', css: 'ta', pause: 'pd', settings: 'settings' } } }).switcher.commandNames,
+    { dark: 'pe', css: 'ta', exclude: 'exclude', pause: 'pd', settings: 'settings' });
   // A bad one falls back alone: spaces, empty, too long, not text.
   assert.equal(mergeSettings({ switcher: { commandNames: { dark: 'modo oscuro' } } }).switcher.commandNames.dark, 'pz');
   assert.equal(mergeSettings({ switcher: { commandNames: { css: '' } } }).switcher.commandNames.css, 'px');
@@ -571,14 +636,15 @@ test('isLocalHost: this machine and the local network', () => {
   }
 });
 
-test('local addresses are left alone by default: no stylesheet, no dark mode', () => {
+test('local addresses are excluded by default', () => {
   assert.equal(DEFAULTS.exceptions.local, true);
-  assert.deepEqual(siteState(undefined, 'localhost'), { dark: false, css: false, animations: true, local: true });
+  assert.deepEqual(siteState(undefined, 'localhost'), { dark: false, css: false, animations: true, local: true, excluded: true });
   assert.deepEqual(siteState({ settings: { exceptions: { local: true } } }, '192.168.1.20'),
-    { dark: false, css: false, animations: true, local: true });
+    { dark: false, css: false, animations: true, local: true, excluded: true });
+  assert.equal(siteState({ excluded: [] }, '10.0.0.5').excluded, true); // the list has no say in it
   // Turned off, a local address is a site like any other, exceptions included.
   const off = { settings: { exceptions: { local: false } } };
-  assert.deepEqual(siteState(off, 'localhost'), { dark: true, css: true, animations: true, local: false });
-  assert.deepEqual(siteState({ ...off, darkOff: ['localhost'] }, 'localhost'), { dark: false, css: true, animations: true, local: false });
-  assert.deepEqual(siteState(undefined, 'example.com'), { dark: true, css: true, animations: true, local: false });
+  assert.deepEqual(siteState(off, 'localhost'), { dark: true, css: true, animations: true, local: false, excluded: false });
+  assert.deepEqual(siteState({ ...off, darkOff: ['localhost'] }, 'localhost'), { dark: false, css: true, animations: true, local: false, excluded: false });
+  assert.deepEqual(siteState(undefined, 'example.com'), { dark: true, css: true, animations: true, local: false, excluded: false });
 });
