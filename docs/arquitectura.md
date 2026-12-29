@@ -42,11 +42,11 @@ en `cdp.py`: sobrio también corre en `file://` en el Chromium de pruebas.
   regresara a esa versión se le vaciaba. Solo se va al olvidar una página o todas en ajustes. Lo que el detector vio de cada host está en 32 listas cortas,
   `seen0` a `seen31` (`detector.seenKey(host)` dice cuál): `{[host]: {dark, at}}`, un tema oscuro
   propio o una página clara, y la hora, los 32 más recientes en cada una. Lo que vio con el sistema en
-  oscuro va aparte (`<host> dark`): un sitio puede seguirlo, y a un iframe de una página con Dark
-  Reader el navegador le dice que está en oscuro. Con un solo apunte por host, una página y su iframe
-  del mismo host se lo borraban una al otro en cada visita y nunca se ahorraban las miradas. Cada
-  frame lee solo su lista. Donde vio un tema oscuro propio, `page.js` no enciende
-  Dark Reader al arrancar; su negro provisional queda hasta la primera mirada, que lo confirma o
+  oscuro va aparte (`<host> dark`), porque un sitio puede seguirlo, y lo de un iframe también (`<host>
+  in a page`). Con un solo apunte por host, una página y su iframe se lo borraban una al otro en cada
+  visita: nunca se ahorraban las miradas, o un iframe claro le quitaba al sitio su tema oscuro propio y
+  Dark Reader entraba encima. Cada frame lee solo su lista. Donde vio un tema oscuro propio, `page.js` no
+  enciende Dark Reader al arrancar; su negro provisional queda hasta la primera mirada, que lo confirma o
   enciende Dark Reader en el mismo turno. Donde vio una página clara, durante un día y con el mismo
   esquema, `page.js` no hace las miradas de la carga (en Wikipedia costaban medio segundo), salvo
   que la página diga que es oscura (una clase, un meta o el `<html dark>` de YouTube, que con el

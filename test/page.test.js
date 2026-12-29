@@ -23,10 +23,11 @@ const LOADING = { sheet: null, media: '', type: '', href: 'https://example.com/a
 // goes by in 20 ms.
 async function open({
   body = true, links = [], readyState = 'loading', stored = {}, seen = 'light', dark = false, hint = null,
-  content = true, sliced = false, hidden = false, firefox = false, painted = true, elements = 50, scheduler, hostname = 'example.com', light, early, look, answer,
+  content = true, sliced = false, hidden = false, firefox = false, painted = true, elements = 50, scheduler, hostname = 'example.com', frame = false, light, early, look, answer,
 } = {}) {
   const calls = [];
   const asked = [];
+  const places = new Set();
   const events = {};
   const frames = [];
   const waiting = [];
@@ -118,13 +119,20 @@ async function open({
     },
     sobrio: {
       light, settings, buildCss, customCss, youtubeHost,
+      send: async () => hostname,
       darkReader: () => {
         if (!calls.includes('run')) calls.push('run');
         return reader;
       },
       detector: {
-        seenKey: () => 'seen0',
-        seenAs: () => seen,
+        seenKey: (place) => {
+          places.add(place);
+          return 'seen0';
+        },
+        seenAs: (list, place) => {
+          places.add(place);
+          return seen;
+        },
         withSeen: () => ({}),
         hintFromPage: () => hint,
         canCheck: () => content,
@@ -139,11 +147,12 @@ async function open({
   };
   if (firefox) context.mozInnerScreenX = 0;
   context.window = context.top = context;
+  if (frame) Object.assign(context, { top: {}, innerWidth: 300, innerHeight: 200 });
   vm.runInNewContext(source, context);
   if (early) events[early[0]].forEach((listener) => listener({ type: early[0], target: early[1] }));
   await settled();
   return {
-    calls, asked, document, links, observers,
+    calls, asked, places, document, links, observers,
     waits: () => observers.size + ['load', 'readystatechange', 'visibilitychange'].flatMap((type) => [...(events[type] ?? [])]).filter((listener) => !once.has(listener)).length,
     pass: (ms) => { now += ms; },
     paint: () => { painted = true; },
@@ -428,6 +437,13 @@ test('a site with a dark theme of its own: covered until a look confirms it, and
 test('a page seen light today is not looked at, unless it says it is dark', async () => {
   assert.deepEqual((await open()).calls, ['run', 'enable']);
   assert.deepEqual((await open({ hint: true, dark: true })).calls, ['look', 'let go']);
+});
+
+test('what an iframe finds is kept apart from the pages of its host', async () => {
+  const [page, frame] = [await open(), await open({ frame: true })];
+  assert.deepEqual([[...page.places], frame.places.size], [['example.com'], 1]);
+  assert.notEqual([...frame.places][0], 'example.com');
+  assert.deepEqual([...(await open({ frame: true, hostname: '' })).places], ['']);
 });
 
 test('Chrome paints nothing until the stylesheets are in: a page parsed before them waits too', async () => {

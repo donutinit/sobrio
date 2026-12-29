@@ -14,8 +14,10 @@
   // What the detector's last look at this host found (detector.seenAs), read once, at the start. One
   // seen with a dark theme of its own starts without Dark Reader; one seen light today, under the same
   // system scheme, skips the looks while it loads (on Wikipedia those took half a second of main
-  // thread); a theme switch on the page still gets one.
-  const SEEN = detector.seenKey(hostname);
+  // thread); a theme switch on the page still gets one. An iframe's goes apart: a light one took the
+  // dark theme of the page around it, of the same host, out of the list.
+  const place = window === window.top || !hostname ? hostname : `${hostname} in a page`;
+  const SEEN = detector.seenKey(place);
 
   // Both go in before storage answers, with the defaults: the usual case waits for nothing. A local
   // address is left alone by default, so there neither goes in (no black blink on a dev server), nor
@@ -503,7 +505,7 @@
     if (known !== (dark ? 'dark' : 'light')) remember(dark);
   }
 
-  const seenBefore = (seen) => detector.seenAs(seen, hostname, scheme(), Date.now());
+  const seenBefore = (seen) => detector.seenAs(seen, place, scheme(), Date.now());
 
   // Never from a private window: the lists would keep where the person went. Every frame of every tab
   // hears of a write, and a page with twenty ads has twenty frames of the same host finding the same
@@ -515,7 +517,7 @@
       if (window !== window.top) await new Promise((done) => setTimeout(done, 500 + Math.random() * 1500));
       const { [SEEN]: seen } = await chrome.storage.local.get(SEEN);
       if (seenBefore(seen) === known) return;
-      await chrome.storage.local.set({ [SEEN]: detector.withSeen(seen, hostname, dark, scheme(), Date.now()) });
+      await chrome.storage.local.set({ [SEEN]: detector.withSeen(seen, place, dark, scheme(), Date.now()) });
     } catch {}
   }
 
