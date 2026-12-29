@@ -68,12 +68,13 @@ Den minns vad du öppnar härifrån: ett bokmärke du öppnar ofta, och nyligen,
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | nästa / föregående sökmotor |
 | <kbd>Esc</kbd> | stäng |
 
-Fyra kommandon, skrivna i switcher. De fungerar även från verktygsfältsknappen, på den aktiva fliken, och orden kan du ändra under Inställningar › Switcher:
+Fem kommandon, skrivna i switcher. De fungerar även från verktygsfältsknappen, på den aktiva fliken, och orden kan du ändra under Inställningar › Switcher:
 
 | Kommando | |
 |---|---|
 | `pz` | mörkt läge på eller av för den aktuella webbplatsen |
 | `px` | stilmallen på eller av för den aktuella webbplatsen |
+| `pe` | undanta den aktuella webbplatsen: den laddas som om sobrio inte fanns, tills du skriver `pe` igen |
 | `pd` | mörkt läge och stilmallen av överallt i 3 minuter, sedan på av sig själv; ett tal direkt efter anger minuterna (`pd15`, från 1 till 999), och `pd` under en paus avslutar den |
 | `settings` | inställningarna (`options` fungerar också) |
 
@@ -87,9 +88,19 @@ Webbläsare behåller fokus i adressfältet på en ny flik, och inget tillägg k
 
 ### En lugnare YouTube
 
-Under Inställningar › YouTube kan du dölja Shorts, öppna delade Shorts i den vanliga spelaren, visa hela videotitlarna och låta logotypen öppna Prenumerationer. Separata brytare döljer produkter och shopping, relaterade videor, slutskärmar och videokort, extra förslag i sökningen, kommentarer och chatt, samt videoförhandsvisningar i flödet. När Dölj startsidans flöde är på öppnas Prenumerationer när du öppnar YouTube. Knappen Startsida öppnar fortfarande hela flödet. När Dölj Shorts är på öppnar Shorts-flödet Prenumerationer. Slå på alternativet för den vanliga spelaren också för att se en enskild Short från en direktlänk. Du kan begränsa startsidan och Prenumerationer till 16 synliga videor i ett rutnät med fyra kolumner på breda skärmar, och städa upp sidofältet och prenumerationsflödet. Beskrivningarna fälls ut när du öppnar en video. När kommentarerna är dolda skriver du `yt$comments` i switcher för att visa dem i fem minuter, med titeln på ditt YouTube-bokmärke i stället för `yt`. Livechatt och repriser förblir dolda. Alla YouTube-kontroller är avstängda från början och gäller även under en tillfällig genomgång av en webbplats när de är på.
+Inställningar › YouTube har tio grupper med alternativ, och alla startar avstängda: tills du slår på ett lämnas YouTube som det är.
 
-Fliken YouTube har också filter för sedda videor, kanaler och videotyper, rutnäts- och listvyer, YouTubes egna tema och spelarkontroller, ett bioläge som centrerar videon över svart med bara sökfältet ovanför, originalljud, justeringar för kanaler och Shorts, samt verktyg för att spara en bildruta eller transkriptionen av en video. YouTube visar olika spelarkontroller och metadata beroende på enhet, språk och kontotyp. Alternativen använder de kontroller och texter som finns på den aktuella sidan. För att återställa en kanal tar du bort dess sökväg från listan över dolda kanaler i inställningarna.
+Dölj Shorts, eller öppna dem i den vanliga spelaren. Med Dölj Shorts på öppnas Shorts-flödet Prenumerationer; slå på alternativet för den vanliga spelaren också för att se en enskild Short från en direktlänk. Med Dölj startsidans flöde på öppnas YouTube på Prenumerationer, och knappen Startsida visar fortfarande hela flödet. Logotypen kan också öppna Prenumerationer.
+
+Filter tar bort Mix, spellistor, filmer, kommande, livesändningar och tidigare sända, videor endast för medlemmar, maskindubbade videor, videor med få visningar och videor du redan har sett. Varje videos meny kan få alternativet *Dölj kanal*, och listan i inställningarna tar tillbaka en kanal. Separata brytare döljer sponsrade videor, erbjudanden för Premium, shopping, relaterade videor, slutkort, förslagen i slutet, extra förslag i sökningen, kommentarer, livechatt och förhandsvisningar i flödet.
+
+Visa hela titlarna, se Startsidan och Prenumerationer som en lista eller i de kolumner du vill, begränsa dem till 16 videor (fyra kolumner på breda skärmar), välj storlek på miniatyrerna i sökningen och städa upp sidofältet.
+
+I spelaren väljer du videokvalitet, originalljudet i stället för en dubbning, autouppspelning av, YouTubes tidigare kontroller eller ett bioläge som centrerar videon över svart med bara sökfältet ovanför, och lägger till knappar för att spara en bildruta eller transkriptionen. Beskrivningar kan öppnas av sig själva. YouTubes tidigare spelare och dess tema kräver att sidan laddas om.
+
+När kommentarerna är dolda skriver du `yt$comments` i switcher för att visa dem i fem minuter, med titeln på ditt YouTube-bokmärke i stället för `yt`. Livechatt och dess repriser har en egen brytare. Det du slår på gäller även under en tillfällig genomgång av en blockerad webbplats.
+
+YouTube visar olika sidor beroende på enhet, språk och konto, så ett alternativ gör något bara där YouTube visar det som ändras.
 
 Tack till [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) och dess skapare, insin, som inspirerade de här kontrollerna.
 
@@ -105,13 +116,13 @@ Spela in en tangentkombination i inställningarna och välj vad den gör: öppna
 
 ![Inställningarna, på fliken Stil: en lista med brytare bredvid flikarna Stil, Mörkt läge, Undantag, Switcher, Genvägar, Ny flik, Media och Statistik.](docs/screens/settings.png)
 
-`settings` i switcher, eller tilläggets inställningar i `about:addons` / `chrome://extensions`. En flik per del: Stil, Mörkt läge, Undantag, Switcher, Genvägar, Ny flik, Media och Statistik. Varje ändring sparas automatiskt och tillämpas direkt på öppna flikar.
+`settings` i switcher, eller tilläggets inställningar i `about:addons` / `chrome://extensions`. En flik per del: Stil, Mörkt läge, Undantag, Switcher, Genvägar, Ny flik, Media, YouTube, Blockering av webbplatser och Statistik. Varje ändring sparas automatiskt och tillämpas direkt på öppna flikar.
 
 En säkerhetskopia längst ned på varje flik sparar allt (inställningar, undantag, genvägar och switcherns minne) till en fil, och återställer den i en annan webbläsare. Välkomstguiden, som öppnas en gång vid installation, finns också där.
 
-Lokala adresser (`localhost`, `127.0.0.1`, `192.168.x`, `.local`-namn och resten av din dator eller ditt nätverk) lämnas ifred som standard, så att ditt eget arbete visas som det är; en brytare överst på fliken Undantag ändrar det.
+Lokala adresser (`localhost`, `127.0.0.1`, `192.168.x`, `.local`-namn och resten av din dator eller ditt nätverk, på vilken port som helst) är undantagna som standard, så att ditt eget arbete visas som det är; en brytare överst på fliken Undantag ändrar det.
 
-Undantag anges som `example.com` (bara den webbplatsen) eller `*.example.com` (webbplatsen och dess underdomäner), för stilmallen och för mörkt läge var för sig. En tredje lista behåller en webbplats egna animationer och övergångar medan resten av stilmallen gäller; den börjar med `chatgpt.com`, vars vy glider medan den skriver om dess animationer klipps bort.
+Undantag anges som `example.com` (bara den webbplatsen) eller `*.example.com` (webbplatsen och dess underdomäner). Den första listan, den som `pe` fyller, undantar en webbplats från allt sobrio gör på en sida: inget mörkt läge, ingen stilmall, inga YouTube-kontroller, ingen mediehastighet, inga genvägar, inga magnetlänkar. Bara switcher, när du öppnar den, och dina blockerade webbplatser fortsätter att fungera där. Den börjar med `*.songsterr.com` och `*.vondiego.com`; ta bort dem om du vill. Två listor till utelämnar bara stilmallen eller bara mörkt läge. Den sista behåller en webbplats egna animationer och övergångar medan resten av stilmallen gäller; den börjar med `chatgpt.com`, vars vy glider medan den skriver om dess animationer klipps bort.
 
 ### Tema från `userContent.css`
 

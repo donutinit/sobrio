@@ -806,14 +806,11 @@
   "youtubeHideRelated": {
     "message": "Ukryj powiązane filmy"
   },
-  "youtubeHideEndScreen": {
-    "message": "Ukryj ekrany końcowe i karty filmów"
-  },
   "youtubeCleanSearch": {
     "message": "Ukryj dodatkowe rekomendacje w wynikach wyszukiwania"
   },
   "youtubeHidePrompts": {
-    "message": "Ukryj komentarze, podpowiedzi i czat"
+    "message": "Ukryj podpowiedzi i ankiety"
   },
   "youtubePausePreviews": {
     "message": "Ukryj podglądy filmów odtwarzane w miejscu"
@@ -825,7 +822,7 @@
     "message": "Uporządkuj pasek boczny i Subskrypcje"
   },
   "youtubePrioritizeSubscriptions": {
-    "message": "Przywróć Subskrypcje w menu głównym"
+    "message": "Zachowaj rozwinięte sekcje Ty i Subskrypcje w pasku bocznym"
   },
   "youtubeCleanFeeds": {
     "message": "Ukryj sugestie i posty w kanałach"
@@ -870,10 +867,10 @@
     "message": "Usuń filmy oznaczone jako Nie interesuje mnie"
   },
   "youtubeHideChannels": {
-    "message": "Pokaż opcje ukrywania i przywracania kanałów"
+    "message": "Dodaj „Ukryj kanał” do menu każdego filmu"
   },
   "youtubeHiddenChannels": {
-    "message": "Ukryte ścieżki kanałów, po jednej w wierszu"
+    "message": "Ukryte kanały"
   },
   "youtubeListHome": {
     "message": "Używaj widoku listy na stronie głównej"
@@ -889,9 +886,6 @@
   },
   "youtubeMobileGrid": {
     "message": "Używaj siatki w mobilnych Subskrypcjach i wyszukiwarce"
-  },
-  "youtubeSmallSearch": {
-    "message": "Używaj mniejszych miniaturek w wynikach wyszukiwania"
   },
   "youtubeHidePlaceholders": {
     "message": "Ukryj puste pola siatki"
@@ -921,7 +915,7 @@
     "message": "Ukryj podsumowania AI"
   },
   "youtubeHideAiChapters": {
-    "message": "Ukryj automatycznie wygenerowane rozdziały, gdy zostaną rozpoznane"
+    "message": "Ukryj automatycznie wygenerowane rozdziały"
   },
   "youtubeHideGifs": {
     "message": "Ukryj animowane obrazy w komentarzach"
@@ -981,7 +975,7 @@
     "message": "Używaj jednolitego paska postępu"
   },
   "youtubeClassicControls": {
-    "message": "Używaj kompaktowych elementów sterujących odtwarzacza"
+    "message": "Używaj poprzednich elementów sterujących odtwarzacza YouTube"
   },
   "youtubeFullscreenControls": {
     "message": "Ukryj dodatkowe elementy sterujące na pełnym ekranie"
@@ -997,9 +991,6 @@
   },
   "youtubeCompactPlay": {
     "message": "Używaj kompaktowego przycisku Odtwórz"
-  },
-  "youtubeControlsBackdrop": {
-    "message": "Przyciemnij tło elementów sterujących odtwarzacza"
   },
   "youtubeFullscreenTitle": {
     "message": "Ukryj tytuł na pełnym ekranie"
@@ -1093,5 +1084,155 @@
   },
   "youtubeHideChannel": {
     "message": "Ukryj kanał"
+  },
+  "youtubeGroupPromos": {
+    "message": "Reklamy i promocje"
+  },
+  "youtubeGroupFilters": {
+    "message": "Filtry filmów"
+  },
+  "youtubeGroupShorts": {
+    "message": "Shorts"
+  },
+  "youtubeGroupPlayback": {
+    "message": "Odtwarzanie"
+  },
+  "youtubeGroupChannels": {
+    "message": "Kanały"
+  },
+  "youtubeHideSponsored": {
+    "message": "Ukryj sponsorowane filmy i banery"
+  },
+  "youtubeHideSponsoredHint": {
+    "message": "Nie dotyczy reklam odtwarzanych w filmie."
+  },
+  "youtubeHidePremium": {
+    "message": "Ukryj oferty YouTube Premium"
+  },
+  "youtubeHideMixesHint": {
+    "message": "Piosenki, które zaczynają miks, zostają i otwierają się bez niego."
+  },
+  "youtubeNever": {
+    "message": "Nigdy"
+  },
+  "youtubeHiddenChannelsHelp": {
+    "message": "Ich filmy nie pokazują się na Głównej, w wyszukiwarce ani obok filmu. Subskrypcje je zachowują."
+  },
+  "youtubeInvalidChannel": {
+    "message": "Wpisz @nazwę kanału albo wklej jego adres."
+  },
+  "youtubeListChannelHeaders": {
+    "message": "Pokazuj kanał nad każdym filmem"
+  },
+  "youtubeSearchSize": {
+    "message": "Rozmiar miniatur w wyszukiwaniu"
+  },
+  "youtubeSizeMedium": {
+    "message": "Średni"
+  },
+  "youtubeSizeSmall": {
+    "message": "Mały"
+  },
+  "youtubeSizeXsmall": {
+    "message": "Bardzo mały"
+  },
+  "youtubeShortsNoScroll": {
+    "message": "Nie przewijaj do następnego Short"
+  },
+  "youtubeVideoQuality": {
+    "message": "Jakość wideo"
+  },
+  "youtubeQualityHighest": {
+    "message": "Najwyższa"
+  },
+  "youtubeReloadHint": {
+    "message": "Zadziała po ponownym załadowaniu strony."
+  },
+  "youtubeControlsBackground": {
+    "message": "Tło elementów sterujących odtwarzacza"
+  },
+  "youtubeBackgroundDark": {
+    "message": "Ciemne"
+  },
+  "youtubeBackgroundBlur": {
+    "message": "Rozmyte"
+  },
+  "youtubeBackgroundTransparent": {
+    "message": "Przezroczyste"
+  },
+  "youtubeSeekControls": {
+    "message": "Zostaw elementy sterujące widoczne podczas przewijania"
+  },
+  "youtubeHideSeekIndicator": {
+    "message": "Ukryj sekundy pokazywane na pasku postępu"
+  },
+  "youtubeHideEndCards": {
+    "message": "Ukryj karty na końcu filmu"
+  },
+  "youtubeHideEndVideos": {
+    "message": "Ukryj propozycje po zakończeniu filmu"
+  },
+  "youtubeAlwaysTheater": {
+    "message": "Otwieraj filmy w trybie kinowym YouTube"
+  },
+  "youtubeRelatedBelow": {
+    "message": "Tylko gdy są pod filmem"
+  },
+  "youtubeSmallRelated": {
+    "message": "Używaj mniejszych miniatur w powiązanych filmach"
+  },
+  "youtubeExpandDescription": {
+    "message": "Otwieraj opis każdego filmu"
+  },
+  "youtubeHideShare": {
+    "message": "Ukryj Udostępnij, Podziękuj i Klip"
+  },
+  "youtubeHideComments": {
+    "message": "Ukryj komentarze"
+  },
+  "youtubeHideChat": {
+    "message": "Ukryj czat na żywo"
+  },
+  "youtubeSnapshotFormat": {
+    "message": "Format obrazu"
+  },
+  "youtubeGuideYouFirst": {
+    "message": "Pokazuj Ty przed Subskrypcjami"
+  },
+  "youtubeGuideYouLinks": {
+    "message": "Pokazuj wszystkie linki w sekcji Ty"
+  },
+  "youtubeHideGuideSubscriptions": {
+    "message": "Ukryj kanały w pasku bocznym"
+  },
+  "youtubeHideLatest": {
+    "message": "Ukryj pasek Najnowsze w Subskrypcjach"
+  },
+  "youtubeHideCreate": {
+    "message": "Ukryj przycisk Utwórz"
+  },
+  "youtubeThemeDevice": {
+    "message": "Jak w urządzeniu"
+  },
+  "youtubeThemeLight": {
+    "message": "Jasny"
+  },
+  "youtubeThemeDark": {
+    "message": "Ciemny"
+  },
+  "youtubeNativeThemeHint": {
+    "message": "Zmienia własne ustawienie YouTube, co ponownie ładuje stronę."
+  },
+  "youtubePlainTitles": {
+    "message": "Używaj zwykłej czcionki w tytułach"
+  },
+  "youtubeHideExplore": {
+    "message": "Ukryj przycisk Odkrywaj"
+  },
+  "youtubeShowChannel": {
+    "message": "Pokaż kanał"
+  },
+  "youtubeMiniplayer": {
+    "message": "Miniodtwarzacz"
   }
 }

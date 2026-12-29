@@ -1,264 +1,459 @@
 // SPDX-License-Identifier: MIT
-// Controls that use YouTube page structure and react to single page navigation.
+// What the YouTube options need beyond CSS: reading the numbers and texts of a card, pressing the
+// buttons YouTube already has and adding a few. It only looks at the lists on screen, and only at
+// the cards that change in them.
 (() => {
-  const cards = 'ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer, yt-lockup-view-model, ytm-video-with-context-renderer, ytm-compact-video-renderer';
-  const player = '#movie_player, .html5-video-player';
-  const channel = 'a:is([href^="/@"], [href^="/channel/"], [href^="/c/"], [href^="/user/"])';
-  const filtered = 'data-sobrio-yt-filtered';
-  const channelButton = 'data-sobrio-yt-channel-button';
-  const filters = {
-    hideLive: /\b(live now|live stream in progress|en directo|en vivo|ao vivo|en direct|live jetzt)\b|ライブ配信中|正在直播/iu,
-    hideStreamed: /streamed|transmitid[oa]|difus[ée] en direct|gestreamt|配信済|已直播/iu,
-    hideUpcoming: /upcoming|premieres? in|estreno|pr[oó]xim[oa]|à venir|première dans|bevorstehend|予定|即将/iu,
-    hideMembers: /members only|members-only|solo para miembros|só para membros|réservé aux membres|nur für mitglieder|メンバー限定|会员专享/iu,
-    hideCollaborations: /collaboration|colaboraci[oó]n|kollaboration|コラボ|合作/iu,
-    hideDubbed: /auto[- ]dubbed|dobl(?:ado|aje) autom[aá]tic|doublage automatique|automatisch synchronisiert|自動吹き替え|自动配音/iu,
-  };
-  const filterKeys = [...Object.keys(filters), 'hideMixes', 'hidePlaylists', 'hideMovies',
-    'hideLowViews', 'hideDismissed', 'hideChannels', 'watchedPercent'];
+  // How the date of a past live stream starts, or ends, in each language YouTube speaks.
+  const STREAMED = new RegExp(['stream', 'gestroom', 'streymt', 'strømmet', 'striimattu', 'strimovano', 'straumēts', 'perduota',
+    'emiti(?:do|use)', 'transmi', 'transmetuar', 'trasmesso', 'diffusé', 'emès', 'vysíláno', 'yayım vaxtı', 'yayınlandı',
+    'distrim', 'preneseno', 'otseülekan', 'zuzenean', 'kusakazwe', 'ilitiririshwa', 'translatsiya', 'phát trực tiếp',
+    'predvajano', 'трансляц', 'предавано', 'көрсөтүлдү', 'көрсетілген', 'стрим', 'дамжууллаа', 'μεταδόθηκε', 'հեռարձակ',
+    'שודר', 'سلسلہ بندی', 'تم البث', 'پخش جریانی', 'स्ट्रिम', 'स्ट्रीम', 'प्रवाहित', 'ষ্ট্ৰীম', 'স্ট্রীম', 'ਸਟ੍ਰੀਮ', 'સ્ટ્રીમ',
+    'ଷ୍ଟ୍ରିମ୍', 'ஸ்ட்ரீம்', 'స్ట్రీమ్', 'ಸ್ಟ್ರೀಮ್', 'സ്‌ട്രീം', 'ප්‍රවාහය', 'สตรีม', 'ຖ່າຍທອດ', 'ထုတ်လွှင့်', 'სტრიმინგი',
+    'የተለቀቀው', 'ផ្សាយផ្ទាល់', '直播时间', '直播時間', '曾經串流', '配信済み', '스트리밍 시간'].join('|'), 'iu');
 
-  function channelPath(href) {
-    const url = URL.parse(href, 'https://www.youtube.com');
-    if (!url || !/(^|\.)youtube\.com$/i.test(url.hostname) || !['http:', 'https:'].includes(url.protocol)) return '';
-    const path = /^\/(?:@[^/]+|(?:channel|user|c)\/[^/]+)/.exec(url.pathname)?.[0] ?? '';
-    return path.startsWith('/@') ? path.toLowerCase() : path;
+  // And how the chapters of a search result say that YouTube made them up.
+  const AUTOMATIC = new RegExp(['auto-', 'outo', 'tom[aàáā]', 'sjálfkrafa', 'samodejno', 'tự động', 'ngokuzenzekelayo', 'а[вуў]т[ао]мат',
+    'αυτ[οό]ματ', 'ավտոմատ', 'אוטומטי', 'خودکار', 'تلقائي', 'स्वतः', 'ऑटो', 'अपने-आप', 'স্ব', 'অটো', 'ਸਵੈ', 'ઑટો', 'ସ୍ୱତଃ', 'தானாக', 'ఆటో',
+    'ಸ್ವಯಂ', 'സ്വയമേവ', 'ස්වයං', 'อัตโนมัติ', 'ອັດຕະໂນມັດ', 'အလိုအလျောက်', 'ავტომატ', 'በራስ', 'ស្វ័យ', '自动', '自動', '자동'].join('|'), 'iu');
+
+  const { channelPath } = typeof module === 'object' ? require('./settings.js') : sobrio.settings;
+
+  // Fewer than a thousand views: three digits at most, alone beside YouTube's icon, or with only its
+  // word for them. "1.2K" and "12 mil" are more, and so is "12 mijë shikime".
+  const FEW = /^(?:\p{Nd}{1,3}(?: (?!\p{sc=Han})\p{L}{4,}| de vizionări| lượt xem| x ditonton| ?回視聴| ?次观看)|조회수 \p{Nd}{1,3}회|觀看次數：\p{Nd}{1,3}次)$/u;
+  function fewViews(text, icon) {
+    const count = text.replace(/\p{Cf}/gu, '').replace(/\s+/g, ' ').trim();
+    return Boolean(count) && (!/\p{Nd}/u.test(count) || (icon ? /^\p{Nd}{1,3}$/u : FEW).test(count));
   }
 
-  function smallViewCount(text) {
-    if (/^\s*(no views|sin vistas|sin visualizaciones|aucune vue|keine aufrufe)\s*$/iu.test(text)) return true;
-    const match = /^\s*([\p{Nd}][\p{Nd}.,\s\u00a0]*)\s+(?:views?|vistas?|visualizaciones?|vues?|aufrufe?|visualizaç(?:ão|ões))\b/iu.exec(text);
-    if (!match) return false;
-    const digits = match[1].replace(/[^0-9]/g, '');
-    return Boolean(digits) && Number(digits) < 1000;
-  }
-
-  function whyHidden(settings, info) {
-    if (info.channel && settings.hiddenChannels?.includes(info.channel)) return true;
-    if (settings.hideMixes && /^RD/.test(info.list ?? '')) return true;
-    if (settings.hidePlaylists && info.playlist) return true;
-    if (settings.hideMovies && info.movie) return true;
-    if (settings.hideDismissed && info.dismissed) return true;
-    if (settings.hideLowViews && info.related && info.lowViews) return true;
-    if (settings.watchedPercent && info.progress >= settings.watchedPercent) return true;
-    return Object.entries(filters).some(([key, pattern]) => settings[key] &&
-      (key !== 'hideCollaborations' || info.subscriptions) && pattern.test(info.metadata));
+  // Subscriptions keeps the channels hidden elsewhere: following one is asking for it. A search finds
+  // what was already watched.
+  function whyHidden(settings, { badge, channels = [], subscriptions, search, date = '', few, progress, dismissed }) {
+    return Boolean(badge || (!subscriptions && channels.some((path) => settings.hiddenChannels.includes(path))) ||
+      (settings.hideStreamed && STREAMED.test(date)) ||
+      (settings.hideLowViews && few) ||
+      (settings.watchedPercent && !search && progress >= settings.watchedPercent) ||
+      (settings.hideDismissed && dismissed));
   }
 
   if (typeof module === 'object') {
-    module.exports = { channelPath, whyHidden, smallViewCount };
+    module.exports = { whyHidden, fewViews, STREAMED, AUTOMATIC };
     return;
   }
+
+  const FILTERED = 'data-sobrio-yt-filtered';
+  const LAST = 'data-sobrio-yt-last';
+  const CHANNEL = 'data-sobrio-yt-channel';
+  const AUTO = 'data-sobrio-yt-auto';
+  const FEED_LIMIT = 16;
+  const CARDS = `ytd-rich-item-renderer, ytd-video-renderer, yt-lockup-view-model, ytd-compact-video-renderer,
+    ytm-rich-item-renderer, ytm-video-with-context-renderer, ytm-compact-video-renderer, ytm-compact-autoplay-renderer`;
+  // The lists of the page on screen: a page left behind stays in the document, hidden.
+  const FEED = `ytd-browse:is([page-subtype="home"], [page-subtype="trending"], [page-subtype="subscriptions"]):not([hidden]) ytd-rich-grid-renderer > #contents,
+    .tab-content[tab-identifier="FEwhat_to_watch"] .rich-grid-renderer-contents, .tab-content[tab-identifier="FEsubscriptions"] ytm-section-list-renderer > lazy-list`;
+  const FEED_ITEMS = 'ytd-rich-item-renderer, ytm-rich-item-renderer, ytm-item-section-renderer';
+  const LISTS = `${FEED}, ytd-search:not([hidden]) ytd-section-list-renderer > #contents, ytd-watch-flexy:not([hidden]) #related,
+    ytd-watch-grid:not([hidden]) ytd-rich-grid-renderer > #contents, ytm-search ytm-section-list-renderer, ytm-watch .related-items-container`;
+  const LISTED = ['/', '/feed/subscriptions', '/results', '/watch'];
+  const WATCH = 'ytd-watch-flexy:not([hidden]), ytd-watch-grid:not([hidden])';
+  const DESCRIPTION = `:is(${WATCH}) ytd-watch-metadata ytd-text-inline-expander`;
+  const EYE = '.ytContentMetadataViewModelLeadingIcon';
+  const VIEWS = `${EYE} + .ytContentMetadataViewModelMetadataText, .ytContentMetadataViewModelMetadataRow:nth-child(2) > .ytContentMetadataViewModelMetadataText[aria-label]:first-child,
+    #metadata-line .inline-metadata-item, ytm-badge-and-byline-renderer [role="text"][aria-label]`;
+  const DATE = '.ytContentMetadataViewModelMetadataTextLastPart, #metadata-line .inline-metadata-item, .ytmBadgeAndBylineRendererItemByline';
+  const PROGRESS = `.ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment, ytd-thumbnail-overlay-resume-playback-renderer #progress, .thumbnail-overlay-resume-playback-progress,
+    .ytwThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress, .YtmThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress`;
+  const OWNER = `:is(.ytLockupMetadataViewModelMetadata, #channel-info, #channel-name, ytd-video-owner-renderer, ytm-channel-thumbnail-with-link-renderer,
+    ytw-channel-thumbnail-with-link-renderer) a:is([href^="/@"], [href^="/channel/"], [href^="/c/"], [href^="/user/"])`;
+  const STILLS = '#movie_player :is(.ytp-endscreen-content, .ytp-fullscreen-grid-stills-container)';
+  const EDITABLE = 'input, textarea, select, [contenteditable]:not([contenteditable="false"]), sobrio-switcher';
 
   function mount() {
     const root = document.documentElement;
     const t = (key) => chrome.i18n.getMessage(key);
+    const $ = (selector) => document.querySelector(selector);
+    const phone = location.hostname.startsWith('m.');
     let settings;
+    let badges = ''; // the ones to hide
+    let visit = 0; // counts the pages shown: what waits for a piece of one stops with it
+
+    // Waits for a piece of the page with a few looks, without an observer.
+    function when(find, found, tries = 80, of = visit) {
+      if (of !== visit) return;
+      const thing = find();
+      if (thing) found(thing);
+      else if (tries) setTimeout(when, 125, find, found, tries - 1, of);
+    }
+
+    // What the cards have to be read for.
+    const reads = () => sobrio.youtubeUI.reads(settings);
+    const readsChapters = () => settings.hideAiChapters && location.pathname === '/results';
+    const watches = () => reads() || readsChapters() || settings.limitFeeds;
+    let lists = [];
+    let observer = null;
     let frame = 0;
-    let observed;
-    let timer;
-    let observer;
-    let filteredCards = new Set();
-    let actionBar;
-    let nativeDark;
-    let themeApplied = false;
-    let savedView;
-    let toolsActive = false;
-    let inspectedMenu;
-    const volumeNames = /stable volume|volumen estable|volume stable|stabile lautstärke|安定した音量/iu;
-    const ambientNames = /ambient mode|modo ambiente|mode ambiant|kinomodus|アンビエント/iu;
-    const attempted = new WeakMap();
-    const dismissedAt = new WeakMap();
+    const dismissals = new WeakMap(); // when each card was dismissed
 
-    function enabled() {
-      return settings.hiddenChannels.length || filterKeys.some((key) => settings[key]) ||
-        ['prioritizeSubscriptions', 'separateViews', 'stopNext', 'ambientOff', 'stableVolumeOff', 'theater',
-          'collapseSidebar', 'pauseChannelTrailer', 'continuePlayback', 'snapshot', 'transcript'].some((key) => settings[key]);
-    }
-
-    function dismissed(card) {
-      if (!settings.hideDismissed) return false;
-      const hidden = card.matches('[is-dismissed], [dismissed]') ||
-        card.querySelector('ytd-rich-item-disappeared-renderer, ytd-notification-multi-action-renderer');
-      if (!hidden) {
-        dismissedAt.delete(card);
-        return false;
-      }
-      if (!dismissedAt.has(card)) {
-        dismissedAt.set(card, Date.now());
-        setTimeout(schedule, 5000);
-      }
-      return Date.now() - dismissedAt.get(card) >= 5000;
-    }
-
-    function readCard(card) {
-      const title = card.querySelector('a:is([href^="/watch?"], [href^="/playlist?"], [href*="youtube.com/watch?"])');
-      const list = title ? URL.parse(title.href)?.searchParams.get('list') : null;
-      const badges = [...card.querySelectorAll('ytd-badge-supported-renderer, yt-badge-view-model, yt-thumbnail-overlay-badge-view-model, ytd-thumbnail-overlay-time-status-renderer, [data-video-badge]')];
-      const meta = [...card.querySelectorAll('#metadata-line span, yt-content-metadata-view-model span, .media-item-metadata')];
-      const metadata = [...badges, ...meta].map((node) => `${node.textContent} ${node.getAttribute('aria-label') ?? ''} ${node.getAttribute('overlay-style') ?? ''}`).join(' ');
-      const progress = card.querySelector('ytd-thumbnail-overlay-resume-playback-renderer #progress, yt-thumbnail-overlay-progress-bar-view-model [role="progressbar"], [data-watched-percent]');
+    function read(card) {
+      const all = (selector) => [...card.querySelectorAll(selector)];
+      const bar = settings.watchedPercent && card.querySelector(PROGRESS);
       return {
-        channel: channelPath(card.querySelector(channel)?.href ?? ''),
-        metadata: metadata + (badges.some((node) => node.getAttribute('overlay-style')?.toUpperCase() === 'LIVE') ? ' live now' : ''),
-        list,
-        playlist: title?.pathname === '/playlist' || Boolean(card.querySelector('ytd-playlist-thumbnail, yt-collection-thumbnail-view-model')) && !/^RD/.test(list ?? ''),
-        movie: Boolean(card.querySelector('ytd-movie-renderer, ytd-offer-module-renderer, a[href^="/feed/storefront"]')) ||
-          /\b(?:movie|film|película)\b/i.test(badges.map((node) => node.textContent).join(' ')),
-        dismissed: dismissed(card),
-        progress: Number.parseFloat(progress?.dataset.watchedPercent ?? progress?.getAttribute('aria-valuenow') ?? progress?.style.width),
-        related: Boolean(card.closest('#related, ytd-watch-next-secondary-results-renderer')),
-        lowViews: meta.some((node) => smallViewCount(node.textContent)),
-        subscriptions: savedView === 'subscriptions',
-        viewLabels: meta.filter((node) => /\b(?:views?|vistas?|vues?|aufrufe?)\b/i.test(node.textContent)),
+        badge: Boolean(badges && card.querySelector(badges)),
+        subscriptions: location.pathname === '/feed/subscriptions',
+        search: location.pathname === '/results',
+        channels: settings.hiddenChannels.length ? channelsOf(card) : [],
+        few: settings.hideLowViews && few(card),
+        date: settings.hideStreamed ? all(DATE).at(-1)?.textContent : '',
+        progress: bar ? Number.parseFloat(bar.style.width) : 0,
+        dismissed: settings.hideDismissed && dismissed(card),
       };
     }
 
-    function addChannelControl(card, path) {
-      const old = card.querySelector(`[${channelButton}]`);
-      if (!settings.hideChannels || !path) {
-        old?.remove();
-        return;
+    // Only beside a video. A stream tells who is watching it, not its views.
+    const STREAMS = sobrio.youtubeUI.badges({ hideLive: true, hideUpcoming: true });
+    function few(card) {
+      const views = card.closest('#related, ytd-watch-grid, ytm-watch') && card.querySelector(VIEWS);
+      return Boolean(views) && fewViews(views.textContent, views.previousElementSibling?.matches(EYE)) && !card.querySelector(STREAMS);
+    }
+
+    const asked = new WeakMap(); // the video of each card and the path of its channel
+    function channelsOf(card) {
+      const links = [...card.querySelectorAll(OWNER)].map((link) => channelPath(link.getAttribute('href')));
+      if (links.length) return links;
+      // Beside a video the name of the channel is no link: youtube-player.js knows its path, and
+      // writes it in the card before the event is over.
+      const video = card.querySelector('a[href^="/watch?"]')?.getAttribute('href');
+      let known = asked.get(card);
+      if (!known?.path || known.video !== video) {
+        card.dispatchEvent(new CustomEvent('sobrio-yt-channel', { bubbles: true }));
+        known = { video, path: channelPath(card.getAttribute(CHANNEL) ?? '') };
+        card.removeAttribute(CHANNEL);
+        asked.set(card, known);
       }
-      if (old?.dataset.path === path) return;
-      old?.remove();
-      const button = document.createElement('button');
-      button.dataset.path = path;
-      button.setAttribute(channelButton, '');
-      button.type = 'button';
-      button.textContent = t('youtubeHideChannel');
-      button.addEventListener('click', (event) => {
-        if (!event.isTrusted) return;
-        event.stopImmediatePropagation();
-        void sobrio.send({ sobrio: 'youtube-channels', path, hide: true }).catch(() => {});
-      });
-      card.append(button);
+      return known.path ? [known.path] : [];
     }
 
-    function updateCards() {
-      if (!filterKeys.some((key) => settings[key]) && !settings.hiddenChannels.length && !settings.separateViews) {
-        for (const card of filteredCards) card.removeAttribute(filtered);
-        filteredCards.clear();
-        return;
+    // YouTube leaves "Undo" in place of a video marked as not interesting: it goes in five seconds.
+    function dismissed(card) {
+      if (!card.matches('[is-dismissed]') && !card.querySelector('.ytDismissibleItemReplacedContent, [is-dismissed], ytm-notification-multi-action-renderer')) {
+        dismissals.delete(card);
+        return false;
       }
-      const next = new Set();
-      for (const card of document.querySelectorAll(cards)) {
-        if (card.parentElement.closest(cards)) continue;
-        const info = readCard(card);
-        const hide = whyHidden(settings, info);
-        card.toggleAttribute(filtered, hide);
-        if (hide) next.add(card);
-        for (const label of info.viewLabels) label.toggleAttribute('data-sobrio-yt-views', settings.separateViews);
-        addChannelControl(card, info.channel);
+      if (!dismissals.has(card)) {
+        dismissals.set(card, Date.now());
+        setTimeout(() => changed([{ target: card }]), 5050);
       }
-      filteredCards = next;
+      return Date.now() - dismissals.get(card) >= 5000;
     }
 
-    function clickOnce(selector, key) {
-      const button = document.querySelector(selector);
-      if (!button || attempted.get(button) === key) return;
-      attempted.set(button, key);
-      button.click();
-    }
-
-    // The size button exists before the player listens to it: retry a few times per video, and
-    // stop once theater mode is on, so leaving it by hand is respected.
-    let theaterVideo;
-    let theaterTries = 0;
-    let theaterNext = 0;
-    function enterTheater() {
-      const watch = document.querySelector('ytd-watch-flexy');
-      if (!watch || watch.hasAttribute('fullscreen')) return;
-      if (theaterVideo !== location.search) {
-        theaterVideo = location.search;
-        theaterTries = 0;
+    function mark(card) {
+      // One in another, as in Home: the outer one is the card.
+      if (!card.isConnected || card.parentElement?.closest(CARDS)) return;
+      if (reads()) {
+        const hide = whyHidden(settings, read(card));
+        if (card.hasAttribute(FILTERED) !== hide) card.toggleAttribute(FILTERED, hide);
       }
-      if (watch.hasAttribute('theater')) theaterTries = Infinity;
-      if (theaterTries >= 6 || Date.now() < theaterNext) return;
-      const button = watch.querySelector('.ytp-size-button');
-      if (!button) return;
-      theaterTries++;
-      theaterNext = Date.now() + 500;
-      button.click();
-      setTimeout(schedule, 600);
-    }
-
-    function toggleCheckbox(item, key) {
-      if (item.getAttribute('aria-checked') !== 'true' || attempted.get(item) === key) return;
-      attempted.set(item, key);
-      item.click();
-    }
-
-    function playerCheckboxes() {
-      const menu = document.querySelector('#movie_player .ytp-settings-menu, .html5-video-player .ytp-settings-menu');
-      if (!menu) return;
-      for (const item of menu.querySelectorAll('[role="menuitemcheckbox"], [aria-checked]')) {
-        const label = item.querySelector('.ytp-menuitem-label')?.textContent ?? item.textContent;
-        const name = item.getAttribute('data-name');
-        if (settings.ambientOff && (name === 'ambient-mode' || ambientNames.test(label))) toggleCheckbox(item, 'ambient');
-        if (settings.stableVolumeOff && (name === 'stable-volume' || volumeNames.test(label))) toggleCheckbox(item, 'volume');
+      if (readsChapters()) {
+        const chapters = card.querySelector('ytd-expandable-metadata-renderer');
+        chapters?.toggleAttribute(AUTO, AUTOMATIC.test(chapters.querySelector('#expanded-title')?.textContent ?? ''));
       }
     }
 
-    function inspectPlayerMenu() {
-      if (!settings.ambientOff && !settings.stableVolumeOff) return;
-      playerCheckboxes();
-      const button = document.querySelector('#movie_player .ytp-settings-button');
-      const key = location.search;
-      if (!button?.checkVisibility() || button.getAttribute('aria-expanded') === 'true' || key === inspectedMenu) return;
-      inspectedMenu = key;
-      root.setAttribute('data-sobrio-yt-reading-menu', '');
-      button.click();
-      requestAnimationFrame(() => {
-        try {
-          if (location.search === key && button.isConnected) {
-            playerCheckboxes();
-            if (button.getAttribute('aria-expanded') === 'true') button.click();
+    // The browser tells all that YouTube did in one go before it paints it, so a video that has to go
+    // is never seen. What needs the page laid out waits for the frame.
+    function changed(records) {
+      const cards = new Set();
+      for (const { target, addedNodes } of records) {
+        const card = (target.nodeType === 1 ? target : target.parentElement)?.closest(CARDS);
+        if (card) cards.add(card.parentElement?.closest(CARDS) ?? card);
+        else {
+          for (const node of addedNodes) {
+            if (node.nodeType !== 1) continue;
+            if (node.matches(CARDS)) cards.add(node);
+            else for (const inner of node.querySelectorAll(CARDS)) cards.add(inner);
           }
-        } finally {
-          root.removeAttribute('data-sobrio-yt-reading-menu');
+        }
+      }
+      cards.forEach(mark);
+      settle();
+    }
+
+    function settle() {
+      if (!frame && (settings.limitFeeds || stillsObserver)) {
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          limitFeed();
+          if (stillsObserver) markStills();
+        });
+      }
+    }
+
+    // The first videos of Home and Subscriptions: after the last one nothing shows, not even what
+    // asks YouTube for more.
+    function limitFeed() {
+      const feed = settings.limitFeeds && lists.find((list) => list.matches(FEED));
+      if (!feed) return;
+      const last = feed.querySelector(`:scope > [${LAST}]`);
+      const count = () => {
+        let left = FEED_LIMIT;
+        for (const card of feed.children) {
+          if (!card.matches(FEED_ITEMS) || !card.querySelector('a[href^="/watch?"]') || !card.checkVisibility()) continue;
+          if (!--left) return card;
+        }
+        return null;
+      };
+      if (last && count() === last) return;
+      last?.removeAttribute(LAST);
+      count()?.setAttribute(LAST, '');
+    }
+
+    function watchLists() {
+      const next = watches() ? [...document.querySelectorAll(LISTS)] : [];
+      if (next.length !== lists.length || next.some((list, i) => list !== lists[i])) {
+        observer?.disconnect();
+        lists = next;
+        if (lists.length) {
+          observer ??= new MutationObserver(changed);
+          // YouTube also puts another video in a card it already has: its link, its texts and the label
+          // of its badge say so.
+          for (const list of lists) observer.observe(list, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['href', 'aria-label'] });
+        }
+      }
+      for (const list of lists) list.querySelectorAll(CARDS).forEach(mark);
+      settle();
+      return lists.length > 0;
+    }
+
+    // The suggestions over the video say little of what they are, but they are the ones beside it.
+    let stillsObserver = null;
+    function watchStills() {
+      stillsObserver?.disconnect();
+      stillsObserver = null;
+      if (location.pathname !== '/watch' || !(reads() || sobrio.youtubeUI.filters(settings))) return;
+      when(() => $(STILLS), () => {
+        stillsObserver = new MutationObserver(markStills);
+        for (const wall of document.querySelectorAll(STILLS)) {
+          stillsObserver.observe(wall, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+        }
+        markStills();
+      });
+    }
+
+    function markStills() {
+      const filters = [`[${FILTERED}]`, sobrio.youtubeUI.filters(settings)].filter(Boolean).join(', ');
+      for (const still of document.querySelectorAll('.ytp-suggestion-set[href]')) {
+        const video = /[?&]v=([\w-]{11})/.exec(still.getAttribute('href'))?.[1];
+        const card = video && $(`#related .content-id-${CSS.escape(video)}`)?.closest(CARDS);
+        const hide = Boolean(card?.matches(filters));
+        if (still.hasAttribute(FILTERED) !== hide) still.toggleAttribute(FILTERED, hide);
+      }
+    }
+
+    // The chip of Shorts, which only its text tells from the rest.
+    function markChips() {
+      if (!settings.hideShorts || location.pathname !== '/results') return;
+      when(() => $('ytd-search:not([hidden]) yt-chip-cloud-chip-renderer'), () => {
+        for (const chip of document.querySelectorAll('ytd-search yt-chip-cloud-chip-renderer')) {
+          chip.toggleAttribute('data-sobrio-yt-shorts', sobrio.youtubeUI.SHORTS.includes(chip.textContent.trim()));
         }
       });
     }
 
-    function updatePlayer() {
-      if (location.pathname === '/watch') {
-        if (settings.stopNext) clickOnce('.ytp-autonav-toggle-button[aria-checked="true"]', 'autoplay');
-        if (settings.theater) enterTheater();
-        inspectPlayerMenu();
+    // "Hide channel", or the way back, among the options YouTube opens for a video.
+    const MENU_CARDS = `${CARDS}, ytd-watch-metadata`;
+    const DOTS = '.ytLockupMetadataViewModelMenuButton, ytd-menu-renderer > :is(#button, #button-shape), ytm-bottom-sheet-renderer, .media-item-menu';
+    const MENUS = `ytd-popup-container tp-yt-iron-dropdown :is(tp-yt-paper-listbox#items, yt-list-view-model),
+      bottom-sheet-container :is(.bottom-sheet-media-menu-item, yt-list-view-model)`;
+    let option = null;
+
+    function onMenu(event) {
+      if (!event.isTrusted) return;
+      const path = event.composedPath();
+      if (option && path.includes(option.node)) {
+        if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        void sobrio.send({ sobrio: 'youtube-channels', path: option.path, hide: option.hide }).catch(() => {});
+        closeMenu();
+        return;
       }
-      if (settings.continuePlayback) clickOnce('ytd-confirm-dialog-renderer[data-confirm-type="playback-inactivity"] #confirm-button button, .ytp-player-inactivity-overlay button', 'continue');
-      if (settings.pauseChannelTrailer && savedView === 'channel') {
-        const video = document.querySelector('ytd-channel-video-player-renderer video, ytd-channel-featured-content-renderer video');
-        if (video && !video.paused && attempted.get(video) !== video.currentSrc) {
-          attempted.set(video, video.currentSrc);
-          video.pause();
-        }
+      if (event.type !== 'click') return;
+      option?.node.remove();
+      option = null;
+      const dots = path.find((node) => node.matches?.(DOTS));
+      const card = dots?.closest(MENU_CARDS);
+      const channel = card && channelsOf(card.parentElement?.closest(CARDS) ?? card)[0];
+      if (!channel) return;
+      when(() => [...document.querySelectorAll(MENUS)].find((menu) => menu.childElementCount && menu.checkVisibility()), (menu) => {
+        const hide = !settings.hiddenChannels.includes(channel);
+        const node = document.createElement('div');
+        node.setAttribute('data-sobrio-yt-option', '');
+        node.setAttribute('role', 'menuitem');
+        node.tabIndex = 0;
+        node.append(drawing(hide ? 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M6.5 6.5l11 11' : 'M5 12.5l4.5 4.5L19 7.5'), t(hide ? 'youtubeHideChannel' : 'youtubeShowChannel'));
+        option = { node, path: channel, hide };
+        // The color of the words beside it: YouTube changes the names of its own.
+        const words = menu.querySelector('yt-formatted-string, .ytListItemViewModelTitle, .menu-item-button');
+        if (words) node.style.color = getComputedStyle(words).color;
+        menu.append(node);
+        // It was measured without this one.
+        menu.closest('tp-yt-iron-dropdown')?.dispatchEvent(new CustomEvent('iron-resize', { bubbles: true }));
+      }, 12);
+    }
+
+    function closeMenu() {
+      const menu = option?.node.closest('tp-yt-iron-dropdown');
+      option?.node.remove();
+      option = null;
+      menu?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true, cancelable: true }));
+      $('bottom-sheet-container:not([hidden]) .close-button')?.click();
+    }
+
+    function drawing(path) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden', 'true');
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      line.setAttribute('d', path);
+      svg.append(line);
+      return svg;
+    }
+
+    // YouTube remembers the switches of autoplay and theater for the videos to come. That an option
+    // pressed one is kept too, to press it back once the option is off: at once, or in the next video.
+    function pressed(name, value) {
+      try {
+        if (value === undefined) return localStorage.getItem(name) !== null;
+        if (value) localStorage.setItem(name, 'on');
+        else localStorage.removeItem(name);
+      } catch {} // the browser keeps nothing for the site
+      return false;
+    }
+
+    // The size button is there before the player listens to it: a few presses for each video, until
+    // it obeys. Leaving theater by hand is respected.
+    const SIZE = 'ytd-watch-flexy:not([hidden]) #movie_player .ytp-size-button';
+    const IN_THEATER = 'sobrio-theater';
+    const wantsTheater = () => settings.alwaysTheater || settings.theater;
+    function setTheater(on, tries = 6, of = visit) {
+      const watch = $('ytd-watch-flexy:not([hidden])');
+      if (of !== visit || !watch || watch.matches('[fullscreen]') || !tries) return;
+      if (watch.matches('[theater]') === on) {
+        if (!on) pressed(IN_THEATER, false);
+        return;
       }
-      if (settings.collapseSidebar) {
-        const watch = document.querySelector('ytd-watch-flexy, ytd-watch-grid');
-        const related = watch?.querySelector('#related');
-        const other = watch?.querySelectorAll('#secondary :is(ytd-playlist-panel-renderer, ytd-engagement-panel-section-list-renderer, ytd-live-chat-frame)');
-        if (watch && !watch.hasAttribute('data-sobrio-yt-empty-sidebar')) {
-          const visible = [...(other ?? []), ...(related?.children ?? [])].some((node) => node.checkVisibility());
-          watch.toggleAttribute('data-sobrio-yt-empty-sidebar', !visible);
-        }
+      if (on) pressed(IN_THEATER, true);
+      $(SIZE)?.click();
+      setTimeout(setTheater, 500, on, tries - 1, of);
+    }
+
+    // The stylesheet cannot ask the page whether the video in it is in theater without looking for it
+    // again at each change, and styling the page again with it.
+    const THEATER = 'data-sobrio-yt-theater';
+    let stage = null;
+    function watchTheater() {
+      if (!settings.theater && !settings.theaterHeader) {
+        stage?.disconnect();
+        stage = null;
+        root.removeAttribute(THEATER);
+      } else if (!stage && location.pathname === '/watch') {
+        when(() => $('ytd-watch-flexy'), (watch) => {
+          const mark = () => root.toggleAttribute(THEATER, watch.matches('[theater]:not([fullscreen], [hidden])'));
+          stage = new MutationObserver(mark);
+          stage.observe(watch, { attributes: true, attributeFilter: ['theater', 'fullscreen', 'hidden'] });
+          mark();
+        });
       }
     }
 
-    function restoreSubscriptions() {
-      if (!settings.prioritizeSubscriptions) return;
-      const guide = document.querySelector('ytd-guide-renderer #sections, yt-navigation-menu-view-model');
-      if (!guide) return;
-      const link = guide.querySelector('a[href="/feed/subscriptions"]');
-      if (link) {
-        link.closest('ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer')?.setAttribute('data-sobrio-yt-subscription-link', '');
-      } else {
-        const anchor = document.createElement('a');
-        anchor.href = '/feed/subscriptions';
-        anchor.textContent = t('youtubePrioritizeSubscriptions');
-        anchor.setAttribute('data-sobrio-yt-added-link', '');
-        guide.prepend(anchor);
+    // YouTube shows its switch once it knows how it was left: before that it says on. The site for
+    // phones draws it the first time the controls of the player show.
+    const NO_AUTOPLAY = 'sobrio-autoplay';
+    let controls = null;
+    function setAutoplay(on) {
+      const press = (button) => {
+        const is = button.matches('[aria-pressed="true"], :has([aria-checked="true"])');
+        if (is !== on) button.click();
+        if (is || on) pressed(NO_AUTOPLAY, !on);
+      };
+      if (phone) {
+        when(() => $('ytm-custom-control'), (player) => {
+          const look = () => {
+            const button = player.querySelector('.ytwAutonavToggleButtonHost, .ytm-autonav-toggle-button-container');
+            if (!button) return;
+            controls.disconnect();
+            press(button);
+          };
+          controls = new MutationObserver(look);
+          controls.observe(player, { childList: true, subtree: true });
+          look();
+        });
+        return;
       }
+      when(() => {
+        const button = $('#movie_player .ytp-autonav-toggle');
+        return button && button.style.display !== 'none' && button;
+      }, press);
+    }
+
+    let opened = null; // the video whose description is open
+    let unfolded = false; // by us
+    function openDescription() {
+      const video = new URLSearchParams(location.search).get('v');
+      if (video === opened) return;
+      when(() => {
+        if ($(WATCH)?.getAttribute('video-id') !== video) return null;
+        const text = $(DESCRIPTION);
+        return text?.hasAttribute('is-expanded') ? text : [...text?.querySelectorAll('#expand') ?? []].find((button) => button.checkVisibility());
+      }, (button) => {
+        opened = video;
+        unfolded = button.id === 'expand';
+        if (unfolded) button.click();
+      });
+    }
+    function foldDescription() {
+      if (unfolded) $(`${DESCRIPTION}[is-expanded] > #collapse`)?.click();
+      opened = null;
+      unfolded = false;
+    }
+
+    // Hidden without leaving its place, it keeps saying when there is something in it again.
+    let sidebar = null;
+    function watchSidebar() {
+      sidebar?.disconnect();
+      sidebar = null;
+      for (const watch of document.querySelectorAll('[data-sobrio-yt-empty-sidebar]')) watch.removeAttribute('data-sobrio-yt-empty-sidebar');
+      if (!settings.collapseSidebar || location.pathname !== '/watch') return;
+      when(() => $(`:is(${WATCH}) #secondary-inner`), (inner) => {
+        sidebar = new ResizeObserver(([{ contentRect }]) => {
+          inner.closest('ytd-watch-flexy, ytd-watch-grid').toggleAttribute('data-sobrio-yt-empty-sidebar', contentRect.height < 1);
+        });
+        sidebar.observe(inner);
+      });
+    }
+
+    let mini = null;
+    function addMini() {
+      if (!settings.restoreMini) {
+        mini?.remove();
+        mini = null;
+        return;
+      }
+      if (location.pathname !== '/watch' || mini?.isConnected) return;
+      when(() => $('#movie_player .ytp-right-controls .ytp-size-button'), (size) => {
+        mini = document.createElement('button');
+        mini.className = 'ytp-button';
+        mini.setAttribute('data-sobrio-yt-mini', '');
+        mini.setAttribute('aria-label', t('youtubeMiniplayer'));
+        mini.title = t('youtubeMiniplayer');
+        mini.append(drawing('M3 5h18v14H3zM12 12h6v4h-6z'));
+        // YouTube's own shortcut for it.
+        mini.addEventListener('click', (event) => {
+          if (event.isTrusted) $('#movie_player').dispatchEvent(new KeyboardEvent('keydown', { key: 'i', code: 'KeyI', keyCode: 73, bubbles: true, cancelable: true }));
+        });
+        size.before(mini);
+      });
     }
 
     function download(blob, filename) {
@@ -271,31 +466,42 @@
     }
 
     async function snapshot() {
-      const video = document.querySelector(`${player.split(', ').join(' video, ')} video`);
+      const video = $('#movie_player video');
       if (!video?.videoWidth) return false;
       const canvas = document.createElement('canvas');
       canvas.width = video.videoWidth;
       canvas.height = video.videoHeight;
       canvas.getContext('2d').drawImage(video, 0, 0);
-      const image = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      const jpeg = settings.snapshotFormat;
+      const image = await new Promise((resolve) => canvas.toBlob(resolve, jpeg ? 'image/jpeg' : 'image/png', jpeg / 100));
       if (!image) return false;
-      download(image, 'youtube-frame.png');
+      download(image, jpeg ? 'youtube-frame.jpg' : 'youtube-frame.png');
       return true;
     }
 
-    const transcriptRows = 'ytd-transcript-segment-renderer, yt-transcript-segment-view-model, ytm-transcript-segment-renderer';
+    // From YouTube's own panel, which this opens, and closes again if it was closed.
+    const LINES = 'transcript-segment-view-model, ytd-transcript-segment-renderer';
     async function transcript() {
-      if (!document.querySelector(transcriptRows)) {
-        const button = document.querySelector('ytd-video-description-transcript-section-renderer button, ytd-watch-metadata button[aria-label="Show transcript" i]');
+      const shown = () => [...document.querySelectorAll(LINES)].filter((line) => line.checkVisibility());
+      let lines = shown();
+      const opens = !lines.length;
+      if (opens) {
+        const button = $('ytd-watch-metadata ytd-video-description-transcript-section-renderer button');
         if (!button) return false;
         button.click();
-        for (let tries = 0; tries < 20 && !document.querySelector(transcriptRows); tries++) {
+        for (let tries = 0; tries < 40 && !lines.length; tries++) {
           await new Promise((resolve) => setTimeout(resolve, 150));
+          lines = shown();
         }
       }
-      const lines = [...document.querySelectorAll(transcriptRows)].map((row) => row.innerText.trim().replace(/\s+/g, ' ')).filter(Boolean);
       if (!lines.length) return false;
-      download(new Blob([lines.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }), 'youtube-transcript.txt');
+      const text = lines.map((line) => {
+        const time = line.querySelector('.ytwTranscriptSegmentViewModelTimestamp, .segment-timestamp')?.textContent.trim() ?? '';
+        const words = line.querySelector('.ytAttributedStringHost, .segment-text')?.textContent ?? '';
+        return `${time} ${words}`.replace(/\s+/g, ' ').trim();
+      });
+      if (opens) lines[0].closest('ytd-engagement-panel-section-list-renderer')?.querySelector('#visibility-button button')?.click();
+      download(new Blob([text.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }), 'youtube-transcript.txt');
       return true;
     }
 
@@ -313,130 +519,140 @@
       return button;
     }
 
+    let bar = null;
     function showTools() {
-      if (savedView !== 'watch' || !(settings.snapshot || settings.transcript)) {
-        actionBar?.remove();
-        return;
-      }
-      const metadata = document.querySelector('ytd-watch-metadata, ytm-watch #above-the-fold');
-      if (!metadata || actionBar?.parentElement === metadata) return;
-      actionBar?.remove();
-      actionBar = document.createElement('div');
-      actionBar.setAttribute('data-sobrio-yt-tools', '');
-      const status = document.createElement('span');
-      status.setAttribute('role', 'status');
-      if (settings.snapshot) actionBar.append(toolsButton('youtubeSaveFrame', snapshot, status));
-      if (settings.transcript) actionBar.append(toolsButton('youtubeSaveTranscript', transcript, status));
-      actionBar.append(status);
-      metadata.append(actionBar);
+      bar?.remove();
+      bar = null;
+      if (location.pathname !== '/watch' || !(settings.snapshot || settings.transcript)) return;
+      when(() => $(`:is(${WATCH}) ytd-watch-metadata > #above-the-fold`), (details) => {
+        const status = document.createElement('span');
+        status.setAttribute('role', 'status');
+        bar = document.createElement('div');
+        bar.setAttribute('data-sobrio-yt-tools', '');
+        if (settings.snapshot) bar.append(toolsButton('youtubeSaveFrame', snapshot, status));
+        if (settings.transcript) bar.append(toolsButton('youtubeSaveTranscript', transcript, status));
+        bar.append(status);
+        details.after(bar);
+      });
     }
 
-    function update() {
-      frame = 0;
-      if (!toolsActive) return;
-      updateCards();
-      updatePlayer();
-      restoreSubscriptions();
-      showTools();
-    }
-
-    function schedule() {
-      if (!frame) frame = requestAnimationFrame(update);
-    }
-
-    function observe() {
-      const next = enabled() ? document.querySelector('ytd-app, ytm-app') ?? root : null;
-      if (next !== observed) {
-        observer?.disconnect();
-        observed = next;
-        if (next) {
-          observer ??= new MutationObserver(schedule);
-          observer.observe(next, { subtree: true, childList: true,
-            attributes: true, attributeFilter: ['href', 'aria-checked', 'aria-valuenow', 'hidden', 'video-id', 'is-dismissed', 'dismissed'] });
-        }
-      }
-      toolsActive = Boolean(next);
-      if (next) schedule();
-    }
-
-    function updateTheme() {
-      const chosen = settings.nativeTheme;
-      if (chosen === 'auto') {
-        if (themeApplied) root.toggleAttribute('dark', nativeDark);
-        themeApplied = false;
-        return;
-      }
-      if (!themeApplied) nativeDark = root.hasAttribute('dark');
-      themeApplied = true;
-      root.toggleAttribute('dark', chosen === 'dark');
-    }
+    const typing = (event) => event.composedPath().some((node) => node.matches?.(EDITABLE));
 
     function onKey(event) {
-      if (!settings.noNumberSeek || !event.isTrusted || !/^[0-9]$/.test(event.key) || event.ctrlKey || event.altKey || event.metaKey ||
-          event.composedPath().some((node) => node.matches?.('input, textarea, select, [contenteditable="true"], sobrio-switcher')) ||
-          !document.querySelector(player)) return;
-      event.stopImmediatePropagation();
+      if (!event.isTrusted || event.ctrlKey || event.altKey || event.metaKey || typing(event)) return;
+      const number = settings.noNumberSeek && /^\d$/.test(event.key) && location.pathname !== '/';
+      const next = settings.shortsNoScroll && location.pathname.startsWith('/shorts/') &&
+        ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown'].includes(event.key) && !event.target.closest?.('[role="slider"], [role="menu"], [role="listbox"]');
+      if (number || next) event.stopImmediatePropagation();
+      // They still scroll its comments.
+      if (next && !event.target.closest?.('ytd-engagement-panel-section-list-renderer')) event.preventDefault();
     }
 
-    function onCorner(event) {
-      if (!settings.cornerFullscreen || !event.isTrusted || event.button !== 0 || event.defaultPrevented) return;
-      const video = event.target.closest?.('#movie_player video');
-      if (!video) return;
-      const rect = video.getBoundingClientRect();
-      if (event.clientX < rect.right - 35 || event.clientY < rect.bottom - 35) return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      document.querySelector('#movie_player .ytp-fullscreen-button')?.click();
+    // A Short plays again by itself just after its end, or gives way to the next one if YouTube is
+    // set to go on alone: it stops just before, and Play starts it over. The browser tells the time
+    // four times a second, so the faster it plays, the more of its end one of them can skip.
+    const ofShorts = (event) => location.pathname.startsWith('/shorts/') && event.target.matches?.('#shorts-player video, shorts-page video');
+    const ending = (video) => video.duration - video.currentTime < 0.35 * Math.max(1, video.playbackRate);
+    function onShort(event) {
+      if (!ofShorts(event)) return;
+      const video = event.target;
+      const stops = video.loop ? settings.shortsNoLoop : settings.shortsNoScroll;
+      if (event.type === 'timeupdate' && stops && !video.paused && video.duration > 1 && ending(video)) video.pause();
+      if (event.type === 'play' && ending(video)) video.currentTime = 0;
     }
 
-    function onEnded(event) {
-      if (!settings.shortsNoLoop || !location.pathname.startsWith('/shorts/') || !event.target.matches?.('video')) return;
-      event.stopImmediatePropagation();
+    // On phones the next one comes with a swipe that YouTube follows by itself. The bar that seeks is
+    // also dragged.
+    function onSwipe(event) {
+      const inside = (selector) => event.target.closest?.(selector);
+      if (inside('shorts-carousel #carousel-scrollable-wrapper') && !inside('yt-mweb-shorts-player-controls')) event.stopImmediatePropagation();
     }
 
-    function onPlay(event) {
-      if (settings.shortsNoLoop && location.pathname.startsWith('/shorts/') && event.target.matches?.('video')) {
-        event.target.loop = false;
-      }
-      if (settings.pauseChannelTrailer) schedule();
+    // The trailer a channel opens with, until the person presses something in it.
+    let trailerFreed = null;
+    const TRAILER = 'ytd-channel-video-player-renderer';
+    function onTrailer(event) {
+      const trailer = event.target.closest?.(TRAILER);
+      if (!trailer) return;
+      if (event.type !== 'play') trailerFreed = event.isTrusted ? location.pathname : trailerFreed;
+      else if (trailerFreed !== location.pathname) event.target.pause();
     }
 
-    function route() {
+    // YouTube has the preview of the last video it played ready to go on.
+    const PREVIEWS = 'ytd-video-preview video, ytm-video-preview video';
+    function onPreview({ target }) {
+      if (target.matches?.(PREVIEWS)) target.pause();
+    }
+
+    // What each option hears, only while it is on.
+    const LISTENERS = [
+      [() => settings.hideChannels, { click: onMenu, keydown: onMenu }],
+      [() => settings.noNumberSeek || settings.shortsNoScroll, { keydown: onKey }],
+      [() => settings.shortsNoLoop || settings.shortsNoScroll, { timeupdate: onShort, play: onShort }],
+      [() => phone && settings.shortsNoScroll, { touchmove: onSwipe }],
+      [() => settings.pauseChannelTrailer, { play: onTrailer, pointerdown: onTrailer, keydown: onTrailer }],
+      [() => settings.pausePreviews, { play: onPreview }],
+    ];
+
+    // What the stylesheet has no other way to know, or no cheap one: the tab of a channel for its
+    // members, where hideMembers leaves everything, a playlist in the site for phones, where Next
+    // stays, and a feed whose chips are hidden.
+    function markPage() {
       const path = location.pathname;
-      document.querySelector('ytd-watch-flexy, ytd-watch-grid')?.removeAttribute('data-sobrio-yt-empty-sidebar');
-      savedView = path === '/' ? 'home' : path === '/feed/subscriptions' ? 'subscriptions' :
-        path === '/watch' ? 'watch' : channelPath(location.href) ? 'channel' : '';
-      if (savedView) root.setAttribute('data-sobrio-yt-view', savedView);
-      else root.removeAttribute('data-sobrio-yt-view');
-      updateTheme();
-      observe();
-      if (settings.shortsNoLoop) for (const video of document.querySelectorAll('ytd-shorts video, ytm-reel-watch-sequence-renderer video')) video.loop = false;
+      root.toggleAttribute('data-sobrio-yt-membership', settings.hideMembers && /\/membership\/?$/.test(path));
+      root.toggleAttribute('data-sobrio-yt-list', settings.hideNext && new URLSearchParams(location.search).has('list'));
+      root.toggleAttribute('data-sobrio-yt-chipless', (settings.hideCategories && path === '/') || (settings.tidyGuide && path === '/feed/subscriptions'));
+    }
+
+    // Every page YouTube shows.
+    function route() {
+      visit++;
+      markPage();
+      lists = [];
+      observer?.disconnect();
+      controls?.disconnect();
+      if (watches() && LISTED.includes(location.pathname)) when(watchLists, () => {});
+      watchStills();
+      watchSidebar();
+      watchTheater();
+      markChips();
+      addMini();
+      showTools();
+      if (location.pathname !== '/watch') return;
+      if (settings.stopNext || pressed(NO_AUTOPLAY)) setAutoplay(!settings.stopNext);
+      if (settings.expandDescription) openDescription();
+      if (wantsTheater() || pressed(IN_THEATER)) when(() => $(SIZE), () => setTheater(wantsTheater()));
     }
 
     function apply(next) {
-      if (settings?.snapshot !== next.snapshot || settings?.transcript !== next.transcript) actionBar?.remove();
-      if (settings?.stableVolumeOff !== next.stableVolumeOff || settings?.ambientOff !== next.ambientOff) inspectedMenu = null;
+      const before = settings;
       settings = next;
-      window[next.noNumberSeek ? 'addEventListener' : 'removeEventListener']('keydown', onKey, true);
-      window[next.cornerFullscreen ? 'addEventListener' : 'removeEventListener']('click', onCorner, true);
-      window[next.shortsNoLoop ? 'addEventListener' : 'removeEventListener']('ended', onEnded, true);
-      window[next.shortsNoLoop || next.pauseChannelTrailer ? 'addEventListener' : 'removeEventListener']('play', onPlay, true);
-      if (!next.hideChannels) document.querySelectorAll(`[${channelButton}]`).forEach((button) => button.remove());
-      if (!next.prioritizeSubscriptions) document.querySelectorAll('[data-sobrio-yt-added-link], [data-sobrio-yt-subscription-link]').forEach((node) => {
-        if (node.hasAttribute('data-sobrio-yt-added-link')) node.remove();
-        else node.removeAttribute('data-sobrio-yt-subscription-link');
-      });
-      route();
-      if (!toolsActive) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-        updateCards();
-        showTools();
+      badges = sobrio.youtubeUI.badges(settings);
+      for (const [wanted, listeners] of LISTENERS) {
+        const method = wanted() ? 'addEventListener' : 'removeEventListener';
+        for (const [name, listener] of Object.entries(listeners)) window[method](name, listener, true);
       }
+      if (settings.pausePreviews && !before?.pausePreviews) for (const video of document.querySelectorAll(PREVIEWS)) video.pause();
+      if (before) {
+        // What an option left in the page goes with it; what is still on comes back at once.
+        if (!reads()) for (const card of document.querySelectorAll(`[${FILTERED}]`)) card.removeAttribute(FILTERED);
+        if (!settings.limitFeeds) $(`[${LAST}]`)?.removeAttribute(LAST);
+        if (!settings.hideAiChapters) for (const chapters of document.querySelectorAll(`[${AUTO}]`)) chapters.removeAttribute(AUTO);
+        if (!settings.hideShorts) for (const chip of document.querySelectorAll('[data-sobrio-yt-shorts]')) chip.removeAttribute('data-sobrio-yt-shorts');
+        if (!settings.hideChannels) {
+          option?.node.remove();
+          option = null;
+        }
+        if (!settings.expandDescription) foldDescription();
+      }
+      // YouTube fits the page to the window when this one changes, and the video to its box: twice, as
+      // it fits the video before the page has settled.
+      if ($('#movie_player')) for (const wait of [0, 400]) setTimeout(() => window.dispatchEvent(new Event('resize')), wait);
+      route();
     }
 
     return { apply, route };
   }
 
-  globalThis.sobrio.youtubeTools = { mount, channelPath };
+  globalThis.sobrio.youtubeTools = { mount };
 })();

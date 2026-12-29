@@ -68,12 +68,13 @@ Motorul dinamic al Dark Reader face fiecare site negru (`#000`), culoare cu culo
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | motorul următor / anterior |
 | <kbd>Esc</kbd> | închide |
 
-Patru comenzi, scrise în switcher. Funcționează și din butonul din bara de instrumente, pe site-ul filei active, iar cuvintele lor pot fi schimbate în Setări › Switcher:
+Cinci comenzi, scrise în switcher. Funcționează și din butonul din bara de instrumente, pe site-ul filei active, iar cuvintele lor pot fi schimbate în Setări › Switcher:
 
 | Comandă | |
 |---|---|
 | `pz` | modul întunecat pornit sau oprit pentru site-ul curent |
 | `px` | foaia de stiluri pornită sau oprită pentru site-ul curent |
+| `pe` | exclude site-ul curent: se încarcă de parcă sobrio nu ar fi acolo, până când scrii din nou `pe` |
 | `pd` | modul întunecat și foaia de stiluri oprite peste tot timp de 3 minute, apoi revin singure; un număr scris imediat după el stabilește minutele (`pd15`, de la 1 la 999), iar `pd` în timpul unei pauze o încheie |
 | `settings` | setările (`options` merge și el) |
 
@@ -87,9 +88,19 @@ Browserele păstrează focusul în bara de adrese pe o filă nouă, iar nicio ex
 
 ### Un YouTube mai liniștit
 
-În Setări › YouTube poți ascunde Shorts, deschide Shorts partajate în playerul obișnuit, afișa titlurile complete ale videoclipurilor și face ca logo-ul să deschidă Abonamente. Comutatoare separate ascund produsele și cumpărăturile, videoclipurile asociate, ecranele de final și cardurile, sugestiile suplimentare din căutare, comentariile și chatul, și previzualizările video din pagină. Cu Ascunde fluxul Acasă activat, deschiderea YouTube ajunge la Abonamente. Butonul Acasă tot deschide fluxul complet. Cu Ascunde Shorts activat, fluxul de Shorts deschide Abonamente. Activează și opțiunea playerului obișnuit ca să vezi un Short individual dintr-un link direct. Poți limita Acasă și Abonamente la 16 videoclipuri vizibile, într-o grilă de patru coloane pe ecrane late, și să cureți bara laterală și fluxul de abonamente. Descrierile se extind când deschizi un videoclip. Când comentariile sunt ascunse, scrie `yt$comments` în switcher ca să le vezi timp de cinci minute, folosind titlul marcajului tău de YouTube în locul lui `yt`. Chatul live și reluările rămân ascunse. Toate comenzile YouTube sunt dezactivate implicit și se aplică și în timpul unei treceri temporare pe site, când sunt activate.
+Setări › YouTube are zece grupuri de opțiuni, iar toate sunt dezactivate la început: până nu pornești una, YouTube rămâne cum este.
 
-Fila YouTube oferă și filtre pentru videoclipurile vizionate, canale și tipuri de videoclipuri, aspecte de grilă și listă, comenzi native pentru temă și player, modul teatru care centrează videoclipul pe negru cu doar bara de căutare deasupra, sunetul original, ajustări pentru canale și Shorts, și unelte ca să salvezi un cadru video sau transcrierea. YouTube oferă comenzi de player și metadate diferite pe dispozitive, limbi și variante de cont. Opțiunile folosesc comenzile și etichetele disponibile pe pagina curentă. Ca să restaurezi un canal, scoate-i calea din lista canalelor ascunse din setări.
+Ascunde Shorts sau deschide-le în playerul obișnuit. Cu Ascunde Shorts pornit, fluxul de Shorts deschide Abonamente; activează și opțiunea playerului obișnuit ca să vezi un singur Short dintr-un link direct. Cu Ascunde fluxul Acasă pornit, deschiderea YouTube ajunge la Abonamente, iar butonul Acasă tot deschide fluxul complet. Logo-ul poate deschide și el Abonamente.
+
+Filtrele scot mixurile, playlisturile, filmele, videoclipurile viitoare, transmisiunile live sau înregistrările lor, videoclipurile doar pentru membri, cele dublate automat, cele cu puține vizualizări sau deja vizionate. Meniul fiecărui videoclip poate primi o intrare *Ascunde canalul*, iar lista din setări readuce un canal. Comutatoare separate ascund videoclipurile sponsorizate, ofertele Premium, produsele și cumpărăturile, videoclipurile asociate, cardurile de la final, sugestiile de la sfârșit, sugestiile suplimentare din căutare, comentariile, chatul live și previzualizările din pagină.
+
+Arată titlurile complete, vezi Acasă și Abonamente ca listă sau în coloanele pe care le vrei, limitează-le la 16 videoclipuri (patru coloane pe ecrane late), alege mărimea miniaturilor din căutare și curăță bara laterală.
+
+În player, alege calitatea videoclipului, audio original în loc de dublaj, redarea automată dezactivată, comenzile anterioare ale YouTube sau modul teatru care centrează videoclipul pe negru, cu doar bara de căutare deasupra, și adaugă butoane ca să salvezi un cadru sau transcrierea. Descrierile se pot deschide singure. Comenzile anterioare ale playerului și tema lui YouTube cer reîncărcarea paginii.
+
+Când comentariile sunt ascunse, scrie `yt$comments` în switcher ca să le vezi timp de cinci minute, folosind titlul marcajului tău de YouTube în locul lui `yt`. Chatul live și reluările lui au un comutator propriu. Ce activezi se aplică și în timpul unei treceri temporare pe un site blocat.
+
+YouTube servește pagini diferite în funcție de dispozitiv, limbă și cont, așa că o opțiune face ceva doar acolo unde YouTube arată ce schimbă.
 
 Mulțumiri pentru [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) și creatorului său, insin, care au inspirat aceste comenzi.
 
@@ -107,13 +118,13 @@ Fiecare video și audio se redă la viteza pe care o setezi sau la regula propri
 
 ![Setările, pe fila Stil: o listă de comutatoare lângă filele Stil, Mod întunecat, Excepții, Switcher, Comenzi rapide, Filă nouă, Media și Statistici.](docs/screens/settings.png)
 
-`settings` în switcher, sau preferințele extensiei din `about:addons` / `chrome://extensions`. Câte o filă pentru fiecare parte: Stil, Mod întunecat, Excepții, Switcher, Comenzi rapide, Filă nouă, Media și Statistici. Fiecare modificare se salvează singură și se aplică imediat în filele deschise.
+`settings` în switcher, sau preferințele extensiei din `about:addons` / `chrome://extensions`. Câte o filă pentru fiecare parte: Stil, Mod întunecat, Excepții, Switcher, Comenzi rapide, Filă nouă, Media, YouTube, Blocarea site-urilor și Statistici. Fiecare modificare se salvează singură și se aplică imediat în filele deschise.
 
 Jos, pe fiecare filă, o copie de rezervă salvează totul (setările, excepțiile, comenzile rapide și memoria switcher-ului) într-un fișier și îl restaurează în alt browser. Ghidul de bun venit, care se deschide o singură dată la instalare, este și el acolo.
 
-Adresele locale (`localhost`, `127.0.0.1`, `192.168.x`, numele `.local` și restul mașinii sau rețelei tale) sunt lăsate neatinse implicit, ca lucrurile tale să arate ca rămân; un comutator din capul filei Excepții schimbă asta.
+Adresele locale (`localhost`, `127.0.0.1`, `192.168.x`, numele `.local` și restul mașinii sau rețelei tale, pe orice port) sunt excluse implicit, ca lucrurile tale să arate așa cum sunt; un comutator din capul filei Excepții schimbă asta.
 
-Excepțiile se scriu ca `example.com` (doar acel site) sau `*.example.com` (site-ul și subdomeniile lui), separat pentru foaia de stiluri și pentru modul întunecat. O a treia listă păstrează animațiile și tranzițiile proprii ale unui site, în timp ce restul foii de stiluri sobrio se aplică; începe cu `chatgpt.com`, a cărui vedere se mișcă atunci când scrie dacă animațiile îi sunt tăiate.
+Excepțiile se scriu ca `example.com` (doar acel site) sau `*.example.com` (site-ul și subdomeniile lui). Prima listă, cea pe care o completează `pe`, exclude un site din tot ce face sobrio pe pagină: fără mod întunecat, fără foaie de stiluri, fără comenzi YouTube, fără viteză pentru media, fără comenzi rapide, fără linkuri magnet. Acolo continuă să funcționeze doar switcher-ul, când îl deschizi, și site-urile blocate. Lista începe cu `*.songsterr.com` și `*.vondiego.com`; scoate-le dacă vrei. Alte două liste lasă afară doar foaia de stiluri sau doar modul întunecat. Ultima păstrează animațiile și tranzițiile proprii ale unui site, în timp ce restul foii de stiluri se aplică; începe cu `chatgpt.com`, a cărui vedere se mișcă atunci când scrie dacă animațiile îi sunt tăiate.
 
 ### Temă din `userContent.css`
 

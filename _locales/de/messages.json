@@ -801,19 +801,16 @@
     "message": "Merchandise und Shopping ausblenden"
   },
   "youtubeHideHome": {
-    "message": "Startseiten Feed ausblenden"
+    "message": "Startseiten-Feed ausblenden"
   },
   "youtubeHideRelated": {
     "message": "Ähnliche Videos ausblenden"
-  },
-  "youtubeHideEndScreen": {
-    "message": "Abspann und Videokarten ausblenden"
   },
   "youtubeCleanSearch": {
     "message": "Zusätzliche Empfehlungen in der Suche ausblenden"
   },
   "youtubeHidePrompts": {
-    "message": "Kommentare, Hinweise und Chat ausblenden"
+    "message": "Hinweise und Umfragen ausblenden"
   },
   "youtubePausePreviews": {
     "message": "Inlinevorschauen ausblenden"
@@ -825,7 +822,7 @@
     "message": "Seitenleiste und Abos aufräumen"
   },
   "youtubePrioritizeSubscriptions": {
-    "message": "Abos im Hauptmenü wieder anzeigen"
+    "message": "«Mein YouTube» und Abos in der Seitenleiste immer geöffnet lassen"
   },
   "youtubeCleanFeeds": {
     "message": "Empfehlungen und Beiträge in Feeds ausblenden"
@@ -870,10 +867,10 @@
     "message": "Als uninteressant markierte Videos entfernen"
   },
   "youtubeHideChannels": {
-    "message": "Steuerelemente zum Ausblenden oder Wiederherstellen von Kanälen anzeigen"
+    "message": "Im Menü jedes Videos «Kanal ausblenden» hinzufügen"
   },
   "youtubeHiddenChannels": {
-    "message": "Verborgene Kanalpfade, einer pro Zeile"
+    "message": "Ausgeblendete Kanäle"
   },
   "youtubeListHome": {
     "message": "Listenansicht auf der Startseite verwenden"
@@ -889,9 +886,6 @@
   },
   "youtubeMobileGrid": {
     "message": "Rasteransicht für Abos und Suche auf Mobilgeräten verwenden"
-  },
-  "youtubeSmallSearch": {
-    "message": "Kleinere Vorschaubilder in der Suche verwenden"
   },
   "youtubeHidePlaceholders": {
     "message": "Leere Rasterplätze ausblenden"
@@ -921,7 +915,7 @@
     "message": "KI Zusammenfassungen ausblenden"
   },
   "youtubeHideAiChapters": {
-    "message": "Automatisch erstellte Kapitel ausblenden, wenn sie erkannt werden"
+    "message": "Automatisch erstellte Kapitel ausblenden"
   },
   "youtubeHideGifs": {
     "message": "Animierte Bilder in Kommentaren ausblenden"
@@ -981,7 +975,7 @@
     "message": "Einfarbigen Fortschrittsbalken verwenden"
   },
   "youtubeClassicControls": {
-    "message": "Kompakte Playersteuerung verwenden"
+    "message": "YouTubes bisherige Playersteuerung verwenden"
   },
   "youtubeFullscreenControls": {
     "message": "Zusätzliche Steuerelemente im Vollbild ausblenden"
@@ -997,9 +991,6 @@
   },
   "youtubeCompactPlay": {
     "message": "Kompakte Wiedergabeschaltfläche verwenden"
-  },
-  "youtubeControlsBackdrop": {
-    "message": "Hintergrund der Playersteuerung abdunkeln"
   },
   "youtubeFullscreenTitle": {
     "message": "Titel im Vollbild ausblenden"
@@ -1093,5 +1084,155 @@
   },
   "youtubeHideChannel": {
     "message": "Kanal ausblenden"
+  },
+  "youtubeGroupPromos": {
+    "message": "Werbung und Aktionen"
+  },
+  "youtubeGroupFilters": {
+    "message": "Videofilter"
+  },
+  "youtubeGroupShorts": {
+    "message": "Shorts"
+  },
+  "youtubeGroupPlayback": {
+    "message": "Wiedergabe"
+  },
+  "youtubeGroupChannels": {
+    "message": "Kanäle"
+  },
+  "youtubeHideSponsored": {
+    "message": "Gesponserte Videos und Banner ausblenden"
+  },
+  "youtubeHideSponsoredHint": {
+    "message": "Nicht die Werbung, die innerhalb eines Videos läuft."
+  },
+  "youtubeHidePremium": {
+    "message": "YouTube-Premium-Angebote ausblenden"
+  },
+  "youtubeHideMixesHint": {
+    "message": "Songs, die einen Mix starten, bleiben sichtbar und öffnen sich ohne ihn."
+  },
+  "youtubeNever": {
+    "message": "Nie"
+  },
+  "youtubeHiddenChannelsHelp": {
+    "message": "Ihre Videos erscheinen nicht auf der Startseite, in der Suche oder neben einem Video. Abos zeigt sie weiterhin."
+  },
+  "youtubeInvalidChannel": {
+    "message": "Schreibe den @Namen eines Kanals oder füge seine Adresse ein."
+  },
+  "youtubeListChannelHeaders": {
+    "message": "Den Kanal über jedem Video anzeigen"
+  },
+  "youtubeSearchSize": {
+    "message": "Größe der Vorschaubilder in der Suche"
+  },
+  "youtubeSizeMedium": {
+    "message": "Mittel"
+  },
+  "youtubeSizeSmall": {
+    "message": "Klein"
+  },
+  "youtubeSizeXsmall": {
+    "message": "Sehr klein"
+  },
+  "youtubeShortsNoScroll": {
+    "message": "Nicht zum nächsten Short weiterscrollen"
+  },
+  "youtubeVideoQuality": {
+    "message": "Videoqualität"
+  },
+  "youtubeQualityHighest": {
+    "message": "Höchste"
+  },
+  "youtubeReloadHint": {
+    "message": "Wird angewendet, sobald die Seite neu geladen ist."
+  },
+  "youtubeControlsBackground": {
+    "message": "Hintergrund der Playersteuerung"
+  },
+  "youtubeBackgroundDark": {
+    "message": "Dunkel"
+  },
+  "youtubeBackgroundBlur": {
+    "message": "Unscharf"
+  },
+  "youtubeBackgroundTransparent": {
+    "message": "Transparent"
+  },
+  "youtubeSeekControls": {
+    "message": "Steuerelemente beim Spulen sichtbar lassen"
+  },
+  "youtubeHideSeekIndicator": {
+    "message": "Die Sekunden auf der Fortschrittsleiste ausblenden"
+  },
+  "youtubeHideEndCards": {
+    "message": "Die Karten am Ende eines Videos ausblenden"
+  },
+  "youtubeHideEndVideos": {
+    "message": "Vorschläge nach dem Ende eines Videos ausblenden"
+  },
+  "youtubeAlwaysTheater": {
+    "message": "Videos im Kinomodus von YouTube öffnen"
+  },
+  "youtubeRelatedBelow": {
+    "message": "Nur wenn sie unter dem Video stehen"
+  },
+  "youtubeSmallRelated": {
+    "message": "Kleinere Vorschaubilder bei ähnlichen Videos verwenden"
+  },
+  "youtubeExpandDescription": {
+    "message": "Die Beschreibung jedes Videos öffnen"
+  },
+  "youtubeHideShare": {
+    "message": "«Teilen», «Thanks» und «Clip» ausblenden"
+  },
+  "youtubeHideComments": {
+    "message": "Kommentare ausblenden"
+  },
+  "youtubeHideChat": {
+    "message": "Live-Chat ausblenden"
+  },
+  "youtubeSnapshotFormat": {
+    "message": "Bildformat"
+  },
+  "youtubeGuideYouFirst": {
+    "message": "«Mein YouTube» vor Abos anzeigen"
+  },
+  "youtubeGuideYouLinks": {
+    "message": "Jeden Link unter «Mein YouTube» anzeigen"
+  },
+  "youtubeHideGuideSubscriptions": {
+    "message": "Die Kanäle in der Seitenleiste ausblenden"
+  },
+  "youtubeHideLatest": {
+    "message": "Die Leiste «Neueste» in Abos ausblenden"
+  },
+  "youtubeHideCreate": {
+    "message": "Die Schaltfläche «Erstellen» ausblenden"
+  },
+  "youtubeThemeDevice": {
+    "message": "Wie das Gerät"
+  },
+  "youtubeThemeLight": {
+    "message": "Hell"
+  },
+  "youtubeThemeDark": {
+    "message": "Dunkel"
+  },
+  "youtubeNativeThemeHint": {
+    "message": "Ändert die eigene Einstellung von YouTube, wodurch die Seite neu geladen wird."
+  },
+  "youtubePlainTitles": {
+    "message": "Die normale Schrift in Titeln verwenden"
+  },
+  "youtubeHideExplore": {
+    "message": "Die Schaltfläche «Entdecken» ausblenden"
+  },
+  "youtubeShowChannel": {
+    "message": "Kanal anzeigen"
+  },
+  "youtubeMiniplayer": {
+    "message": "Miniplayer"
   }
 }

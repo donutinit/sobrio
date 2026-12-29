@@ -88,9 +88,19 @@ Browsers keep the focus in the address bar on a new tab, and no extension can ta
 
 ### A quieter YouTube
 
-Under Settings › YouTube, you can hide Shorts, open shared Shorts in the regular player, show full video titles, and make the logo open Subscriptions. Separate switches hide shopping, related videos, end screens and cards, extra suggestions in search, comments and chat, and inline previews. With Hide the Home feed enabled, opening YouTube lands on Subscriptions. The Home button still opens the full feed. With Hide Shorts enabled, the Shorts feed opens Subscriptions. Enable the regular player option as well to watch an individual Short from a direct link. You can cap Home and Subscriptions at 16 visible videos in a four column grid on wide screens and clean up the sidebar and subscription feed. Descriptions expand when you open a video. When comments are hidden, type `yt$comments` in the switcher to show them for five minutes, using the title of your YouTube bookmark in place of `yt`. Live chat and replays stay hidden. All YouTube controls are off by default and also apply during a temporary site pass when enabled.
+Settings › YouTube has ten groups of options, and all of them start off: until you turn one on, YouTube stays as it is.
 
-The YouTube tab also offers filters for watched videos, channels and video types, grid and list layouts, native theme and player controls, a theater mode that centers the video over black with only the search bar above it, original audio, channel and Shorts adjustments, and tools to save a video frame or transcript. YouTube provides different player controls and metadata across devices, languages and account variants. The options use the controls and labels available on the current page. To restore a channel, remove its path from the hidden channel list in settings.
+Hide Shorts, or open them in the regular player. With Hide Shorts on, the Shorts feed opens Subscriptions; turn on the regular player option as well to watch a single Short from a direct link. With Hide the Home feed on, opening YouTube lands on Subscriptions, and the Home button still opens the full feed. The logo can open Subscriptions too.
+
+Filters take out Mixes, playlists, movies, upcoming, live or past streams, and videos for members only, dubbed by a machine, with few views or already watched. Each video's menu can get a *Hide channel* entry, and the list in the settings brings a channel back. Separate switches hide sponsored videos, Premium offers, shopping, related videos, end cards, the suggestions at the end, extra suggestions in search, comments, live chat and inline previews.
+
+Show full titles, see Home and Subscriptions as a list or in the columns you want, cap them at 16 videos (four columns on wide screens), pick the size of the thumbnails in search and clean up the sidebar.
+
+In the player, set the video quality, the original audio instead of a dub, autoplay off, YouTube's previous controls or a theater mode that centers the video over black with only the search bar above it, and add buttons to save a frame or the transcript. Descriptions can open by themselves. YouTube's previous player and its theme need the page to load again.
+
+When comments are hidden, type `yt$comments` in the switcher to show them for five minutes, using the title of your YouTube bookmark in place of `yt`. Live chat and its replays have a switch of their own. What you turn on also applies during a temporary pass to a blocked site.
+
+YouTube serves different pages by device, language and account, so an option only does something where YouTube shows what it changes.
 
 Thanks to [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) and its creator, insin, for inspiring these controls.
 
@@ -108,7 +118,7 @@ Record a key combination in the settings and pick what it does: open the switche
 
 ![The settings, on the Style tab: a list of switches beside the tabs Style, Dark mode, Exceptions, Switcher, Shortcuts, New tab, Media and Stats.](docs/screens/settings.png)
 
-`settings` in the switcher, or the extension's preferences in `about:addons` / `chrome://extensions`. One tab per part: Style, Dark mode, Exceptions, Switcher, Shortcuts, New tab, Media and Stats. Every change saves itself and applies to open tabs right away.
+`settings` in the switcher, or the extension's preferences in `about:addons` / `chrome://extensions`. One tab per part: Style, Dark mode, Exceptions, Switcher, Shortcuts, New tab, Media, YouTube, Site blocking and Stats. Every change saves itself and applies to open tabs right away.
 
 A backup at the bottom of every tab saves everything (settings, exceptions, shortcuts and the switcher's memory) to a file, and restores it in another browser. The welcome guide, which opens once on install, is there too.
 

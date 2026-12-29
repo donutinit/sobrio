@@ -540,6 +540,27 @@
   "mediaPauseAutoplay": {
     "message": "自動で再生される動画と音声を一時停止"
   },
+  "magnetEnable": {
+    "message": "クリックした magnet リンクを qBittorrent に送信"
+  },
+  "magnetServer": {
+    "message": "サーバーアドレス"
+  },
+  "magnetKey": {
+    "message": "API キー"
+  },
+  "magnetSave": {
+    "message": "保存"
+  },
+  "magnetSaved": {
+    "message": "設定を保存しました"
+  },
+  "magnetSent": {
+    "message": "magnet リンクを送信しました"
+  },
+  "magnetFailed": {
+    "message": "magnet リンクを送信できませんでした"
+  },
   "toastSpeedOff": {
     "message": "メディアの速度は設定でオフになっています"
   },
@@ -722,27 +743,6 @@
   "localLeftAlone": {
     "message": "ローカルアドレスはそのままです。設定で変更できます"
   },
-  "magnetEnable": {
-    "message": "クリックした magnet リンクを qBittorrent に送信"
-  },
-  "magnetServer": {
-    "message": "サーバーアドレス"
-  },
-  "magnetKey": {
-    "message": "API キー"
-  },
-  "magnetSave": {
-    "message": "保存"
-  },
-  "magnetSaved": {
-    "message": "設定を保存しました"
-  },
-  "magnetSent": {
-    "message": "magnet リンクを送信しました"
-  },
-  "magnetFailed": {
-    "message": "magnet リンクを送信できませんでした"
-  },
   "tab_blocking": {
     "message": "サイトの利用制限"
   },
@@ -806,14 +806,11 @@
   "youtubeHideRelated": {
     "message": "関連動画を非表示"
   },
-  "youtubeHideEndScreen": {
-    "message": "終了画面と動画カードを非表示"
-  },
   "youtubeCleanSearch": {
     "message": "検索結果の追加おすすめを非表示"
   },
   "youtubeHidePrompts": {
-    "message": "コメント、案内、チャットを非表示"
+    "message": "案内とアンケートを非表示"
   },
   "youtubePausePreviews": {
     "message": "動画内のプレビューを非表示"
@@ -825,7 +822,7 @@
     "message": "サイドバーと登録チャンネルを整理"
   },
   "youtubePrioritizeSubscriptions": {
-    "message": "メインメニューに登録チャンネルを戻す"
+    "message": "サイドバーでマイページと登録チャンネルを開いたままにする"
   },
   "youtubeCleanFeeds": {
     "message": "フィードのおすすめと投稿を非表示"
@@ -870,10 +867,10 @@
     "message": "興味なしにした動画を削除"
   },
   "youtubeHideChannels": {
-    "message": "チャンネルを非表示または復元する操作を表示"
+    "message": "各動画のメニューに「チャンネルを非表示」を追加"
   },
   "youtubeHiddenChannels": {
-    "message": "非表示にするチャンネルのパスを1行に1つ入力"
+    "message": "非表示にしたチャンネル"
   },
   "youtubeListHome": {
     "message": "ホームをリスト表示にする"
@@ -889,9 +886,6 @@
   },
   "youtubeMobileGrid": {
     "message": "モバイルの登録チャンネルと検索をグリッド表示にする"
-  },
-  "youtubeSmallSearch": {
-    "message": "検索結果のサムネイルを小さくする"
   },
   "youtubeHidePlaceholders": {
     "message": "空のグリッド枠を非表示"
@@ -921,7 +915,7 @@
     "message": "AIによる要約を非表示"
   },
   "youtubeHideAiChapters": {
-    "message": "自動生成と判定されたチャプターを非表示"
+    "message": "自動生成されたチャプターを非表示"
   },
   "youtubeHideGifs": {
     "message": "コメント内のアニメーション画像を非表示"
@@ -981,7 +975,7 @@
     "message": "単色の再生バーを使う"
   },
   "youtubeClassicControls": {
-    "message": "コンパクトなプレーヤー操作を使う"
+    "message": "YouTube の以前のプレーヤー操作を使う"
   },
   "youtubeFullscreenControls": {
     "message": "全画面表示の追加操作を非表示"
@@ -997,9 +991,6 @@
   },
   "youtubeCompactPlay": {
     "message": "コンパクトな再生ボタンを使う"
-  },
-  "youtubeControlsBackdrop": {
-    "message": "プレーヤー操作部分の背景を暗くする"
   },
   "youtubeFullscreenTitle": {
     "message": "全画面表示のタイトルを非表示"
@@ -1093,5 +1084,155 @@
   },
   "youtubeHideChannel": {
     "message": "チャンネルを非表示"
+  },
+  "youtubeGroupPromos": {
+    "message": "広告とプロモーション"
+  },
+  "youtubeGroupFilters": {
+    "message": "動画のフィルター"
+  },
+  "youtubeGroupShorts": {
+    "message": "ショート"
+  },
+  "youtubeGroupPlayback": {
+    "message": "再生"
+  },
+  "youtubeGroupChannels": {
+    "message": "チャンネル"
+  },
+  "youtubeHideSponsored": {
+    "message": "スポンサー動画とバナーを非表示"
+  },
+  "youtubeHideSponsoredHint": {
+    "message": "動画の中で流れる広告は対象外です。"
+  },
+  "youtubeHidePremium": {
+    "message": "YouTube Premium の案内を非表示"
+  },
+  "youtubeHideMixesHint": {
+    "message": "ミックスを開始する曲も表示され、ミックスなしで開きます。"
+  },
+  "youtubeNever": {
+    "message": "しない"
+  },
+  "youtubeHiddenChannelsHelp": {
+    "message": "そのチャンネルの動画は、ホーム、検索、動画の横に表示されません。登録チャンネルでは引き続き表示されます。"
+  },
+  "youtubeInvalidChannel": {
+    "message": "チャンネルの「@名前」を入力するか、アドレスを貼り付けてください。"
+  },
+  "youtubeListChannelHeaders": {
+    "message": "各動画の上にチャンネルを表示"
+  },
+  "youtubeSearchSize": {
+    "message": "検索のサムネイルのサイズ"
+  },
+  "youtubeSizeMedium": {
+    "message": "中"
+  },
+  "youtubeSizeSmall": {
+    "message": "小"
+  },
+  "youtubeSizeXsmall": {
+    "message": "極小"
+  },
+  "youtubeShortsNoScroll": {
+    "message": "次のショート動画に移動しない"
+  },
+  "youtubeVideoQuality": {
+    "message": "動画の画質"
+  },
+  "youtubeQualityHighest": {
+    "message": "最高"
+  },
+  "youtubeReloadHint": {
+    "message": "ページを読み込み直すと反映されます。"
+  },
+  "youtubeControlsBackground": {
+    "message": "プレーヤー操作の背景"
+  },
+  "youtubeBackgroundDark": {
+    "message": "ダーク"
+  },
+  "youtubeBackgroundBlur": {
+    "message": "ぼかし"
+  },
+  "youtubeBackgroundTransparent": {
+    "message": "透明"
+  },
+  "youtubeSeekControls": {
+    "message": "シーク中も操作を表示したままにする"
+  },
+  "youtubeHideSeekIndicator": {
+    "message": "進行バーに表示される秒数を非表示"
+  },
+  "youtubeHideEndCards": {
+    "message": "動画の終わりのカードを非表示"
+  },
+  "youtubeHideEndVideos": {
+    "message": "動画の終了後のおすすめを非表示"
+  },
+  "youtubeAlwaysTheater": {
+    "message": "動画をシアターモードで開く"
+  },
+  "youtubeRelatedBelow": {
+    "message": "関連動画が動画の下に表示されているときだけ"
+  },
+  "youtubeSmallRelated": {
+    "message": "関連動画のサムネイルを小さくする"
+  },
+  "youtubeExpandDescription": {
+    "message": "動画の説明を自動で開く"
+  },
+  "youtubeHideShare": {
+    "message": "共有、Thanks、クリップを非表示"
+  },
+  "youtubeHideComments": {
+    "message": "コメントを非表示"
+  },
+  "youtubeHideChat": {
+    "message": "ライブチャットを非表示"
+  },
+  "youtubeSnapshotFormat": {
+    "message": "画像の形式"
+  },
+  "youtubeGuideYouFirst": {
+    "message": "登録チャンネルの前にマイページを表示"
+  },
+  "youtubeGuideYouLinks": {
+    "message": "マイページのすべてのリンクを表示"
+  },
+  "youtubeHideGuideSubscriptions": {
+    "message": "サイドバーのチャンネルを非表示"
+  },
+  "youtubeHideLatest": {
+    "message": "登録チャンネルの最新バーを非表示"
+  },
+  "youtubeHideCreate": {
+    "message": "作成ボタンを非表示"
+  },
+  "youtubeThemeDevice": {
+    "message": "デバイスと同じ"
+  },
+  "youtubeThemeLight": {
+    "message": "ライト"
+  },
+  "youtubeThemeDark": {
+    "message": "ダーク"
+  },
+  "youtubeNativeThemeHint": {
+    "message": "YouTube の設定そのものを変更するため、ページが読み込み直されます。"
+  },
+  "youtubePlainTitles": {
+    "message": "タイトルに通常のフォントを使う"
+  },
+  "youtubeHideExplore": {
+    "message": "探索ボタンを非表示"
+  },
+  "youtubeShowChannel": {
+    "message": "チャンネルを表示"
+  },
+  "youtubeMiniplayer": {
+    "message": "ミニプレーヤー"
   }
 }

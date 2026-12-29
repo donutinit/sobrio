@@ -68,12 +68,13 @@ Recuerda lo que abres desde ahí: un bookmark que abres seguido, y uno que abris
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | motor siguiente / anterior |
 | <kbd>Esc</kbd> | cerrar |
 
-Cuatro comandos, escritos en el switcher. También funcionan desde el botón de la barra, sobre el sitio de la pestaña activa, y sus palabras se pueden cambiar en Ajustes › Switcher:
+Cinco comandos, escritos en el switcher. También funcionan desde el botón de la barra, sobre el sitio de la pestaña activa, y sus palabras se pueden cambiar en Ajustes › Switcher:
 
 | Comando | |
 |---|---|
 | `pz` | modo oscuro prendido o apagado en el sitio actual |
 | `px` | la hoja de estilo prendida o apagada en el sitio actual |
+| `pe` | excluye el sitio actual: carga como si sobrio no estuviera, hasta que vuelvas a escribir `pe` |
 | `pd` | modo oscuro y la hoja de estilo apagados en todos lados por 3 minutos, y luego vuelven solos; un número justo después pone los minutos (`pd15`, de 1 a 999), y `pd` durante una pausa la termina |
 | `settings` | los ajustes (`options` también funciona) |
 
@@ -87,9 +88,19 @@ Los navegadores mantienen el foco en la barra de direcciones en una pestaña nue
 
 ### Un YouTube más tranquilo
 
-En Ajustes › YouTube puedes ocultar los Shorts, abrir los Shorts compartidos en el reproductor normal, mostrar los títulos completos de los videos y hacer que el logo abra Suscripciones. Interruptores separados ocultan los productos y compras, los videos relacionados, las pantallas finales y las tarjetas, las recomendaciones adicionales de las búsquedas, los comentarios y el chat, y las vistas previas en línea. Con Ocultar el feed de Inicio activado, al abrir YouTube llegas a Suscripciones. El botón Inicio sigue abriendo el feed completo. Con Ocultar Shorts activado, el feed de Shorts abre Suscripciones. Activa también la opción Abrir Shorts en el reproductor normal para ver un Short suelto desde un enlace directo. Puedes limitar Inicio y Suscripciones a 16 videos visibles, en una cuadrícula de cuatro columnas en pantallas anchas, y limpiar la barra lateral y el feed de suscripciones. Las descripciones se expanden al abrir un video. Cuando los comentarios están ocultos, escribe `yt$comments` en el switcher para mostrarlos durante cinco minutos, usando el título de tu bookmark de YouTube en lugar de `yt`. El chat en vivo y las repeticiones siguen ocultos. Todos los controles de YouTube vienen apagados por defecto y también se aplican durante un acceso temporal al sitio cuando están activados.
+Ajustes › YouTube tiene diez grupos de opciones, y todas empiezan apagadas: mientras no las prendas, YouTube queda como está.
 
-La pestaña YouTube también ofrece filtros para los videos vistos, los canales y los tipos de video, diseños de cuadrícula y de lista, la apariencia nativa de YouTube y sus controles del reproductor, un modo cine que centra el video sobre negro con solo la barra de búsqueda arriba, audio original, ajustes de canales y de Shorts, y herramientas para guardar un fotograma del video o la transcripción. YouTube muestra controles y metadatos distintos según el dispositivo, el idioma y la variante de cuenta. Las opciones usan los controles y las etiquetas que aparecen en la página actual. Para restaurar un canal, quita su ruta de la lista de canales ocultos en los ajustes.
+Oculta los Shorts, o ábrelos en el reproductor normal. Con Ocultar Shorts prendido, el feed de Shorts abre Suscripciones; prende también la opción Abrir Shorts en el reproductor normal para ver un solo Short desde un enlace directo. Con Ocultar el feed de Inicio prendido, al abrir YouTube llegas a Suscripciones, y el botón Inicio sigue abriendo el feed completo. El logo también puede abrir Suscripciones.
+
+Los filtros quitan los Mix, las playlists, las películas, las transmisiones próximas, en vivo o pasadas, y los videos solo para miembros, los doblados automáticamente, los que tienen pocas vistas o los que ya viste. Cada menú de video puede tener una entrada *Ocultar canal*, y la lista de los ajustes vuelve a mostrar un canal. Interruptores separados ocultan los videos patrocinados, las ofertas de Premium, las compras, los videos relacionados, las tarjetas finales, las sugerencias al final, las sugerencias extra de la búsqueda, los comentarios, el chat en vivo y las vistas previas en línea.
+
+Muestra los títulos completos, mira Inicio y Suscripciones como lista o en las columnas que quieras, límitalos a 16 videos (cuatro columnas en pantallas anchas), elige el tamaño de las miniaturas en la búsqueda y limpia la barra lateral.
+
+En el reproductor, elige la calidad del video, prefiere el audio original en vez de un doblaje, desactiva la reproducción automática, usa los controles anteriores de YouTube o un modo cine que centra el video sobre negro con solo la barra de búsqueda arriba, y agrega botones para guardar un fotograma o la transcripción. Las descripciones pueden abrirse solas. Los controles anteriores del reproductor y la apariencia de YouTube necesitan que la página se vuelva a cargar.
+
+Cuando los comentarios están ocultos, escribe `yt$comments` en el switcher para mostrarlos durante cinco minutos, usando el título de tu bookmark de YouTube en lugar de `yt`. El chat en vivo y sus repeticiones tienen un interruptor propio. Lo que prendas también se aplica durante un acceso temporal a un sitio bloqueado.
+
+YouTube sirve páginas distintas según el dispositivo, el idioma y la cuenta, así que una opción solo hace algo donde YouTube muestra lo que cambia.
 
 Gracias a [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) y a su creador, insin, por inspirar estos controles.
 
@@ -107,13 +118,13 @@ Graba una combinación de teclas en los ajustes y elige qué hace: abrir el swit
 
 ![Los ajustes, en la pestaña Estilo: una lista de interruptores junto a las pestañas Estilo, Modo oscuro, Excepciones, Switcher, Atajos, Nueva pestaña, Medios y Estadísticas.](docs/screens/settings.png)
 
-`settings` en el switcher, o las preferencias de la extensión en `about:addons` / `chrome://extensions`. Una pestaña por parte: Estilo, Modo oscuro, Excepciones, Switcher, Atajos, Nueva pestaña, Medios y Estadísticas. Cada cambio se guarda solo y se aplica de inmediato a las pestañas abiertas.
+`settings` en el switcher, o las preferencias de la extensión en `about:addons` / `chrome://extensions`. Una pestaña por parte: Estilo, Modo oscuro, Excepciones, Switcher, Atajos, Nueva pestaña, Medios, YouTube, Bloqueo de sitios y Estadísticas. Cada cambio se guarda solo y se aplica de inmediato a las pestañas abiertas.
 
 Un respaldo al final de cada pestaña guarda todo (ajustes, excepciones, atajos y la memoria del switcher) en un archivo, y lo restaura en otro navegador. La guía de bienvenida, que se abre una vez al instalar, también está ahí.
 
-Las direcciones locales (`localhost`, `127.0.0.1`, `192.168.x`, los nombres `.local` y el resto de tu máquina o tu red) se dejan en paz por defecto, así que tu trabajo local se ve tal cual; un interruptor arriba de la pestaña Excepciones cambia eso.
+Las direcciones locales (`localhost`, `127.0.0.1`, `192.168.x`, los nombres `.local` y el resto de tu máquina o tu red, en cualquier puerto) quedan excluidas por defecto, así que tu trabajo local se ve tal cual; un interruptor arriba de la pestaña Excepciones cambia eso.
 
-Las excepciones aceptan sitios como `example.com` (solo ese sitio) o `*.example.com` (el sitio y sus subdominios), para la hoja de estilo y para el modo oscuro por separado. Una tercera lista, Con sus animaciones, conserva las animaciones y transiciones de un sitio mientras el resto de la hoja de estilo se aplica; empieza con `chatgpt.com`, cuya vista se mueve mientras escribe si se le cortan las animaciones.
+Las excepciones aceptan sitios como `example.com` (solo ese sitio) o `*.example.com` (el sitio y sus subdominios). La primera lista, la que llena `pe`, excluye un sitio de todo lo que sobrio hace en una página: sin modo oscuro, sin hoja de estilo, sin controles de YouTube, sin velocidad de medios, sin atajos y sin enlaces magnet. Solo el switcher, si lo abres, y tus sitios bloqueados siguen funcionando ahí. Empieza con `*.songsterr.com` y `*.vondiego.com`; quítalos si quieres. Dos listas más dejan fuera solo la hoja de estilo o solo el modo oscuro. La última conserva las animaciones y transiciones de un sitio mientras el resto de la hoja de estilo se aplica; empieza con `chatgpt.com`, cuya vista se mueve mientras escribe si se le cortan las animaciones.
 
 ### Cambiar el tema desde `userContent.css`
 

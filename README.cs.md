@@ -68,12 +68,13 @@ Pamatuje si, co z něj otevíráte: záložka, kterou otevíráte často a nedá
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | další / předchozí vyhledávač |
 | <kbd>Esc</kbd> | zavřít |
 
-Čtyři příkazy, napsané do switcheru. Fungují i z tlačítka na panelu nástrojů, na webu aktivní karty, a jejich slova lze změnit v Nastavení › Switcher:
+Pět příkazů, napsaných do switcheru. Fungují i z tlačítka na panelu nástrojů, na webu aktivní karty, a jejich slova lze změnit v Nastavení › Switcher:
 
 | Příkaz | |
 |---|---|
 | `pz` | tmavý režim na tomto webu zapnout nebo vypnout |
 | `px` | styl na tomto webu zapnout nebo vypnout |
+| `pe` | vyjmout aktuální web: načte se, jako by tam sobrio nebyl, dokud znovu nenapíšete `pe` |
 | `pd` | tmavý režim a styl vypnuté všude na 3 minuty, pak se samy zapnou; číslo hned za ním nastaví minuty (`pd15`, od 1 do 999), a `pd` během pozastavení ho ukončí |
 | `settings` | nastavení (funguje i `options`) |
 
@@ -87,9 +88,19 @@ Prohlížeče drží zaměření v adresním řádku na nové kartě a žádné 
 
 ### Tišší YouTube
 
-V Nastavení › YouTube můžete skrýt Shorts, otevírat sdílená Shorts v běžném přehrávači, zobrazovat celé názvy videí a nastavit, aby logo otevíralo Odběry. Samostatné přepínače skrývají nákupy, související videa, závěrečné obrazovky a karty, další doporučení ve hledání, komentáře a chat a náhledy videí na stránce. Když zapnete Skrýt domovskou stránku, YouTube se po otevření rovnou ukáže na Odběrech. Tlačítko Domů otevře celý kanál. Když je zapnuté Skrýt Shorts, feed Shorts otevře Odběry. Chcete-li sledovat jednotlivý Short z přímého odkazu, zapněte i možnost běžného přehrávače. Domovskou stránku a Odběry můžete omezit na 16 viditelných videí ve čtyřsloupcové mřížce na širokých obrazovkách a uklidit postranní panel a feed odběrů. Popisy se rozbalí, když otevřete video. Když jsou komentáře skryté, napište do switcheru `yt$comments`, aby se zobrazily na pět minut; místo `yt` použijte název své záložky na YouTube. Živý chat a reprízy zůstávají skryté. Všechna ovládání YouTube jsou ve výchozím stavu vypnutá a platí i během dočasného průchodu webem, když je zapnutý.
+Nastavení › YouTube má deset skupin voleb a všechny jsou ve výchozím stavu vypnuté: dokud některou nezapnete, YouTube zůstane takový, jaký je.
 
-Karta YouTube nabízí také filtry pro zhlédnutá videa, kanály a typy videí, mřížkové a seznamové zobrazení, vlastní vzhled a ovládání přehrávače podle YouTube, režim kina, který vycentruje video na černém pozadí jen s vyhledávacím panelem nad ním, původní zvukovou stopu, úpravy kanálů a Shorts a nástroje pro uložení snímku videa nebo přepisu. YouTube nabízí v různých zařízeních, jazycích a účtech jiná ovládání přehrávače a jiné údaje. Možnosti používají ovládací prvky a popisky dostupné na aktuální stránce. Kanál obnovíte tak, že jeho cestu odeberete ze seznamu skrytých kanálů v nastavení.
+Skrýt Shorts, nebo je otevírat v běžném přehrávači. Když je zapnuté Skrýt Shorts, feed Shorts otevře Odběry; zapněte i možnost běžného přehrávače, chcete-li sledovat jeden Short z přímého odkazu. Když je zapnuté Skrýt domovskou stránku, YouTube se po otevření rovnou ukáže na Odběrech a tlačítko Domů stále otevírá celý feed. Logo může otevírat také Odběry.
+
+Filtry odstraní Mixy, playlisty, filmy, nadcházející, živé nebo archivované záznamy živých přenosů a videa pouze pro členy, automaticky dabovaná, s malým počtem zhlédnutí nebo už zhlédnutá. Do nabídky každého videa lze přidat položku *Skrýt kanál* a seznam v nastavení kanál zase vrátí. Samostatné přepínače skrývají sponzorovaná videa, nabídky Premium, nákupy, související videa, karty na konci, návrhy na konci, další doporučení ve hledání, komentáře, živý chat a náhledy videí přímo na stránce.
+
+Zobrazovat celé názvy, Domů a Odběry jako seznam nebo ve sloupcích, které chcete, omezit je na 16 videí (čtyři sloupce na širokých obrazovkách), vybrat velikost náhledů ve hledání a uklidit postranní panel.
+
+V přehrávači nastavte kvalitu videa, původní zvukovou stopu místo dabingu, vypnutí automatického přehrávání, předchozí ovládací prvky YouTube nebo režim kina, který vycentruje video na černém pozadí jen s vyhledávacím panelem nad ním, a přidejte tlačítka pro uložení snímku nebo přepisu. Popisy se mohou otevírat samy. Předchozí přehrávač YouTube a jeho motiv vyžadují znovunačtení stránky.
+
+Když jsou komentáře skryté, napište do switcheru `yt$comments`, aby se zobrazily na pět minut; místo `yt` použijte název své záložky na YouTube. Živý chat a jeho záznamy mají vlastní přepínač. Co zapnete, platí i během dočasného průchodu blokovaným webem.
+
+YouTube nabízí různé stránky podle zařízení, jazyka a účtu, takže se volba projeví jen tam, kde YouTube ukazuje to, co mění.
 
 Díky [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) a jeho autor insin za inspiraci těmito ovládacími prvky.
 
@@ -105,13 +116,13 @@ V nastavení nahrajte kombinaci kláves a vyberte, co dělá: otevřít switcher
 
 ![Nastavení na kartě Styl: seznam přepínačů vedle karet Styl, Tmavý režim, Výjimky, Switcher, Zkratky, Nová karta, Média a Statistiky.](docs/screens/settings.png)
 
-`settings` v switcheru, nebo předvolby rozšíření v `about:addons` / `chrome://extensions`. Jedna karta pro každou část: Styl, Tmavý režim, Výjimky, Switcher, Zkratky, Nová karta, Média a Statistiky. Každá změna se uloží sama a hned se projeví v otevřených kartách.
+`settings` v switcheru, nebo předvolby rozšíření v `about:addons` / `chrome://extensions`. Jedna karta pro každou část: Styl, Tmavý režim, Výjimky, Switcher, Zkratky, Nová karta, Média, YouTube, Blokování webů a Statistiky. Každá změna se uloží sama a hned se projeví v otevřených kartách.
 
 Záloha na konci každé karty uloží vše (nastavení, výjimky, zkratky a paměť switcheru) do souboru a obnoví ji v jiném prohlížeči. Je tu i uvítací průvodce, který se jednou otevře při instalaci.
 
-Místní adresy (`localhost`, `127.0.0.1`, `192.168.x`, názvy `.local` a zbytek vašeho počítače nebo sítě) jsou ve výchozím stavu nedotčené, takže vaše vlastní práce se zobrazí tak, jak je. Přepínač nahoře na kartě Výjimky to změní.
+Místní adresy (`localhost`, `127.0.0.1`, `192.168.x`, názvy `.local` a zbytek vašeho počítače nebo sítě, na libovolném portu) jsou ve výchozím stavu vyjmuté, takže vaše vlastní práce se zobrazí tak, jak je; přepínač nahoře na kartě Výjimky to změní.
 
-Výjimky přijímají weby jako `example.com` (jen ten web) nebo `*.example.com` (web a jeho subdomény), a to zvlášť pro styl a pro tmavý režim. Třetí seznam si ponechá vlastní animace a přechody webu, zatímco zbytek stylu platí; začíná s `chatgpt.com`, jehož zobrazení se při psaní posouvá, pokud se jeho animace seříznou.
+Výjimky přijímají weby jako `example.com` (jen ten web) nebo `*.example.com` (web a jeho subdomény). První seznam, ten, který plní `pe`, vyjímá web ze všeho, co sobrio na stránce dělá: bez tmavého režimu, bez stylu, bez ovládání YouTube, bez rychlosti médií, bez zkratek a bez magnetových odkazů. Na takovém webu fungují jen switcher, pokud jej otevřete, a vaše blokované weby. Začíná s `*.songsterr.com` a `*.vondiego.com`; odeberte je, pokud chcete. Dva další seznamy vynechávají jen styl nebo jen tmavý režim. Poslední si ponechá vlastní animace a přechody webu, zatímco zbytek stylu platí; začíná s `chatgpt.com`, jehož zobrazení se při psaní posouvá, pokud se jeho animace seříznou.
 
 ### Motiv z `userContent.css`
 

@@ -353,6 +353,40 @@ button:hover {
   font-weight: 500;
 }
 
+/* YouTube has a group for each part of its pages, and they fold. */
+.group {
+  border-bottom: 1px solid var(--line);
+}
+
+.group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+.group summary::after {
+  content: '+';
+  color: var(--muted);
+}
+
+.group[open] summary::after {
+  content: '\2212';
+}
+
+.group summary:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.group > :last-child {
+  margin-bottom: 18px;
+  border-bottom: 0;
+}
+
 .adder {
   display: flex;
   gap: 8px;

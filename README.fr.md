@@ -68,12 +68,13 @@ Il retient ce que vous ouvrez depuis lui : un marque-page que vous ouvrez souven
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | moteur suivant / précédent |
 | <kbd>Esc</kbd> | fermer |
 
-Quatre commandes, tapées dans le switcher. Elles marchent aussi depuis le bouton de la barre d'outils, sur le site de l'onglet actif, et leurs mots se changent dans Paramètres › Switcher :
+Cinq commandes, tapées dans le switcher. Elles marchent aussi depuis le bouton de la barre d'outils, sur le site de l'onglet actif, et leurs mots se changent dans Paramètres › Switcher :
 
 | Commande | |
 |---|---|
 | `pz` | mode sombre activé ou désactivé pour le site actuel |
 | `px` | la feuille de style activée ou désactivée pour le site actuel |
+| `pe` | le site actuel exclu : il se charge comme si sobrio n'était pas là, jusqu'à ce que vous tapiez de nouveau `pe` |
 | `pd` | mode sombre et la feuille de style désactivés partout pendant 3 minutes, puis réactivés tout seul. Un nombre juste après fixe les minutes (`pd15`, de 1 à 999), et `pd` pendant une pause y met fin |
 | `settings` | les paramètres (`options` marche aussi) |
 
@@ -87,9 +88,19 @@ Les navigateurs gardent le focus dans la barre d'adresse sur un nouvel onglet, e
 
 ### Un YouTube plus calme
 
-Dans Paramètres › YouTube, vous pouvez masquer les Shorts, ouvrir les Shorts partagés dans le lecteur classique, afficher les titres complets des vidéos et faire en sorte que le logo ouvre les abonnements. Des interrupteurs séparés masquent les produits et les achats, les vidéos associées, les écrans de fin et les fiches vidéo, les suggestions supplémentaires dans la recherche, les commentaires et le chat, et les aperçus vidéo intégrés. Avec *Masquer le fil d’accueil* activé, ouvrir YouTube mène aux abonnements. Le bouton Accueil ouvre toujours le fil complet. Avec *Masquer les Shorts* activé, le fil des Shorts ouvre les abonnements. Activez aussi l’option *Ouvrir les Shorts dans le lecteur classique* pour regarder un Short isolé depuis un lien direct. Vous pouvez limiter l’Accueil et les abonnements à 16 vidéos visibles, en grille de quatre colonnes sur les écrans larges, et nettoyer la barre latérale et le fil des abonnements. Les descriptions s'ouvrent quand vous ouvrez une vidéo. Quand les commentaires sont masqués, tapez `yt$comments` dans le switcher pour les afficher pendant cinq minutes, en utilisant le titre de votre marque-page YouTube à la place de `yt`. Le chat en direct et les rediffusions restent masqués. Tous les contrôles YouTube sont désactivés par défaut et s'appliquent aussi pendant un accès temporaire au site, quand il est activé.
+Paramètres › YouTube compte dix groupes d'options, et tous commencent désactivés : tant que vous n'en activez pas un, YouTube reste tel quel.
 
-L'onglet YouTube propose aussi des filtres pour les vidéos regardées, les chaînes et les types de vidéos, des mises en page en grille et en liste, l'apparence native et les commandes du lecteur, un mode cinéma qui centre la vidéo sur fond noir avec seulement la barre de recherche au-dessus d'elle, l'audio original, des réglages pour les chaînes et les Shorts, et des outils pour enregistrer l'image d'une vidéo ou sa transcription. YouTube présente des commandes et des métadonnées différentes selon l'appareil, la langue et le type de compte. Les options utilisent les commandes et les libellés disponibles sur la page actuelle. Pour rétablir une chaîne, retirez son chemin de la liste *Chemins des chaînes masquées* dans les paramètres.
+Masquez les Shorts, ou ouvrez-les dans le lecteur classique. Avec *Masquer les Shorts* activé, le fil des Shorts ouvre les abonnements ; activez aussi l'option du lecteur classique pour regarder un seul Short depuis un lien direct. Avec *Masquer le fil d’accueil* activé, ouvrir YouTube mène aux abonnements, et le bouton Accueil ouvre toujours le fil complet. Le logo peut aussi ouvrir les abonnements.
+
+Les filtres retirent les Mix, les listes de lecture, les films, les vidéos à venir, les diffusions en direct ou passées, les vidéos réservées aux membres, celles doublées automatiquement, celles avec peu de vues et celles déjà regardées. Le menu de chaque vidéo peut recevoir une entrée *Masquer la chaîne*, et la liste des réglages permet de rétablir une chaîne. Des interrupteurs séparés masquent les vidéos sponsorisées, les offres Premium, les achats, les vidéos associées, les cartes de fin, les suggestions à la fin, les suggestions supplémentaires dans la recherche, les commentaires, le chat en direct et les aperçus vidéo intégrés.
+
+Affichez les titres complets, voyez l'Accueil et les Abonnements en liste ou dans les colonnes que vous voulez, limitez-les à 16 vidéos (quatre colonnes sur les grands écrans), choisissez la taille des miniatures dans la recherche et épurez la barre latérale.
+
+Dans le lecteur, réglez la qualité vidéo, l'audio original au lieu d'un doublage, la lecture automatique désactivée, les commandes précédentes de YouTube ou un mode cinéma qui centre la vidéo sur fond noir avec seulement la barre de recherche au-dessus, et ajoutez des boutons pour enregistrer une image ou la transcription. Les descriptions peuvent s'ouvrir toutes seules. Les commandes et le thème précédents de YouTube demandent de recharger la page.
+
+Quand les commentaires sont masqués, tapez `yt$comments` dans le switcher pour les afficher pendant cinq minutes, en utilisant le titre de votre marque-page YouTube à la place de `yt`. Le chat en direct et ses rediffusions ont un interrupteur à part. Ce que vous activez s'applique aussi pendant un accès temporaire à un site bloqué.
+
+YouTube sert des pages différentes selon l'appareil, la langue et le compte, donc une option n'agit que là où YouTube affiche ce qu'elle modifie.
 
 Merci à [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) et à son créateur, insin, qui ont inspiré ces commandes.
 
@@ -105,13 +116,13 @@ Enregistrez une combinaison de touches dans les paramètres et choisissez ce qu'
 
 ![Les paramètres, onglet Style : une liste d'interrupteurs à côté des onglets Style, Mode sombre, Exceptions, Switcher, Raccourcis, Nouvel onglet, Médias et Statistiques.](docs/screens/settings.png)
 
-`settings` dans le switcher, ou les préférences de l'extension dans `about:addons` / `chrome://extensions`. Un onglet par partie : Style, Mode sombre, Exceptions, Switcher, Raccourcis, Nouvel onglet, Médias et Statistiques. Chaque modification s'enregistre toute seule et s'applique tout de suite aux onglets ouverts.
+`settings` dans le switcher, ou les préférences de l'extension dans `about:addons` / `chrome://extensions`. Un onglet par partie : Style, Mode sombre, Exceptions, Switcher, Raccourcis, Nouvel onglet, Médias, YouTube, Blocage de sites et Statistiques. Chaque modification s'enregistre toute seule et s'applique tout de suite aux onglets ouverts.
 
 Une sauvegarde, en bas de chaque onglet, enregistre tout (réglages, exceptions, raccourcis et la mémoire du switcher) dans un fichier, et la restaure dans un autre navigateur. Le guide de bienvenue, qui s'ouvre une fois à l'installation, est là aussi.
 
-Les adresses locales (`localhost`, `127.0.0.1`, `192.168.x`, les noms `.local` et le reste de votre machine ou de votre réseau) sont laissées telles quelles par défaut, pour que votre propre travail s'affiche comme il est ; un interrupteur en haut de l'onglet Exceptions change cela.
+Les adresses locales (`localhost`, `127.0.0.1`, `192.168.x`, les noms `.local` et le reste de votre machine ou de votre réseau, sur n’importe quel port) sont exclues par défaut, pour que votre propre travail s'affiche comme il est ; un interrupteur en haut de l'onglet Exceptions change cela.
 
-Les exceptions désignent des sites sous la forme `example.com` (ce site seulement) ou `*.example.com` (le site et ses sous-domaines), pour la feuille de style et pour le mode sombre, séparément. Une troisième liste conserve les animations et transitions propres à un site pendant que le reste de la feuille de style s'applique ; elle commence avec `chatgpt.com`, dont la vue dérive pendant qu'il écrit si ses animations sont coupées.
+Les exceptions désignent des sites sous la forme `example.com` (ce site seulement) ou `*.example.com` (le site et ses sous-domaines). La première liste, « Exclus », celle que remplit `pe`, exclut un site de tout ce que sobrio fait à une page : ni mode sombre, ni feuille de style, ni commandes YouTube, ni vitesse des médias, ni vos raccourcis, ni les liens magnet. Seuls le switcher, si vous l’ouvrez, et vos sites bloqués y fonctionnent encore. La liste commence avec `*.songsterr.com` et `*.vondiego.com` ; retirez-les si vous voulez. Deux autres listes ne retirent que la feuille de style ou que le mode sombre. La dernière conserve les animations et transitions propres à un site pendant que le reste de la feuille de style s'applique ; elle commence avec `chatgpt.com`, dont la vue dérive pendant qu'il écrit si ses animations sont coupées.
 
 ### Thématiser depuis `userContent.css`
 

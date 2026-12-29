@@ -540,6 +540,27 @@
   "mediaPauseAutoplay": {
     "message": "Kendiliğinden çalan video ve sesi duraklat"
   },
+  "magnetEnable": {
+    "message": "Tıklanan magnet bağlantılarını qBittorrent'a gönder"
+  },
+  "magnetServer": {
+    "message": "Sunucu adresi"
+  },
+  "magnetKey": {
+    "message": "API anahtarı"
+  },
+  "magnetSave": {
+    "message": "Kaydet"
+  },
+  "magnetSaved": {
+    "message": "Ayarlar kaydedildi"
+  },
+  "magnetSent": {
+    "message": "Magnet bağlantısı gönderildi"
+  },
+  "magnetFailed": {
+    "message": "Magnet bağlantısı gönderilemedi"
+  },
   "toastSpeedOff": {
     "message": "Medya hızı ayarlarda kapalı"
   },
@@ -722,27 +743,6 @@
   "localLeftAlone": {
     "message": "Yerel adresler olduğu gibi bırakılır: ayarlardan değiştirin"
   },
-  "magnetEnable": {
-    "message": "Tıklanan magnet bağlantılarını qBittorrent'a gönder"
-  },
-  "magnetServer": {
-    "message": "Sunucu adresi"
-  },
-  "magnetKey": {
-    "message": "API anahtarı"
-  },
-  "magnetSave": {
-    "message": "Kaydet"
-  },
-  "magnetSaved": {
-    "message": "Ayarlar kaydedildi"
-  },
-  "magnetSent": {
-    "message": "Magnet bağlantısı gönderildi"
-  },
-  "magnetFailed": {
-    "message": "Magnet bağlantısı gönderilemedi"
-  },
   "tab_blocking": {
     "message": "Site engelleme"
   },
@@ -806,14 +806,11 @@
   "youtubeHideRelated": {
     "message": "İlgili videoları gizle"
   },
-  "youtubeHideEndScreen": {
-    "message": "Bitiş ekranlarını ve video kartlarını gizle"
-  },
   "youtubeCleanSearch": {
     "message": "Aramadaki ek önerileri gizle"
   },
   "youtubeHidePrompts": {
-    "message": "Yorumları, istemleri ve sohbeti gizle"
+    "message": "İstemleri ve anketleri gizle"
   },
   "youtubePausePreviews": {
     "message": "Satır içi video önizlemelerini gizle"
@@ -825,7 +822,7 @@
     "message": "Kenar çubuğunu ve Abonelikler'i sadeleştir"
   },
   "youtubePrioritizeSubscriptions": {
-    "message": "Ana menüde Abonelikler'i yeniden göster"
+    "message": "Siz ve Abonelikler'i kenar çubuğunda açık tut"
   },
   "youtubeCleanFeeds": {
     "message": "Akışlardaki önerileri ve gönderileri gizle"
@@ -870,10 +867,10 @@
     "message": "İlgilenmiyorum olarak işaretlenen videoları kaldır"
   },
   "youtubeHideChannels": {
-    "message": "Kanalları gizleme veya geri getirme kontrollerini göster"
+    "message": "Her videonun menüsüne Kanalı gizle ekle"
   },
   "youtubeHiddenChannels": {
-    "message": "Gizli kanal yolları, her satıra bir tane"
+    "message": "Gizlenen kanallar"
   },
   "youtubeListHome": {
     "message": "Ana Sayfa'da liste görünümünü kullan"
@@ -889,9 +886,6 @@
   },
   "youtubeMobileGrid": {
     "message": "Mobil Abonelikler ve aramada ızgara kullan"
-  },
-  "youtubeSmallSearch": {
-    "message": "Aramada daha küçük küçük resimler kullan"
   },
   "youtubeHidePlaceholders": {
     "message": "Boş ızgara yer tutucularını gizle"
@@ -921,7 +915,7 @@
     "message": "Yapay zeka özetlerini gizle"
   },
   "youtubeHideAiChapters": {
-    "message": "Tanımlandığında otomatik oluşturulan bölümleri gizle"
+    "message": "Otomatik oluşturulan bölümleri gizle"
   },
   "youtubeHideGifs": {
     "message": "Yorumlardaki hareketli görselleri gizle"
@@ -981,7 +975,7 @@
     "message": "Düz ilerleme çubuğu kullan"
   },
   "youtubeClassicControls": {
-    "message": "Kompakt oynatıcı kontrolleri kullan"
+    "message": "YouTube'un önceki oynatıcı denetimlerini kullan"
   },
   "youtubeFullscreenControls": {
     "message": "Tam ekrandaki ek kontrolleri gizle"
@@ -997,9 +991,6 @@
   },
   "youtubeCompactPlay": {
     "message": "Kompakt Oynat düğmesi kullan"
-  },
-  "youtubeControlsBackdrop": {
-    "message": "Oynatıcı kontrollerinin arka planını koyulaştır"
   },
   "youtubeFullscreenTitle": {
     "message": "Tam ekran başlığını gizle"
@@ -1093,5 +1084,155 @@
   },
   "youtubeHideChannel": {
     "message": "Kanalı gizle"
+  },
+  "youtubeGroupPromos": {
+    "message": "Reklamlar ve tanıtımlar"
+  },
+  "youtubeGroupFilters": {
+    "message": "Video filtreleri"
+  },
+  "youtubeGroupShorts": {
+    "message": "Shorts"
+  },
+  "youtubeGroupPlayback": {
+    "message": "Oynatma"
+  },
+  "youtubeGroupChannels": {
+    "message": "Kanallar"
+  },
+  "youtubeHideSponsored": {
+    "message": "Sponsorlu videoları ve afişleri gizle"
+  },
+  "youtubeHideSponsoredHint": {
+    "message": "Videonun içinde oynayan reklamlar değil."
+  },
+  "youtubeHidePremium": {
+    "message": "YouTube Premium tekliflerini gizle"
+  },
+  "youtubeHideMixesHint": {
+    "message": "Mix başlatan şarkılar görünmeye devam eder; açıldığında yalnızca o şarkı çalar, arkasında Mix gelmez."
+  },
+  "youtubeNever": {
+    "message": "Asla"
+  },
+  "youtubeHiddenChannelsHelp": {
+    "message": "Bu kanalların videoları Ana Sayfa'da, aramada ya da bir videonun yanında görünmez. Abonelikler'de kalırlar."
+  },
+  "youtubeInvalidChannel": {
+    "message": "Bir kanalın @adını yazın ya da adresini yapıştırın."
+  },
+  "youtubeListChannelHeaders": {
+    "message": "Her videonun üstünde kanalı göster"
+  },
+  "youtubeSearchSize": {
+    "message": "Aramadaki küçük resim boyutu"
+  },
+  "youtubeSizeMedium": {
+    "message": "Orta"
+  },
+  "youtubeSizeSmall": {
+    "message": "Küçük"
+  },
+  "youtubeSizeXsmall": {
+    "message": "Çok küçük"
+  },
+  "youtubeShortsNoScroll": {
+    "message": "Sonraki Short'a kaydırma"
+  },
+  "youtubeVideoQuality": {
+    "message": "Video kalitesi"
+  },
+  "youtubeQualityHighest": {
+    "message": "En yüksek"
+  },
+  "youtubeReloadHint": {
+    "message": "Sayfa yeniden yüklendiğinde uygulanır."
+  },
+  "youtubeControlsBackground": {
+    "message": "Oynatıcı denetimlerinin arka planı"
+  },
+  "youtubeBackgroundDark": {
+    "message": "Koyu"
+  },
+  "youtubeBackgroundBlur": {
+    "message": "Bulanık"
+  },
+  "youtubeBackgroundTransparent": {
+    "message": "Saydam"
+  },
+  "youtubeSeekControls": {
+    "message": "Sararken denetimleri görünür tut"
+  },
+  "youtubeHideSeekIndicator": {
+    "message": "İlerleme çubuğunda gösterilen saniyeleri gizle"
+  },
+  "youtubeHideEndCards": {
+    "message": "Video sonundaki kartları gizle"
+  },
+  "youtubeHideEndVideos": {
+    "message": "Video bittikten sonraki önerileri gizle"
+  },
+  "youtubeAlwaysTheater": {
+    "message": "Videoları YouTube'un sinema modunda aç"
+  },
+  "youtubeRelatedBelow": {
+    "message": "Yalnızca videonun altındaysa"
+  },
+  "youtubeSmallRelated": {
+    "message": "İlgili videolarda daha küçük boyut kullan"
+  },
+  "youtubeExpandDescription": {
+    "message": "Her videonun açıklamasını aç"
+  },
+  "youtubeHideShare": {
+    "message": "Paylaş, Teşekkürler ve Klip'i gizle"
+  },
+  "youtubeHideComments": {
+    "message": "Yorumları gizle"
+  },
+  "youtubeHideChat": {
+    "message": "Canlı sohbeti gizle"
+  },
+  "youtubeSnapshotFormat": {
+    "message": "Görüntü biçimi"
+  },
+  "youtubeGuideYouFirst": {
+    "message": "Abonelikler'den önce Siz'i göster"
+  },
+  "youtubeGuideYouLinks": {
+    "message": "Siz'deki her bağlantıyı göster"
+  },
+  "youtubeHideGuideSubscriptions": {
+    "message": "Kenar çubuğundaki kanalları gizle"
+  },
+  "youtubeHideLatest": {
+    "message": "Abonelikler'deki En son şeridini gizle"
+  },
+  "youtubeHideCreate": {
+    "message": "Oluştur düğmesini gizle"
+  },
+  "youtubeThemeDevice": {
+    "message": "Cihazla aynı"
+  },
+  "youtubeThemeLight": {
+    "message": "Açık"
+  },
+  "youtubeThemeDark": {
+    "message": "Koyu"
+  },
+  "youtubeNativeThemeHint": {
+    "message": "YouTube'un kendi ayarını değiştirir; sayfayı yeniden yükler."
+  },
+  "youtubePlainTitles": {
+    "message": "Başlıklarda normal yazı tipini kullan"
+  },
+  "youtubeHideExplore": {
+    "message": "Keşfet düğmesini gizle"
+  },
+  "youtubeShowChannel": {
+    "message": "Kanalı göster"
+  },
+  "youtubeMiniplayer": {
+    "message": "Mini oynatıcı"
   }
 }

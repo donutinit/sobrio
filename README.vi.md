@@ -67,12 +67,13 @@ Nó ghi nhớ những gì bạn mở từ đây: dấu trang bạn mở thườn
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | công cụ tiếp theo / trước |
 | <kbd>Esc</kbd> | đóng |
 
-Bốn lệnh, gõ trong switcher. Chúng cũng hoạt động từ nút trên thanh công cụ, trên trang của thẻ đang dùng, và các từ của chúng do bạn đổi trong Cài đặt › Switcher:
+Năm lệnh, gõ trong switcher. Chúng cũng hoạt động từ nút trên thanh công cụ, trên trang của thẻ đang dùng, và các từ của chúng do bạn đổi trong Cài đặt › Switcher:
 
 | Lệnh | |
 |---|---|
 | `pz` | bật hoặc tắt chế độ tối cho trang hiện tại |
 | `px` | bật hoặc tắt kiểu CSS cho trang hiện tại |
+| `pe` | loại trừ trang hiện tại: trang tải như thể sobrio không có mặt, cho đến khi bạn gõ `pe` lần nữa |
 | `pd` | tắt chế độ tối và kiểu CSS ở mọi nơi trong 3 phút, sau đó tự bật lại; số viết ngay sau sẽ đặt số phút (`pd15`, từ 1 đến 999), và `pd` trong lúc tạm dừng sẽ kết thúc nó |
 | `settings` | cài đặt (`options` cũng được) |
 
@@ -86,9 +87,19 @@ Trình duyệt giữ tiêu điểm ở thanh địa chỉ trên thẻ mới, và
 
 ### YouTube yên tĩnh hơn
 
-Trong Cài đặt › YouTube, bạn có thể ẩn Shorts, mở các Shorts được chia sẻ trong trình phát thông thường, hiện đầy đủ tiêu đề video và khiến logo mở mục Đăng ký. Các công tắc riêng ẩn mua sắm, video liên quan, màn hình kết thúc và thẻ, đề xuất bổ sung trong tìm kiếm, bình luận và trò chuyện, cùng bản xem trước nội tuyến. Khi bật Ẩn bảng tin Trang chủ, mở YouTube sẽ vào mục Đăng ký. Nút Trang chủ vẫn mở toàn bộ bảng tin. Khi bật Ẩn Shorts, bảng tin Shorts sẽ mở mục Đăng ký. Hãy bật cả tùy chọn mở Shorts trong trình phát thông thường để xem một Short riêng lẻ từ liên kết trực tiếp. Bạn có thể giới hạn Trang chủ và Đăng ký ở 16 video hiển thị trong lưới bốn cột trên màn hình rộng, và dọn dẹp thanh bên cùng bảng tin đăng ký. Mô tả mở rộng khi bạn mở một video. Khi bình luận bị ẩn, gõ `yt$comments` trong switcher để hiện chúng trong năm phút, và thay `yt` bằng tiêu đề dấu trang YouTube của bạn. Trò chuyện trực tiếp và bản phát lại vẫn bị ẩn. Mọi điều khiển YouTube đều tắt mặc định, và cũng áp dụng trong lượt tạm thời cho trang khi được bật.
+Cài đặt › YouTube có mười nhóm tùy chọn, và tất cả đều bắt đầu ở trạng thái tắt: cho đến khi bạn bật một mục, YouTube vẫn giữ nguyên.
 
-Thẻ YouTube cũng có bộ lọc theo video đã xem, kênh và loại video, bố cục lưới và danh sách, điều khiển giao diện và trình phát gốc, chế độ rạp phim căn giữa video trên nền đen chỉ với thanh tìm kiếm phía trên, âm thanh gốc, các chỉnh sửa cho kênh và Shorts, cùng công cụ lưu một khung hình hoặc bản chép lời của video. YouTube đưa ra các điều khiển trình phát và siêu dữ liệu khác nhau tùy thiết bị, ngôn ngữ và loại tài khoản. Các tùy chọn dùng điều khiển và nhãn có trên trang hiện tại. Để khôi phục một kênh, xóa đường dẫn của nó khỏi danh sách kênh bị ẩn trong cài đặt.
+Ẩn Shorts, hoặc mở chúng trong trình phát thông thường. Khi bật Ẩn Shorts, bảng tin Shorts sẽ mở Đăng ký; bật cả tùy chọn trình phát thông thường để xem một Short riêng lẻ từ liên kết trực tiếp. Khi bật Ẩn bảng tin Trang chủ, mở YouTube sẽ vào Đăng ký, và nút Trang chủ vẫn mở toàn bộ bảng tin. Logo cũng có thể mở Đăng ký.
+
+Bộ lọc loại bỏ danh sách phối, danh sách phát, phim, video sắp phát, luồng trực tiếp hoặc bản ghi đã phát xong, video chỉ dành cho hội viên, video được đánh dấu lồng tiếng tự động, video ít lượt xem và video đã xem rồi. Menu của mỗi video có thể có mục *Ẩn kênh*, và danh sách trong cài đặt đưa một kênh trở lại. Các công tắc riêng ẩn video và biểu ngữ được tài trợ, ưu đãi Premium, mua sắm, video liên quan, thẻ cuối video, đề xuất ở cuối, đề xuất bổ sung trong tìm kiếm, bình luận, trò chuyện trực tiếp và bản xem trước trong trang.
+
+Hiện đầy đủ tiêu đề, xem Trang chủ và Đăng ký dạng danh sách hoặc theo số cột bạn muốn, giới hạn ở 16 video (bốn cột trên màn hình rộng), chọn kích thước ảnh thu nhỏ trong tìm kiếm và dọn dẹp thanh bên.
+
+Trong trình phát, đặt chất lượng video, dùng âm thanh gốc thay vì bản lồng tiếng, tắt tự động phát, dùng điều khiển cũ của YouTube hoặc chế độ rạp phim căn giữa video trên nền đen chỉ với thanh tìm kiếm phía trên, và thêm nút lưu một khung hình hoặc bản chép lời. Mô tả có thể tự mở. Trình phát cũ và giao diện của YouTube cần tải lại trang.
+
+Khi bình luận bị ẩn, gõ `yt$comments` trong switcher để hiện chúng trong năm phút, và thay `yt` bằng tiêu đề dấu trang YouTube của bạn. Trò chuyện trực tiếp và các bản phát lại của nó có công tắc riêng. Những gì bạn bật cũng áp dụng trong lượt tạm thời vào một trang bị chặn.
+
+YouTube phục vụ các trang khác nhau theo thiết bị, ngôn ngữ và tài khoản, nên một tùy chọn chỉ có tác dụng ở nơi YouTube hiển thị điều nó thay đổi.
 
 Cảm ơn [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) và tác giả của nó, insin, đã truyền cảm hứng cho các điều khiển này.
 
@@ -106,13 +117,13 @@ Ghi một tổ hợp phím trong cài đặt và chọn nó làm gì: mở switc
 
 ![Cài đặt, ở thẻ Kiểu: danh sách công tắc bên cạnh các thẻ Kiểu, Chế độ tối, Ngoại lệ, Switcher, Phím tắt, Thẻ mới, Phương tiện và Thống kê.](docs/screens/settings.png)
 
-`settings` trong switcher, hoặc tùy chọn của tiện ích tại `about:addons` / `chrome://extensions`. Mỗi phần một thẻ: Kiểu, Chế độ tối, Ngoại lệ, Switcher, Phím tắt, Thẻ mới, Phương tiện và Thống kê. Mọi thay đổi được lưu tự động và áp dụng ngay cho các thẻ đang mở.
+`settings` trong switcher, hoặc tùy chọn của tiện ích tại `about:addons` / `chrome://extensions`. Mỗi phần một thẻ: Kiểu, Chế độ tối, Ngoại lệ, Switcher, Phím tắt, Thẻ mới, Phương tiện, YouTube, Chặn trang web và Thống kê. Mọi thay đổi được lưu tự động và áp dụng ngay cho các thẻ đang mở.
 
 Một bản sao lưu ở cuối mỗi thẻ lưu mọi thứ (cài đặt, ngoại lệ, phím tắt và bộ nhớ của switcher) vào một tệp, và khôi phục nó trên trình duyệt khác. Hướng dẫn bắt đầu, mở một lần khi cài đặt, cũng nằm ở đó.
 
-Địa chỉ cục bộ (`localhost`, `127.0.0.1`, `192.168.x`, các tên `.local` và phần còn lại của máy hoặc mạng của bạn) mặc định được để yên, để công việc của bạn hiện đúng như vốn có; một công tắc ở đầu thẻ Ngoại lệ thay đổi điều đó.
+Địa chỉ cục bộ (`localhost`, `127.0.0.1`, `192.168.x`, các tên `.local` và phần còn lại của máy hoặc mạng của bạn, trên mọi cổng) mặc định được loại trừ, để công việc của bạn hiện đúng như vốn có; một công tắc ở đầu thẻ Ngoại lệ thay đổi điều đó.
 
-Ngoại lệ nhận các trang dạng `example.com` (chỉ trang đó) hoặc `*.example.com` (trang và các tên miền phụ của nó), cho kiểu CSS và chế độ tối riêng biệt. Một danh sách thứ ba giữ hoạt ảnh và chuyển động riêng của trang trong khi phần còn lại của kiểu CSS vẫn áp dụng; danh sách này bắt đầu với `chatgpt.com`, vì khung hiển thị của nó sẽ trôi khi đang viết nếu hoạt ảnh bị cắt.
+Ngoại lệ nhận các trang dạng `example.com` (chỉ trang đó) hoặc `*.example.com` (trang và các tên miền phụ của nó). Danh sách đầu tiên, danh sách mà `pe` điền vào, loại trừ một trang khỏi mọi thứ sobrio làm với trang: không có chế độ tối, không có kiểu CSS, không có điều khiển YouTube, không đổi tốc độ phương tiện, không có phím tắt, không có liên kết magnet. Chỉ switcher, khi bạn mở nó, và các trang bị chặn của bạn vẫn hoạt động ở đó. Danh sách này bắt đầu với `*.songsterr.com` và `*.vondiego.com`; bỏ chúng đi nếu bạn muốn. Hai danh sách khác chỉ bỏ qua kiểu CSS hoặc chỉ bỏ qua chế độ tối. Danh sách cuối cùng giữ hoạt ảnh và chuyển động riêng của trang trong khi phần còn lại của kiểu CSS vẫn áp dụng; nó bắt đầu với `chatgpt.com`, nơi khung hiển thị sẽ trôi khi đang viết nếu hoạt ảnh bị cắt.
 
 ### Đổi giao diện bằng `userContent.css`
 

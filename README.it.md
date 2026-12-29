@@ -68,12 +68,13 @@ Ricorda ciò che apri da lì: un segnalibro che apri spesso, e di recente, sale 
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | motore successivo / precedente |
 | <kbd>Esc</kbd> | chiudi |
 
-Quattro comandi, scritti nello switcher. Funzionano anche dal pulsante nella barra degli strumenti, sul sito della scheda attiva, e le loro parole si possono cambiare in Impostazioni › Switcher:
+Cinque comandi, scritti nello switcher. Funzionano anche dal pulsante nella barra degli strumenti, sul sito della scheda attiva, e le loro parole si possono cambiare in Impostazioni › Switcher:
 
 | Comando | |
 |---|---|
 | `pz` | modalità scura attiva o disattivata per il sito corrente |
 | `px` | foglio di stile attivo o disattivato per il sito corrente |
+| `pe` | escludi il sito corrente: si carica come se sobrio non ci fosse, finché non scrivi di nuovo `pe` |
 | `pd` | modalità scura e foglio di stile disattivati ovunque per 3 minuti, poi riattivati da soli; un numero subito dopo imposta i minuti (`pd15`, da 1 a 999), e `pd` durante una pausa la termina |
 | `settings` | le impostazioni (funziona anche `options`) |
 
@@ -87,9 +88,19 @@ I browser mantengono il fuoco nella barra degli indirizzi su una nuova scheda, e
 
 ### Un YouTube più silenzioso
 
-In Impostazioni › YouTube puoi nascondere gli Shorts, aprire gli Shorts condivisi nel player normale, mostrare i titoli completi dei video e fare in modo che il logo apra Iscrizioni. Interruttori separati nascondono prodotti e shopping, i video correlati, le schermate finali e le schede video, i suggerimenti extra nella ricerca, i commenti e la chat, e le anteprime video in linea. Con Nascondi il feed Home attivo, aprire YouTube porta a Iscrizioni. Il pulsante Home apre comunque il feed completo. Con Nascondi Shorts attivo, il feed degli Shorts apre Iscrizioni. Attiva anche l'opzione del player normale per guardare un singolo Short da un link diretto. Puoi limitare Home e Iscrizioni a 16 video visibili in una griglia di quattro colonne sugli schermi larghi, e ripulire la barra laterale e il feed delle iscrizioni. Le descrizioni si espandono quando apri un video. Quando i commenti sono nascosti, scrivi `yt$comments` nello switcher per mostrarli per cinque minuti, usando al posto di `yt` il titolo del tuo segnalibro di YouTube. La chat in diretta e le repliche restano nascoste. Tutti i controlli di YouTube sono spenti per impostazione predefinita e valgono anche durante un pass temporaneo del sito, quando sono attivi.
+Impostazioni › YouTube ha dieci gruppi di opzioni, e all'inizio sono tutti spenti: finché non ne accendi una, YouTube resta com'è.
 
-La scheda YouTube offre anche filtri per i video guardati, i canali e i tipi di video, layout a griglia o a elenco, i controlli nativi del tema e del player, una modalità cinema che centra il video su nero con solo la barra di ricerca sopra, l'audio originale, regolazioni per canali e Shorts, e strumenti per salvare un fotogramma del video o la trascrizione. YouTube mostra controlli e metadati diversi a seconda dei dispositivi, delle lingue e delle varianti dell'account. Le opzioni usano i controlli e le etichette disponibili nella pagina corrente. Per ripristinare un canale, togli il suo percorso dall'elenco dei canali nascosti nelle impostazioni.
+Nascondi Shorts, oppure aprili nel player normale. Con Nascondi Shorts attivo, il feed degli Shorts apre Iscrizioni; attiva anche l'opzione del player normale per guardare un singolo Short da un link diretto. Con Nascondi il feed Home attivo, aprire YouTube porta a Iscrizioni, e il pulsante Home apre comunque il feed completo. Anche il logo può aprire Iscrizioni.
+
+I filtri eliminano Mix, playlist, film, video in programma, dirette o registrazioni di dirette, e i video riservati agli abbonati al canale, doppiati automaticamente, con poche visualizzazioni o già guardati. Il menu di ogni video può avere la voce *Nascondi canale*, e l'elenco nelle impostazioni riporta indietro un canale. Interruttori separati nascondono video sponsorizzati, offerte Premium, prodotti e shopping, video correlati, schede finali, suggerimenti alla fine, suggerimenti extra nella ricerca, commenti, chat dal vivo e anteprime video in linea.
+
+Mostra i titoli completi, guarda Home e Iscrizioni come elenco o nelle colonne che preferisci, limitale a 16 video (quattro colonne sugli schermi larghi), scegli la dimensione delle miniature nella ricerca e ripulisci la barra laterale.
+
+Nel player puoi impostare la qualità del video, l'audio originale invece di un doppiaggio, la riproduzione automatica spenta, i controlli precedenti di YouTube oppure una modalità cinema che centra il video su nero con solo la barra di ricerca sopra, e aggiungere pulsanti per salvare un fotogramma o la trascrizione. Le descrizioni possono aprirsi da sole. Il player precedente di YouTube e il suo tema richiedono di ricaricare la pagina.
+
+Quando i commenti sono nascosti, scrivi `yt$comments` nello switcher per mostrarli per cinque minuti, usando al posto di `yt` il titolo del tuo segnalibro di YouTube. La chat dal vivo e le sue repliche hanno un interruttore a parte. Quello che attivi vale anche durante un passaggio temporaneo su un sito bloccato.
+
+YouTube offre pagine diverse a seconda del dispositivo, della lingua e dell'account, quindi un'opzione funziona solo dove YouTube mostra ciò che cambia.
 
 Grazie a [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) e al suo creatore, insin, per aver ispirato questi controlli.
 
@@ -105,13 +116,13 @@ Registra una combinazione di tasti nelle impostazioni e scegli cosa fa: apri lo 
 
 ![Le impostazioni, nella scheda Stile: un elenco di interruttori accanto alle schede Stile, Modalità scura, Eccezioni, Switcher, Scorciatoie, Nuova scheda, Media e Statistiche.](docs/screens/settings.png)
 
-`settings` nello switcher, oppure le preferenze dell'estensione in `about:addons` / `chrome://extensions`. Una scheda per parte: Stile, Modalità scura, Eccezioni, Switcher, Scorciatoie, Nuova scheda, Media e Statistiche. Ogni modifica si salva da sola e si applica subito alle schede aperte.
+`settings` nello switcher, oppure le preferenze dell'estensione in `about:addons` / `chrome://extensions`. Una scheda per parte: Stile, Modalità scura, Eccezioni, Switcher, Scorciatoie, Nuova scheda, Media, YouTube, Blocco dei siti e Statistiche. Ogni modifica si salva da sola e si applica subito alle schede aperte.
 
 Un backup in fondo a ogni scheda salva tutto (impostazioni, eccezioni, scorciatoie e la memoria dello switcher) in un file, e lo ripristina in un altro browser. Anche la guida di benvenuto, che si apre una volta all'installazione, è lì.
 
-Gli indirizzi locali (`localhost`, `127.0.0.1`, `192.168.x`, i nomi `.local` e il resto della tua macchina o rete) vengono lasciati in pace per impostazione predefinita, così il tuo lavoro appare com'è; un interruttore in cima alla scheda Eccezioni cambia questo comportamento.
+Gli indirizzi locali (`localhost`, `127.0.0.1`, `192.168.x`, i nomi `.local` e il resto della tua macchina o rete, su qualsiasi porta) sono esclusi per impostazione predefinita, così il tuo lavoro appare com'è; un interruttore in cima alla scheda Eccezioni cambia questo comportamento.
 
-Le eccezioni accettano siti come `example.com` (solo quel sito) o `*.example.com` (il sito e i suoi sottodomini), separatamente per il foglio di stile e per la modalità scura. Un terzo elenco mantiene le animazioni e le transizioni proprie di un sito mentre il resto del foglio di stile si applica; inizia con `chatgpt.com`, la cui vista si sposta mentre scrive se le sue animazioni vengono tagliate.
+Le eccezioni accettano siti come `example.com` (solo quel sito) o `*.example.com` (il sito e i suoi sottodomini). La prima lista, quella che riempie `pe`, esclude un sito da tutto ciò che sobrio fa a una pagina: niente modalità scura, niente foglio di stile, niente controlli di YouTube, niente velocità dei media, niente scorciatoie, niente link magnet. Lì continuano a funzionare solo lo switcher, se lo apri, e i siti bloccati. Parte con `*.songsterr.com` e `*.vondiego.com`: toglili pure se vuoi. Altre due liste escludono solo il foglio di stile o solo la modalità scura. L'ultima mantiene le animazioni e le transizioni di un sito mentre il resto del foglio di stile si applica; inizia con `chatgpt.com`, la cui vista si sposta mentre scrive se le sue animazioni vengono tagliate.
 
 ### Personalizzala da `userContent.css`
 

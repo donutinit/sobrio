@@ -1,16 +1,18 @@
 // The settings page. Saved changes apply live in open tabs.
 (() => {
-  const { mergeSettings, normalizePattern, storeThemeHook, DEFAULT_ANIM_OFF, DEFAULT_EXCLUDED, excludedList, isCommandWord, makeBackup, readBackup, backupDetails, ACTIONS, normalizeKeys, isValidShortcutKeys, roundCorners, squircleBorder, squircleClip } = sobrio.settings;
+  const { mergeSettings, normalizePattern, storeThemeHook, DEFAULT_ANIM_OFF, DEFAULT_EXCLUDED, excludedList, isCommandWord, makeBackup, readBackup, backupDetails, ACTIONS, normalizeKeys, isValidShortcutKeys, roundCorners, squircleBorder, squircleClip, YOUTUBE_UNDER, youtubeCounts, channelPath } = sobrio.settings;
   const { ENGINES, allEngines, shortUrl } = sobrio.match;
-  const { weightOf } = sobrio.stats;
+  const { weightOf, fromStorage: readStats } = sobrio.stats;
   const t = (key, ...substitutions) => chrome.i18n.getMessage(key, substitutions) || key;
-  const KEYS = ['settings', 'theme', 'excluded', 'darkOff', 'cssOff', 'animOff', 'stats', 'blockRules'];
+  const KEYS = ['settings', 'theme', 'excluded', 'darkOff', 'cssOff', 'animOff', 'memory', 'stats', 'blockRules'];
 
   let settings = mergeSettings(undefined);
   let theme = null;
   let lists = { excluded: DEFAULT_EXCLUDED, cssOff: [], darkOff: [], animOff: DEFAULT_ANIM_OFF };
   let stats = {};
   let blockRules = [];
+  let applied = false; // what is saved is on the page
+  let made = 0; // the changes made here so far
   const syncs = []; // each one repaints a control from settings, theme and lists
 
   function el(tag, props = {}, ...children) {
@@ -21,9 +23,10 @@
 
   const get = (path) => path.split('.').reduce((object, key) => object[key], settings);
 
-  // One control that cannot paint must not leave the rest of the page stale.
-  function repaint() {
-    for (const sync of syncs) {
+  // One control that cannot paint must not leave the rest of the page stale. from: only the syncs
+  // from there on (a panel just built).
+  function repaint(from = 0) {
+    for (const sync of syncs.slice(from)) {
       try {
         sync();
       } catch (error) {
@@ -36,9 +39,15 @@
     const keys = path.split('.');
     const last = keys.pop();
     keys.reduce((object, key) => object[key], settings)[last] = value;
+    made++;
     chrome.storage.local.set({ settings });
     repaint();
   }
+
+  // What reads a list, changes it and saves it goes one at a time: two clicks in a row on a slow disk
+  // would both start from the same list, and the second would undo the first.
+  let turn = Promise.resolve();
+  const inTurn = (work) => (turn = turn.then(work, work));
 
   // fn after ms of quiet; flush() runs a call still waiting, right away.
   function debounced(fn, ms = 200) {
@@ -242,7 +251,13 @@
     const status = el('p', { className: 'status' });
     status.setAttribute('role', 'status');
     const patterns = el('ul', { className: 'patterns' });
-    const submit = async () => {
+    const change = (edit) => inTurn(async () => {
+      const current = (await chrome.storage.local.get(key))[key];
+      const list = Array.isArray(current) ? current : fallback;
+      const next = edit(list);
+      if (next !== list) await chrome.storage.local.set({ [key]: next });
+    });
+    const submit = () => {
       const pattern = normalizePattern(input.value);
       if (!pattern) {
         flash(status, t('invalidPattern'));
@@ -250,16 +265,11 @@
       }
       input.value = '';
       status.textContent = '';
-      const current = (await chrome.storage.local.get(key))[key];
-      const list = Array.isArray(current) ? current : fallback;
-      if (!list.includes(pattern)) await chrome.storage.local.set({ [key]: [...list, pattern] });
+      change((list) => (list.includes(pattern) ? list : [...list, pattern]));
     };
     add.addEventListener('click', submit);
     input.addEventListener('keydown', (e) => e.key === 'Enter' && submit());
-    const remove = async (pattern) => {
-      const current = (await chrome.storage.local.get(key))[key];
-      await chrome.storage.local.set({ [key]: (Array.isArray(current) ? current : fallback).filter((p) => p !== pattern) });
-    };
+    const remove = (pattern) => change((list) => list.filter((p) => p !== pattern));
     syncs.push(() => {
       const items = lists[key].map((pattern) => el('li', {},
         el('span', { textContent: pattern }),
@@ -366,7 +376,7 @@
 
   function textRow(path, label, { placeholder = '', showIf, valid = () => true, hint } = {}) {
     const id = `field-${path}`;
-    const input = el('input', { className: 'text', id, placeholder: t(placeholder), spellcheck: false });
+    const input = el('input', { className: 'text', id, placeholder, spellcheck: false });
     const node = row(id, label, [input], { showIf });
     if (hint) node.querySelector('label').append(el('span', { className: 'hint', textContent: t(hint) }));
     const save = debounced((value) => valid(value) && set(path, value), 600);
@@ -526,10 +536,17 @@
       el('div', { className: 'adder wrap' }, recorder, action, engine, url, speed, add), status, items);
   }
 
-  // What the switcher's memory knows: opens, weight and last open per page; reset one or all.
+  // What the switcher's memory knows: opens, weight and last open per page; reset one or all. Up to
+  // 2,000 rows, so they are drawn while the panel is open, not behind each setting that changes.
+  let drawStats = () => {};
   function statsTable() {
     const table = el('ul', { className: 'patterns stats' });
     const resetAll = el('button', { type: 'button', textContent: t('statsResetAll') });
+    // What is forgotten here is not kept in the copy of the versions before, either.
+    const keep = async (next) => {
+      await chrome.storage.local.set({ memory: JSON.stringify(next) });
+      await chrome.storage.local.remove('stats');
+    };
     let armed = false;
     resetAll.addEventListener('click', async () => {
       if (!armed) {
@@ -541,14 +558,13 @@
         }, 3000);
         return;
       }
-      await chrome.storage.local.set({ stats: {} });
+      await keep({});
     });
-    const remove = async (url) => {
-      const { stats: current } = await chrome.storage.local.get('stats');
-      const next = { ...(current && typeof current === 'object' ? current : {}) };
+    const remove = (url) => inTurn(async () => {
+      const next = readStats(await chrome.storage.local.get(['memory', 'stats']));
       delete next[url];
-      await chrome.storage.local.set({ stats: next });
-    };
+      await keep(next);
+    });
     const day = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short' });
     const readable = (url) => {
       try {
@@ -557,7 +573,10 @@
         return shortUrl(url);
       }
     };
-    syncs.push(() => {
+    let drawn;
+    drawStats = () => {
+      if (drawn === stats || table.closest('.panel').hidden) return;
+      drawn = stats;
       const now = Date.now();
       const entries = Object.entries(stats)
         .filter(([, entry]) => entry && typeof entry === 'object')
@@ -571,7 +590,8 @@
         el('button', { type: 'button', textContent: '×', title: t('statsReset'), onclick: () => remove(url) })));
       table.replaceChildren(...(rows.length ? rows : [el('li', { className: 'empty', textContent: t('statsEmpty') })]));
       resetAll.hidden = !rows.length;
-    });
+    };
+    syncs.push(drawStats);
     return el('div', { className: 'list' },
       el('p', { className: 'help', textContent: t('statsHelp') }),
       el('div', { className: 'stats-head' }, el('span', { textContent: t('statsPage') }),
@@ -624,8 +644,8 @@
     };
     guide.addEventListener('click', () => chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') }));
     save.addEventListener('click', async () => {
-      const stored = await chrome.storage.local.get(['settings', 'excluded', 'cssOff', 'darkOff', 'animOff', 'stats', 'blockRules']);
-      const backup = makeBackup(stored, chrome.runtime.getManifest().version);
+      const stored = await chrome.storage.local.get(['settings', 'excluded', 'cssOff', 'darkOff', 'animOff', 'memory', 'stats', 'blockRules']);
+      const backup = makeBackup({ ...stored, stats: readStats(stored) }, chrome.runtime.getManifest().version);
       backup.blockRules = sobrio.blocking.rules(stored.blockRules);
       const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
       // Named by the local date (sv writes it as YYYY-MM-DD).
@@ -641,7 +661,8 @@
         file.click();
         return;
       }
-      const { excluded, animOff, ...values } = pending;
+      const { excluded, animOff, stats: remembered, ...values } = pending;
+      values.memory = JSON.stringify(remembered);
       if (values.blockRules) values.blockPasses = {};
       disarm();
       try {
@@ -754,13 +775,32 @@
     return form;
   }
 
-  function panel(id, ...children) {
-    return el('section', { className: 'panel', id: `panel-${id}` }, el('h2', { textContent: t(`tab_${id}`) }), ...children);
+  // rows() builds what the panel holds: when it opens or, for the ones nobody sees yet, right after
+  // the first frame (apply), since all of them were half of what the page took to show.
+  const unbuilt = new Map(); // panel -> rows
+  function panel(id, rows) {
+    const node = el('section', { className: 'panel', id: `panel-${id}` }, el('h2', { textContent: t(`tab_${id}`) }));
+    unbuilt.set(node, rows);
+    return node;
   }
+
+  function buildPanel(node) {
+    const rows = unbuilt.get(node);
+    if (!rows) return;
+    unbuilt.delete(node);
+    const built = syncs.length;
+    node.append(...rows());
+    if (applied) repaint(built);
+  }
+
+  // Nothing in the panels can be changed until what is saved is on them (apply): until then they show
+  // the defaults, and a change would save those over everything.
+  const inside = el('div', { className: 'panels', inert: true });
 
   // Tabs: a list of buttons beside the panels (above them on narrow screens), the open one in
   // the url's hash, arrows to move.
   function tabs(panels) {
+    inside.append(...panels);
     const buttons = TABS.map((id) => {
       const button = el('button', { type: 'button', className: 'tab', id: `tab-${id}` },
         sobrio.icons.icon(id === 'blocking' ? 'exceptions' : id, 16), el('span', { textContent: t(`tab_${id}`) }));
@@ -783,6 +823,7 @@
     let current = null;
     function open(id, remember) {
       current = id;
+      buildPanel(panels[TABS.indexOf(id)]);
       TABS.forEach((tab, i) => {
         buttons[i].setAttribute('aria-selected', String(tab === id));
         buttons[i].tabIndex = tab === id ? 0 : -1;
@@ -791,10 +832,11 @@
         panels[i].setAttribute('aria-labelledby', `tab-${tab}`);
       });
       if (remember) history.replaceState(null, '', `#${id}`);
+      if (applied && id === 'stats') drawStats();
     }
     open(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'style', false);
     addEventListener('hashchange', () => TABS.includes(location.hash.slice(1)) && open(location.hash.slice(1), false));
-    return el('div', { className: 'layout' }, nav, el('div', { className: 'panels' }, ...panels));
+    return el('div', { className: 'layout' }, nav, inside);
   }
 
   // The switcher must keep bookmarks or at least one engine.
@@ -811,39 +853,87 @@
     };
   }
 
+  // YouTube, in the order of its pages. An option that counts only with another one comes after it,
+  // indented, and shows while that one is on.
   function youtubeSettings() {
     const groups = {
-      Feeds: 'cleanFeeds hideAsk hideLive hideStreamed hideMixes hidePlaylists hideMovies hideUpcoming hideMembers hideCollaborations hideLowViews hideDubbed watchedPercent hideDismissed hideChannels hiddenChannels limitFeeds listHome listSubscriptions gridColumns smallSearch hidePlaceholders',
-      Navigation: 'hideShorts watchShorts fullTitles subscriptionsLogo hideHome tidyGuide prioritizeSubscriptions hideCategories hideBadges hideViewsIcon separateViews hideVoice hideNotifications nativeTheme quietHover hideChannelBanner channelVideos wideChannel pauseChannelTrailer',
-      Watch: 'hideMerch hideRelated hideEndScreen cleanSearch hidePrompts hideAiSummary hideAiChapters hideGifs hideInfo trimMetadata restoreWatch collapseSidebar fullscreenChat snapshot transcript',
-      Player: 'pausePreviews stopNext stableVolumeOff ambientOff originalAudio hideNext hideWatermark theater wideTheater theaterHeader compactTheater plainProgress classicControls fullscreenControls fullscreenMore restoreMini cornerFullscreen compactPlay controlsBackdrop fullscreenTitle fullscreenLikes fullscreenActions hideJumpAhead noNumberSeek hideInterruptions continuePlayback shortsActions shortsRelated shortsMusic shortsNoLoop shortsColumns shortsHover shortsRemix',
-      Mobile: 'mobileGrid hideOpenApp backgroundPlayback embedShare embedPause',
+      Promos: 'hideSponsored hideMerch hidePremium hideInterruptions',
+      Filters: 'cleanFeeds cleanSearch hideMixes hidePlaylists hideMovies hideUpcoming hideLive hideStreamed hideMembers hideCollaborations hideLowViews hideDubbed watchedPercent hideDismissed hideChannels hiddenChannels',
+      Feeds: 'limitFeeds listHome listSubscriptions listChannelHeaders gridColumns searchSize fullTitles separateViews hideViewsIcon hideBadges pausePreviews hidePlaceholders',
+      Shorts: 'hideShorts watchShorts shortsColumns shortsHover shortsActions shortsRelated shortsMusic shortsRemix shortsNoLoop shortsNoScroll',
+      Playback: 'videoQuality stopNext continuePlayback originalAudio stableVolumeOff hideAiChapters noNumberSeek',
+      Player: 'classicControls controlsBackground compactPlay ambientOff hideNext hideJumpAhead restoreMini cornerFullscreen seekControls hideSeekIndicator hideWatermark hideEndCards hideEndVideos plainProgress fullscreenControls fullscreenLikes fullscreenActions fullscreenTitle fullscreenMore',
+      Watch: 'theater alwaysTheater wideTheater compactTheater theaterHeader restoreWatch hideRelated relatedBelow smallRelated collapseSidebar expandDescription trimMetadata hideInfo hideAiSummary hideAsk hideShare hideComments hideGifs hideChat fullscreenChat hidePrompts snapshot snapshotFormat transcript',
+      Navigation: 'hideHome subscriptionsLogo prioritizeSubscriptions guideYouFirst guideYouLinks tidyGuide hideGuideSubscriptions hideCategories hideLatest hideVoice hideCreate hideNotifications nativeTheme plainTitles quietHover',
+      Channels: 'channelVideos wideChannel hideChannelBanner pauseChannelTrailer',
+      Mobile: 'embedShare embedPause mobileGrid hideOpenApp hideExplore backgroundPlayback',
     };
-    const values = {
-      gridColumns: [0, 2, 3, 4, 5, 6, 7, 8],
-      shortsColumns: [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-      watchedPercent: [0, 25, 50, 75, 90, 100],
-      nativeTheme: ['auto', 'light', 'dark'],
+    const name = (key) => key[0].toUpperCase() + key.slice(1);
+    const auto = (value) => [value, t('auto')];
+    const plain = (...values) => values.map((value) => [value, String(value)]);
+    const said = (what, ...values) => values.map((value) => [value, t(`youtube${what}${name(value)}`)]);
+    const choices = {
+      watchedPercent: [[0, t('youtubeNever')], ...[1, 25, 50, 75, 80, 85, 90, 95, 100].map((value) => [value, `${value}%`])],
+      gridColumns: [auto(0), ...plain(2, 3, 4, 5, 6, 7, 8), ...[1, 2, 3].map((more) => [100 + more, `${t('auto')} + ${more}`])],
+      searchSize: [auto('auto'), ...said('Size', 'medium', 'small', 'xsmall')],
+      shortsColumns: [auto(0), ...plain(2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)],
+      videoQuality: [auto('auto'), ...said('Quality', 'highest'), ...['2160', '1440', '1080', '720', '480', '360', '240', '144'].map((lines) => [lines, `${lines}p`])],
+      controlsBackground: [auto('auto'), ...said('Background', 'dark', 'blur', 'transparent')],
+      snapshotFormat: [[0, 'PNG'], ...[95, 85, 75].map((quality) => [quality, `JPEG ${quality}%`])],
+      nativeTheme: [auto('auto'), ...said('Theme', 'device', 'light', 'dark')],
     };
-    const channels = el('textarea', { className: 'snippet', id: 'youtube-hidden-channels', rows: 4, spellcheck: false });
-    channels.addEventListener('change', async () => {
-      await chrome.runtime.sendMessage({ sobrio: 'youtube-channels', paths: channels.value.split(/\r?\n/).map((line) => line.trim()) });
-    });
+    const hints = {
+      hideSponsored: 'youtubeHideSponsoredHint', hideMixes: 'youtubeHideMixesHint', nativeTheme: 'youtubeNativeThemeHint',
+      classicControls: 'youtubeReloadHint', restoreWatch: 'youtubeReloadHint',
+    };
+    const option = (key) => {
+      if (key === 'hiddenChannels') return hiddenChannels();
+      const path = `youtube.${key}`;
+      const indent = Boolean(YOUTUBE_UNDER[key]);
+      const showIf = indent ? () => youtubeCounts(settings.youtube, key) : undefined;
+      if (!choices[key]) return switchRow(path, `youtube${name(key)}`, { indent, showIf, hint: hints[key] });
+      const node = selectRow(path, `youtube${name(key)}`, () => choices[key].map(([value, label]) => ({ value: String(value), label })), { showIf });
+      node.classList.toggle('indent', indent);
+      if (hints[key]) node.querySelector('label').append(el('span', { className: 'hint', textContent: t(hints[key]) }));
+      return node;
+    };
+    return Object.entries(groups).map(([group, keys], i) => el('details', { className: 'group', open: i === 0 },
+      el('summary', { textContent: t(`youtubeGroup${group}`) }), ...keys.split(' ').map(option)));
+  }
+
+  // The channels hidden on YouTube. Its pages change the list too, so background.js makes each change.
+  function hiddenChannels() {
+    const input = el('input', { className: 'text', placeholder: '@YouTube', spellcheck: false });
+    const add = el('button', { type: 'button', textContent: t('add') });
+    const status = el('p', { className: 'status' });
+    status.setAttribute('role', 'status');
+    const channels = el('ul', { className: 'patterns' });
+    const change = (path, hide) => chrome.runtime.sendMessage({ sobrio: 'youtube-channels', path, hide });
+    const readable = (path) => {
+      try {
+        return decodeURIComponent(path).replace(/^\/(?=@)/, '');
+      } catch {
+        return path;
+      }
+    };
+    const submit = () => {
+      const path = channelPath(input.value);
+      if (!path) return flash(status, t('youtubeInvalidChannel'));
+      input.value = '';
+      status.textContent = '';
+      return change(path, true);
+    };
+    add.addEventListener('click', submit);
+    input.addEventListener('keydown', (e) => e.key === 'Enter' && submit());
     syncs.push(() => {
-      if (document.activeElement !== channels) channels.value = settings.youtube.hiddenChannels.join('\n');
+      const items = settings.youtube.hiddenChannels.map((path) => el('li', {},
+        el('span', { textContent: readable(path) }),
+        el('button', { type: 'button', textContent: '×', title: t('remove'), onclick: () => change(path, false) })));
+      channels.replaceChildren(...(items.length ? items : [el('li', { className: 'empty', textContent: t('emptyList') })]));
     });
-    return Object.entries(groups).map(([group, keys]) => el('details', { className: 'list', open: group === 'Feeds' },
-      el('summary', { textContent: t(`youtubeGroup${group}`) }),
-      ...keys.split(' ').map((key) => {
-        const label = `youtube${key[0].toUpperCase() + key.slice(1)}`;
-        const path = `youtube.${key}`;
-        if (key === 'hiddenChannels') return row('youtube-hidden-channels', label, [channels]);
-        if (values[key]) return selectRow(path, label, () => values[key].map((value) => ({
-          value: String(value),
-          label: value === 0 || value === 'auto' ? t('auto') : key === 'watchedPercent' ? `${value}%` : String(value),
-        })));
-        return switchRow(path, label);
-      })));
+    return el('div', { className: 'list' }, el('h3', { textContent: t('youtubeHiddenChannels') }),
+      el('p', { className: 'help', textContent: t('youtubeHiddenChannelsHelp') }),
+      el('div', { className: 'adder' }, input, add), status, channels);
   }
 
   function build() {
@@ -854,7 +944,7 @@
     const LAYOUTS = ['clasico', 'hora', 'linea', 'apilado', 'esquina', 'analogico'];
     const fontName = (value) => !/[;{}<>\\]/.test(value);
     const panels = [
-      panel('style',
+      panel('style', () => [
         switchRow('css.corners', 'styleCorners', { themeKey: 'corners' }),
         switchRow('css.shadows', 'styleShadows'),
         switchRow('css.blur', 'styleBlur'),
@@ -869,8 +959,9 @@
         switchRow('css.noUppercase', 'styleNoUppercase'),
         switchRow('css.grayscaleMedia', 'styleGrayscaleMedia'),
         switchRow('css.focusRing', 'styleFocusRing'),
-        snippetEditor()),
-      panel('dark',
+        snippetEditor(),
+      ]),
+      panel('dark', () => [
         switchRow('dark.enabled', 'darkEnabled'),
         switchRow('dark.detect', 'darkDetect', { dependsOn: 'dark.enabled' }),
         rangeRow('dark.brightness', 'darkBrightness', 50, 150, { dependsOn: 'dark.enabled' }),
@@ -879,15 +970,17 @@
         rangeRow('dark.grayscale', 'darkGrayscale', 0, 100, { dependsOn: 'dark.enabled' }),
         colorRow('dark.background', 'darkBackground', 'background', { dependsOn: 'dark.enabled' }),
         colorRow('dark.text', 'darkText', 'text', { dependsOn: 'dark.enabled' }),
-        colorRow('dark.selection', 'darkSelection', 'selection', { auto: true, dependsOn: 'dark.enabled' })),
-      panel('exceptions',
+        colorRow('dark.selection', 'darkSelection', 'selection', { auto: true, dependsOn: 'dark.enabled' }),
+      ]),
+      panel('exceptions', () => [
         switchRow('exceptions.local', 'exceptionsLocal', { hint: 'exceptionsLocalHint' }),
         el('p', { className: 'help', textContent: t('exceptionsHelp') }),
         exceptionList('excluded', 'exceptionsExcluded', { help: 'exceptionsExcludedHelp', fallback: DEFAULT_EXCLUDED }),
         exceptionList('cssOff', 'exceptionsCss'),
         exceptionList('darkOff', 'exceptionsDark'),
-        exceptionList('animOff', 'exceptionsAnimations', { help: 'exceptionsAnimationsHelp', fallback: DEFAULT_ANIM_OFF })),
-      panel('switcher',
+        exceptionList('animOff', 'exceptionsAnimations', { help: 'exceptionsAnimationsHelp', fallback: DEFAULT_ANIM_OFF }),
+      ]),
+      panel('switcher', () => [
         selectRow('switcher.precision', 'switcherPrecision', () =>
           ['strict', 'normal', 'loose'].map((value) => ({ value, label: t(`precision_${value}`) }))),
         switchRow('switcher.memory', 'switcherMemory'),
@@ -907,31 +1000,33 @@
         ...['dark', 'css', 'exclude', 'pause', 'settings'].map(commandNameRow),
         switchRow('switcher.hints', 'switcherHints'),
         switcherStatus,
-        customEngines()),
-      panel('shortcuts', shortcutsEditor()),
-      panel('newtab',
+        customEngines(),
+      ]),
+      panel('shortcuts', () => [shortcutsEditor()]),
+      panel('newtab', () => [
         selectRow('newtab.layout', 'newtabLayout', () => LAYOUTS.map((value) => ({ value, label: t(`layout_${value}`) }))),
         selectRow('newtab.style', 'newtabStyle', () => [
           ...NEWTAB_STYLES.map((value) => ({ value, label: t(`newtabStyle_${value}`) })),
           ...(theme?.font ? [{ value: 'tema', label: t('newtabStyle_tema') }] : []),
           { value: 'custom', label: t('newtabStyle_custom') },
         ]),
-        textRow('newtab.customTimeFont', 'newtabCustomTimeFont', { placeholder: 'fontPlaceholder', valid: fontName,
+        textRow('newtab.customTimeFont', 'newtabCustomTimeFont', { placeholder: t('fontPlaceholder'), valid: fontName,
           showIf: () => settings.newtab.style === 'custom' }),
         selectRow('newtab.customTimeWeight', 'newtabCustomTimeWeight', () =>
           [100, 200, 300, 400, 500, 600, 700, 800, 900].map((value) => ({ value: String(value), label: String(value) })),
         { showIf: () => settings.newtab.style === 'custom' }),
-        textRow('newtab.customDateFont', 'newtabCustomDateFont', { placeholder: 'fontPlaceholder', valid: fontName,
+        textRow('newtab.customDateFont', 'newtabCustomDateFont', { placeholder: t('fontPlaceholder'), valid: fontName,
           showIf: () => settings.newtab.style === 'custom' }),
         selectRow('newtab.clock', 'newtabClock', () => ['auto', '24', '12'].map((value) => ({ value, label: t(`newtabClock_${value}`) }))),
         switchRow('newtab.greeting', 'newtabGreeting'),
-        textRow('newtab.name', 'newtabName', { placeholder: 'newtabNamePlaceholder', showIf: () => settings.newtab.greeting }),
+        textRow('newtab.name', 'newtabName', { placeholder: t('newtabNamePlaceholder'), showIf: () => settings.newtab.greeting }),
         switchRow('newtab.date', 'newtabDate'),
         switchRow('newtab.time', 'newtabTime'),
         switchRow('newtab.switcher', 'newtabSwitcher'),
         switchRow('newtab.focusPage', 'newtabFocusPage', { hint: 'newtabFocusPageHint' }),
-        localesList()),
-      panel('media',
+        localesList(),
+      ]),
+      panel('media', () => [
         switchRow('speed.enabled', 'speedEnabled'),
         rangeRow('speed.speed', 'speedGlobal', 0.25, 4, {
           step: 0.05, format: times, dependsOn: 'speed.enabled',
@@ -942,10 +1037,11 @@
         switchRow('speed.shortcuts', 'speedShortcuts', { dependsOn: 'speed.enabled' }),
         switchRow('media.pauseAutoplay', 'mediaPauseAutoplay'),
         speedRules(),
-        magnetSettings()),
-      panel('youtube', ...youtubeSettings()),
-      panel('blocking', blockingEditor()),
-      panel('stats', statsTable()),
+        magnetSettings(),
+      ]),
+      panel('youtube', youtubeSettings),
+      panel('blocking', () => [blockingEditor()]),
+      panel('stats', () => [statsTable()]),
     ];
     document.querySelector('main').append(
       // The brand's lockup: the isotype, then "sobrio" with its square full stop.
@@ -1024,19 +1120,33 @@
       animOff: Array.isArray(stored.animOff) ? array(stored.animOff) : DEFAULT_ANIM_OFF,
     };
     blockRules = sobrio.blocking.rules(stored.blockRules);
-    stats = stored.stats && typeof stored.stats === 'object' ? stored.stats : {};
+    stats = readStats(stored);
     paintTheme();
     repaint();
+    if (applied) return;
+    applied = true;
+    inside.inert = false;
+    requestAnimationFrame(() => setTimeout(() => [...unbuilt.keys()].forEach(buildPanel)));
   }
 
   document.title = `sobrio · ${t('settingsTitle')}`;
+  const stored = chrome.storage.local.get(KEYS); // asked for first: it comes while the page is built
   build();
   const style = getComputedStyle(document.documentElement);
-  storeThemeHook((name) => style.getPropertyValue(name))
-    .catch(() => {})
-    .then(() => chrome.storage.local.get(KEYS))
-    .then(apply);
+  // A theme hook that changed since the background read it: the listener below hears of it.
+  storeThemeHook((name) => style.getPropertyValue(name)).catch(() => {});
+  stored.then(apply);
+  // Every change comes back here, the ones made here too. An answer asked for before the last of those
+  // would undo it on the page, and the next one would save that: it is asked for again.
+  let asked = 0;
+  async function follow() {
+    const [mine, before] = [++asked, made];
+    const now = await chrome.storage.local.get(KEYS);
+    if (mine !== asked) return; // a later one is on its way
+    if (made === before) apply(now);
+    else follow();
+  }
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === 'local' && KEYS.some((key) => changes[key])) chrome.storage.local.get(KEYS).then(apply);
+    if (area === 'local' && KEYS.some((key) => changes[key])) follow();
   });
 })();

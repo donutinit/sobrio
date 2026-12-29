@@ -540,6 +540,27 @@
   "mediaPauseAutoplay": {
     "message": "스스로 재생되는 비디오와 오디오 일시정지"
   },
+  "magnetEnable": {
+    "message": "클릭한 magnet 링크를 qBittorrent로 보내기"
+  },
+  "magnetServer": {
+    "message": "서버 주소"
+  },
+  "magnetKey": {
+    "message": "API 키"
+  },
+  "magnetSave": {
+    "message": "저장"
+  },
+  "magnetSaved": {
+    "message": "설정을 저장했습니다"
+  },
+  "magnetSent": {
+    "message": "magnet 링크를 보냈습니다"
+  },
+  "magnetFailed": {
+    "message": "magnet 링크를 보내지 못했습니다"
+  },
   "toastSpeedOff": {
     "message": "설정에서 미디어 속도가 꺼져 있습니다"
   },
@@ -722,27 +743,6 @@
   "localLeftAlone": {
     "message": "로컬 주소는 건드리지 않습니다. 설정에서 바꿀 수 있습니다"
   },
-  "magnetEnable": {
-    "message": "클릭한 magnet 링크를 qBittorrent로 보내기"
-  },
-  "magnetServer": {
-    "message": "서버 주소"
-  },
-  "magnetKey": {
-    "message": "API 키"
-  },
-  "magnetSave": {
-    "message": "저장"
-  },
-  "magnetSaved": {
-    "message": "설정을 저장했습니다"
-  },
-  "magnetSent": {
-    "message": "magnet 링크를 보냈습니다"
-  },
-  "magnetFailed": {
-    "message": "magnet 링크를 보내지 못했습니다"
-  },
   "tab_blocking": {
     "message": "사이트 차단"
   },
@@ -806,14 +806,11 @@
   "youtubeHideRelated": {
     "message": "관련 동영상 숨기기"
   },
-  "youtubeHideEndScreen": {
-    "message": "엔드 화면과 동영상 카드 숨기기"
-  },
   "youtubeCleanSearch": {
     "message": "검색 결과의 추가 추천 숨기기"
   },
   "youtubeHidePrompts": {
-    "message": "댓글, 안내 및 채팅 숨기기"
+    "message": "안내와 설문 숨기기"
   },
   "youtubePausePreviews": {
     "message": "인라인 동영상 미리보기 숨기기"
@@ -825,7 +822,7 @@
     "message": "사이드바와 구독 정돈"
   },
   "youtubePrioritizeSubscriptions": {
-    "message": "기본 메뉴에 구독 복원"
+    "message": "사이드바에서 «내 페이지»와 구독을 계속 펼쳐 두기"
   },
   "youtubeCleanFeeds": {
     "message": "피드의 추천과 게시물 숨기기"
@@ -870,10 +867,10 @@
     "message": "관심 없음으로 표시한 동영상 삭제"
   },
   "youtubeHideChannels": {
-    "message": "채널을 숨기거나 복원하는 컨트롤 표시"
+    "message": "각 동영상 메뉴에 채널 숨기기 추가"
   },
   "youtubeHiddenChannels": {
-    "message": "숨긴 채널 경로, 한 줄에 하나씩"
+    "message": "숨긴 채널"
   },
   "youtubeListHome": {
     "message": "홈에서 목록 보기 사용"
@@ -889,9 +886,6 @@
   },
   "youtubeMobileGrid": {
     "message": "모바일 구독과 검색에서 격자 보기 사용"
-  },
-  "youtubeSmallSearch": {
-    "message": "검색에서 작은 미리보기 이미지 사용"
   },
   "youtubeHidePlaceholders": {
     "message": "비어 있는 격자 자리 숨기기"
@@ -921,7 +915,7 @@
     "message": "AI 요약 숨기기"
   },
   "youtubeHideAiChapters": {
-    "message": "자동 생성된 챕터로 확인되면 숨기기"
+    "message": "자동 생성된 챕터 숨기기"
   },
   "youtubeHideGifs": {
     "message": "댓글의 움직이는 이미지 숨기기"
@@ -981,7 +975,7 @@
     "message": "단색 진행 막대 사용"
   },
   "youtubeClassicControls": {
-    "message": "플레이어 컨트롤을 작게 표시"
+    "message": "YouTube의 이전 플레이어 컨트롤 사용"
   },
   "youtubeFullscreenControls": {
     "message": "전체 화면의 추가 컨트롤 숨기기"
@@ -997,9 +991,6 @@
   },
   "youtubeCompactPlay": {
     "message": "작은 재생 버튼 사용"
-  },
-  "youtubeControlsBackdrop": {
-    "message": "플레이어 컨트롤 배경 어둡게 하기"
   },
   "youtubeFullscreenTitle": {
     "message": "전체 화면 제목 숨기기"
@@ -1093,5 +1084,155 @@
   },
   "youtubeHideChannel": {
     "message": "채널 숨기기"
+  },
+  "youtubeGroupPromos": {
+    "message": "광고와 홍보"
+  },
+  "youtubeGroupFilters": {
+    "message": "동영상 필터"
+  },
+  "youtubeGroupShorts": {
+    "message": "Shorts"
+  },
+  "youtubeGroupPlayback": {
+    "message": "재생"
+  },
+  "youtubeGroupChannels": {
+    "message": "채널"
+  },
+  "youtubeHideSponsored": {
+    "message": "유료 광고 동영상과 배너 숨기기"
+  },
+  "youtubeHideSponsoredHint": {
+    "message": "동영상 안에서 재생되는 광고는 제외합니다."
+  },
+  "youtubeHidePremium": {
+    "message": "YouTube Premium 제안 숨기기"
+  },
+  "youtubeHideMixesHint": {
+    "message": "믹스로 시작하는 노래도 남아 있으며, 믹스 없이 열립니다."
+  },
+  "youtubeNever": {
+    "message": "안 함"
+  },
+  "youtubeHiddenChannelsHelp": {
+    "message": "이 채널의 동영상은 홈, 검색, 동영상 옆에 나오지 않습니다. 구독에는 계속 나옵니다."
+  },
+  "youtubeInvalidChannel": {
+    "message": "채널의 @이름을 입력하거나 채널 주소를 붙여 넣으세요."
+  },
+  "youtubeListChannelHeaders": {
+    "message": "각 동영상 위에 채널 표시"
+  },
+  "youtubeSearchSize": {
+    "message": "검색 결과 미리보기 크기"
+  },
+  "youtubeSizeMedium": {
+    "message": "중간"
+  },
+  "youtubeSizeSmall": {
+    "message": "작게"
+  },
+  "youtubeSizeXsmall": {
+    "message": "아주 작게"
+  },
+  "youtubeShortsNoScroll": {
+    "message": "다음 Shorts로 넘어가지 않기"
+  },
+  "youtubeVideoQuality": {
+    "message": "동영상 화질"
+  },
+  "youtubeQualityHighest": {
+    "message": "최고"
+  },
+  "youtubeReloadHint": {
+    "message": "페이지를 다시 불러와야 적용됩니다."
+  },
+  "youtubeControlsBackground": {
+    "message": "플레이어 컨트롤 배경"
+  },
+  "youtubeBackgroundDark": {
+    "message": "어둡게"
+  },
+  "youtubeBackgroundBlur": {
+    "message": "흐리게"
+  },
+  "youtubeBackgroundTransparent": {
+    "message": "투명하게"
+  },
+  "youtubeSeekControls": {
+    "message": "탐색하는 동안 컨트롤 계속 표시"
+  },
+  "youtubeHideSeekIndicator": {
+    "message": "진행 막대 위에 표시되는 초 숨기기"
+  },
+  "youtubeHideEndCards": {
+    "message": "동영상 끝의 카드 숨기기"
+  },
+  "youtubeHideEndVideos": {
+    "message": "동영상이 끝난 뒤 추천 목록 숨기기"
+  },
+  "youtubeAlwaysTheater": {
+    "message": "동영상을 YouTube의 영화관 모드로 열기"
+  },
+  "youtubeRelatedBelow": {
+    "message": "관련 동영상이 아래에 있을 때만"
+  },
+  "youtubeSmallRelated": {
+    "message": "관련 동영상에 작은 미리보기 사용"
+  },
+  "youtubeExpandDescription": {
+    "message": "각 동영상의 설명 펼치기"
+  },
+  "youtubeHideShare": {
+    "message": "«공유», «Thanks», «클립» 숨기기"
+  },
+  "youtubeHideComments": {
+    "message": "댓글 숨기기"
+  },
+  "youtubeHideChat": {
+    "message": "라이브 채팅 숨기기"
+  },
+  "youtubeSnapshotFormat": {
+    "message": "이미지 형식"
+  },
+  "youtubeGuideYouFirst": {
+    "message": "구독보다 «내 페이지»를 먼저 표시"
+  },
+  "youtubeGuideYouLinks": {
+    "message": "«내 페이지»에 있는 모든 링크 표시"
+  },
+  "youtubeHideGuideSubscriptions": {
+    "message": "사이드바의 채널 숨기기"
+  },
+  "youtubeHideLatest": {
+    "message": "구독에서 최신 막대 숨기기"
+  },
+  "youtubeHideCreate": {
+    "message": "만들기 버튼 숨기기"
+  },
+  "youtubeThemeDevice": {
+    "message": "기기와 같게"
+  },
+  "youtubeThemeLight": {
+    "message": "밝게"
+  },
+  "youtubeThemeDark": {
+    "message": "어둡게"
+  },
+  "youtubeNativeThemeHint": {
+    "message": "YouTube의 자체 설정을 바꾸며, 페이지를 다시 불러옵니다."
+  },
+  "youtubePlainTitles": {
+    "message": "제목에 일반 글꼴 사용"
+  },
+  "youtubeHideExplore": {
+    "message": "«탐색» 버튼 숨기기"
+  },
+  "youtubeShowChannel": {
+    "message": "채널 표시"
+  },
+  "youtubeMiniplayer": {
+    "message": "미니 플레이어"
   }
 }

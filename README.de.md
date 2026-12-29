@@ -68,12 +68,13 @@ Der Switcher merkt sich, was du von dort öffnest: Ein Lesezeichen, das du oft u
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | nächste / vorherige Suchmaschine |
 | <kbd>Esc</kbd> | schließen |
 
-Vier Befehle, die du im Switcher tippst. Sie funktionieren auch über den Button in der Symbolleiste, auf der Website des aktiven Tabs, und ihre Wörter kannst du unter Einstellungen › Switcher ändern:
+Fünf Befehle, die du im Switcher tippst. Sie funktionieren auch über den Button in der Symbolleiste, auf der Website des aktiven Tabs, und ihre Wörter kannst du unter Einstellungen › Switcher ändern:
 
 | Befehl | |
 |---|---|
 | `pz` | Dunkelmodus für die aktuelle Website ein- oder ausschalten |
 | `px` | das Stylesheet für die aktuelle Website ein- oder ausschalten |
+| `pe` | die aktuelle Website ausschließen: sie lädt, als wäre sobrio nicht da, bis du `pe` erneut tippst |
 | `pd` | Dunkelmodus und das Stylesheet überall für 3 Minuten aus, dann schalten sie sich von allein wieder ein; eine Zahl direkt danach legt die Minuten fest (`pd15`, von 1 bis 999), und `pd` während einer Pause beendet sie |
 | `settings` | die Einstellungen (`options` funktioniert auch) |
 
@@ -87,9 +88,19 @@ Browser lassen den Fokus in einem neuen Tab in der Adressleiste, und keine Erwei
 
 ### Ein ruhigeres YouTube
 
-Unter Einstellungen › YouTube kannst du Shorts ausblenden, geteilte Shorts im regulären Player öffnen, vollständige Videotitel anzeigen und das Logo auf Abos öffnen lassen. Eigene Schalter blenden Shopping, ähnliche Videos, Abspann und Karten, zusätzliche Vorschläge in der Suche, Kommentare und Chat sowie Inlinevorschauen aus. Ist Startseiten Feed ausblenden eingeschaltet, öffnet YouTube auf den Abos. Die Schaltfläche Startseite öffnet weiterhin den ganzen Feed. Ist Shorts ausblenden eingeschaltet, öffnet der Shorts-Feed die Abos. Schalte auch die Option für den regulären Player ein, um einen einzelnen Short über einen direkten Link zu sehen. Auf breiten Bildschirmen kannst du Startseite und Abos auf 16 sichtbare Videos in einem Raster mit vier Spalten begrenzen und die Seitenleiste und den Abo-Feed aufräumen. Beschreibungen klappen auf, wenn du ein Video öffnest. Sind Kommentare ausgeblendet, tippe im Switcher `yt$comments`, um sie fünf Minuten lang zu zeigen; statt `yt` nimmst du dann den Titel deines YouTube-Lesezeichens. Live-Chat und Wiederholungen bleiben ausgeblendet. Alle YouTube-Schalter sind standardmäßig aus und gelten auch während einer vorübergehenden Freigabe der Seite, wenn sie eingeschaltet sind.
+Unter Einstellungen › YouTube gibt es zehn Gruppen von Optionen, und alle sind zunächst ausgeschaltet: Solange du keine einschaltest, bleibt YouTube, wie es ist.
 
-Der Reiter YouTube bietet außerdem Filter für angesehene Videos, Kanäle und Videoarten, Raster- und Listenansicht, die Darstellung von YouTube und die Steuerung des Players, einen Kinomodus, der das Video über Schwarz zentriert und nur die Suchleiste darüber lässt, den Originalton, Anpassungen für Kanäle und Shorts sowie Werkzeuge, um ein Videobild oder das Transkript zu speichern. YouTube zeigt je nach Gerät, Sprache und Kontovariante unterschiedliche Steuerelemente und Angaben. Die Optionen nutzen die Steuerelemente und Beschriftungen, die auf der aktuellen Seite verfügbar sind. Um einen Kanal wiederherzustellen, entferne seinen Pfad aus der Liste der verborgenen Kanalpfade in den Einstellungen.
+Shorts ausblenden oder sie im regulären Player öffnen. Ist Shorts ausblenden eingeschaltet, öffnet der Shorts-Feed die Abos; schalte zusätzlich die Option für den regulären Player ein, um einen einzelnen Short über einen direkten Link zu sehen. Ist Startseiten-Feed ausblenden eingeschaltet, öffnet YouTube auf den Abos, und die Schaltfläche Startseite öffnet weiterhin den ganzen Feed. Auch das Logo kann die Abos öffnen.
+
+Filter blenden Mixes, Playlists, Filme, kommende Videos, Livestreams und ihre Aufzeichnungen aus sowie Videos nur für Mitglieder, maschinell synchronisierte Videos, Videos mit wenigen Aufrufen oder bereits angesehene. Das Menü jedes Videos kann einen Eintrag *Kanal ausblenden* bekommen, und die Liste in den Einstellungen holt einen Kanal zurück. Eigene Schalter blenden gesponserte Videos, Premium-Angebote, Shopping, ähnliche Videos, Endkarten, die Vorschläge am Ende, zusätzliche Vorschläge in der Suche, Kommentare, Live-Chat und Inlinevorschauen aus.
+
+Vollständige Titel anzeigen, Startseite und Abos als Liste oder in den Spalten anzeigen, die du willst, auf 16 Videos begrenzen (vier Spalten auf breiten Bildschirmen), die Größe der Vorschaubilder in der Suche wählen und die Seitenleiste aufräumen.
+
+Im Player die Videoqualität festlegen, den Originalton statt einer Synchronisation wählen, die automatische Wiedergabe ausschalten, die bisherigen Steuerelemente von YouTube oder einen Kinomodus verwenden, der das Video über Schwarz zentriert und nur die Suchleiste darüber lässt, und Schaltflächen hinzufügen, um ein Bild oder das Transkript zu speichern. Beschreibungen können sich von selbst öffnen. Der bisherige Player von YouTube und sein Design brauchen ein erneutes Laden der Seite.
+
+Sind Kommentare ausgeblendet, tippe im Switcher `yt$comments`, um sie fünf Minuten lang zu zeigen; statt `yt` nimmst du dann den Titel deines YouTube-Lesezeichens. Live-Chat und seine Wiederholungen haben einen eigenen Schalter. Was du einschaltest, gilt auch während einer vorübergehenden Freigabe einer gesperrten Website.
+
+YouTube liefert je nach Gerät, Sprache und Konto unterschiedliche Seiten, daher wirkt eine Option nur dort, wo YouTube zeigt, was sie ändert.
 
 Dank an [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) und seinen Macher insin, die diese Bedienelemente inspiriert haben.
 
@@ -107,13 +118,13 @@ Nimm in den Einstellungen eine Tastenkombination auf und wähle, was sie tut: de
 
 ![Die Einstellungen, auf dem Reiter Stil: eine Liste von Schaltern neben den Reitern Stil, Dunkelmodus, Ausnahmen, Switcher, Tastenkürzel, Neuer Tab, Medien und Statistik.](docs/screens/settings.png)
 
-`settings` im Switcher oder die Einstellungen der Erweiterung in `about:addons` / `chrome://extensions`. Ein Reiter pro Bereich: Stil, Dunkelmodus, Ausnahmen, Switcher, Tastenkürzel, Neuer Tab, Medien und Statistik. Jede Änderung wird sofort gespeichert und gilt sofort für offene Tabs.
+`settings` im Switcher oder die Einstellungen der Erweiterung in `about:addons` / `chrome://extensions`. Ein Reiter pro Bereich: Stil, Dunkelmodus, Ausnahmen, Switcher, Tastenkürzel, Neuer Tab, Medien, YouTube, Website-Sperre und Statistik. Jede Änderung wird sofort gespeichert und gilt sofort für offene Tabs.
 
 Eine Sicherung unten auf jedem Reiter speichert alles (Einstellungen, Ausnahmen, Tastenkürzel und das Gedächtnis des Switchers) in eine Datei und stellt es in einem anderen Browser wieder her. Die Willkommensanleitung, die sich bei der Installation einmal öffnet, ist ebenfalls dabei.
 
-Lokale Adressen (`localhost`, `127.0.0.1`, `192.168.x`, `.local`-Namen und der Rest deines Rechners oder Netzwerks) bleiben standardmäßig unberührt, damit deine eigene Arbeit so aussieht, wie sie ist; ein Schalter oben im Reiter Ausnahmen ändert das.
+Lokale Adressen (`localhost`, `127.0.0.1`, `192.168.x`, `.local`-Namen und der Rest deines Rechners oder Netzwerks, auf jedem Port) sind standardmäßig ausgeschlossen, damit deine eigene Arbeit so aussieht, wie sie ist; ein Schalter oben im Reiter Ausnahmen ändert das.
 
-Ausnahmen nehmen Websites als `example.com` (nur diese Website) oder `*.example.com` (die Website und ihre Subdomains) auf, getrennt für das Stylesheet und für den Dunkelmodus. Eine dritte Liste behält die eigenen Animationen und Übergänge einer Website, während der Rest des Stylesheets gilt; sie beginnt mit `chatgpt.com`, dessen Ansicht beim Schreiben verrutscht, wenn seine Animationen gekürzt werden.
+Ausnahmen nehmen Websites als `example.com` (nur diese Website) oder `*.example.com` (die Website und ihre Subdomains) auf. Die erste Liste, die `pe` füllt, schließt eine Website von allem aus, was sobrio mit einer Seite macht: kein Dunkelmodus, kein Stylesheet, keine YouTube-Steuerelemente, keine Medien-Geschwindigkeit, keine Tastenkürzel, keine Magnet-Links. Nur der Switcher, wenn du ihn öffnest, und deine gesperrten Websites funktionieren dort weiter. Sie beginnt mit `*.songsterr.com` und `*.vondiego.com`; entferne sie, wenn du willst. Zwei weitere Listen lassen nur das Stylesheet oder nur den Dunkelmodus aus. Die letzte behält die eigenen Animationen und Übergänge einer Website, während der Rest des Stylesheets gilt; sie beginnt mit `chatgpt.com`, dessen Ansicht beim Schreiben verrutscht, wenn seine Animationen gekürzt werden.
 
 ### Mit `userContent.css` gestalten
 

@@ -806,14 +806,11 @@
   "youtubeHideRelated": {
     "message": "Hide related videos"
   },
-  "youtubeHideEndScreen": {
-    "message": "Hide end screens and video cards"
-  },
   "youtubeCleanSearch": {
     "message": "Hide extra recommendations in search"
   },
   "youtubeHidePrompts": {
-    "message": "Hide comments, prompts and chat"
+    "message": "Hide prompts and surveys"
   },
   "youtubePausePreviews": {
     "message": "Hide inline video previews"
@@ -825,7 +822,7 @@
     "message": "Clean up the sidebar and Subscriptions"
   },
   "youtubePrioritizeSubscriptions": {
-    "message": "Restore Subscriptions in the main menu"
+    "message": "Keep You and Subscriptions open in the sidebar"
   },
   "youtubeCleanFeeds": {
     "message": "Hide suggestions and posts in feeds"
@@ -870,10 +867,10 @@
     "message": "Remove videos marked Not interested"
   },
   "youtubeHideChannels": {
-    "message": "Show controls to hide or restore channels"
+    "message": "Add Hide channel to the menu of each video"
   },
   "youtubeHiddenChannels": {
-    "message": "Hidden channel paths, one per line"
+    "message": "Hidden channels"
   },
   "youtubeListHome": {
     "message": "Use list view in Home"
@@ -889,9 +886,6 @@
   },
   "youtubeMobileGrid": {
     "message": "Use a grid in mobile Subscriptions and search"
-  },
-  "youtubeSmallSearch": {
-    "message": "Use smaller thumbnails in search"
   },
   "youtubeHidePlaceholders": {
     "message": "Hide empty grid placeholders"
@@ -921,7 +915,7 @@
     "message": "Hide AI summaries"
   },
   "youtubeHideAiChapters": {
-    "message": "Hide automatically generated chapters when identified"
+    "message": "Hide automatically generated chapters"
   },
   "youtubeHideGifs": {
     "message": "Hide animated images in comments"
@@ -981,7 +975,7 @@
     "message": "Use a solid progress bar"
   },
   "youtubeClassicControls": {
-    "message": "Use compact player controls"
+    "message": "Use YouTube's previous player controls"
   },
   "youtubeFullscreenControls": {
     "message": "Hide extra full screen controls"
@@ -997,9 +991,6 @@
   },
   "youtubeCompactPlay": {
     "message": "Use a compact Play button"
-  },
-  "youtubeControlsBackdrop": {
-    "message": "Darken the player controls background"
   },
   "youtubeFullscreenTitle": {
     "message": "Hide the full screen title"
@@ -1093,5 +1084,155 @@
   },
   "youtubeHideChannel": {
     "message": "Hide channel"
+  },
+  "youtubeGroupPromos": {
+    "message": "Ads and promotions"
+  },
+  "youtubeGroupFilters": {
+    "message": "Video filters"
+  },
+  "youtubeGroupShorts": {
+    "message": "Shorts"
+  },
+  "youtubeGroupPlayback": {
+    "message": "Playback"
+  },
+  "youtubeGroupChannels": {
+    "message": "Channels"
+  },
+  "youtubeHideSponsored": {
+    "message": "Hide sponsored videos and banners"
+  },
+  "youtubeHideSponsoredHint": {
+    "message": "Not the ads that play inside a video."
+  },
+  "youtubeHidePremium": {
+    "message": "Hide YouTube Premium offers"
+  },
+  "youtubeHideMixesHint": {
+    "message": "Songs that start a Mix stay, and open without it."
+  },
+  "youtubeNever": {
+    "message": "Never"
+  },
+  "youtubeHiddenChannelsHelp": {
+    "message": "Their videos do not show in Home, in search or beside a video. Subscriptions keeps them."
+  },
+  "youtubeInvalidChannel": {
+    "message": "Write the @name of a channel or paste its address."
+  },
+  "youtubeListChannelHeaders": {
+    "message": "Show the channel above each video"
+  },
+  "youtubeSearchSize": {
+    "message": "Thumbnail size in search"
+  },
+  "youtubeSizeMedium": {
+    "message": "Medium"
+  },
+  "youtubeSizeSmall": {
+    "message": "Small"
+  },
+  "youtubeSizeXsmall": {
+    "message": "Extra small"
+  },
+  "youtubeShortsNoScroll": {
+    "message": "Do not scroll to the next Short"
+  },
+  "youtubeVideoQuality": {
+    "message": "Video quality"
+  },
+  "youtubeQualityHighest": {
+    "message": "Highest"
+  },
+  "youtubeReloadHint": {
+    "message": "Applies once the page is loaded again."
+  },
+  "youtubeControlsBackground": {
+    "message": "Background of the player controls"
+  },
+  "youtubeBackgroundDark": {
+    "message": "Dark"
+  },
+  "youtubeBackgroundBlur": {
+    "message": "Blurred"
+  },
+  "youtubeBackgroundTransparent": {
+    "message": "Transparent"
+  },
+  "youtubeSeekControls": {
+    "message": "Keep the controls visible while seeking"
+  },
+  "youtubeHideSeekIndicator": {
+    "message": "Hide the seconds shown on the progress bar"
+  },
+  "youtubeHideEndCards": {
+    "message": "Hide the cards at the end of a video"
+  },
+  "youtubeHideEndVideos": {
+    "message": "Hide suggestions after a video ends"
+  },
+  "youtubeAlwaysTheater": {
+    "message": "Open videos in YouTube's theater mode"
+  },
+  "youtubeRelatedBelow": {
+    "message": "Only when they are below the video"
+  },
+  "youtubeSmallRelated": {
+    "message": "Use smaller thumbnails in related videos"
+  },
+  "youtubeExpandDescription": {
+    "message": "Open the description of each video"
+  },
+  "youtubeHideShare": {
+    "message": "Hide Share, Thanks and Clip"
+  },
+  "youtubeHideComments": {
+    "message": "Hide comments"
+  },
+  "youtubeHideChat": {
+    "message": "Hide live chat"
+  },
+  "youtubeSnapshotFormat": {
+    "message": "Image format"
+  },
+  "youtubeGuideYouFirst": {
+    "message": "Show You before Subscriptions"
+  },
+  "youtubeGuideYouLinks": {
+    "message": "Show every link in You"
+  },
+  "youtubeHideGuideSubscriptions": {
+    "message": "Hide the channels in the sidebar"
+  },
+  "youtubeHideLatest": {
+    "message": "Hide the Latest bar in Subscriptions"
+  },
+  "youtubeHideCreate": {
+    "message": "Hide the Create button"
+  },
+  "youtubeThemeDevice": {
+    "message": "Same as the device"
+  },
+  "youtubeThemeLight": {
+    "message": "Light"
+  },
+  "youtubeThemeDark": {
+    "message": "Dark"
+  },
+  "youtubeNativeThemeHint": {
+    "message": "Changes YouTube's own setting, which loads the page again."
+  },
+  "youtubePlainTitles": {
+    "message": "Use the regular font in titles"
+  },
+  "youtubeHideExplore": {
+    "message": "Hide the Explore button"
+  },
+  "youtubeShowChannel": {
+    "message": "Show channel"
+  },
+  "youtubeMiniplayer": {
+    "message": "Miniplayer"
   }
 }

@@ -540,6 +540,27 @@
   "mediaPauseAutoplay": {
     "message": "Mettre en pause les vidéos et l'audio qui se lancent seuls"
   },
+  "magnetEnable": {
+    "message": "Envoyer les liens magnet cliqués à qBittorrent"
+  },
+  "magnetServer": {
+    "message": "Adresse du serveur"
+  },
+  "magnetKey": {
+    "message": "Clé API"
+  },
+  "magnetSave": {
+    "message": "Enregistrer"
+  },
+  "magnetSaved": {
+    "message": "Paramètres enregistrés"
+  },
+  "magnetSent": {
+    "message": "Lien magnet envoyé"
+  },
+  "magnetFailed": {
+    "message": "Impossible d'envoyer le lien magnet"
+  },
   "toastSpeedOff": {
     "message": "La vitesse des médias est désactivée dans les paramètres"
   },
@@ -722,27 +743,6 @@
   "localLeftAlone": {
     "message": "Les adresses locales ne sont pas touchées : modifiez-le dans les paramètres"
   },
-  "magnetEnable": {
-    "message": "Envoyer les liens magnet cliqués à qBittorrent"
-  },
-  "magnetServer": {
-    "message": "Adresse du serveur"
-  },
-  "magnetKey": {
-    "message": "Clé API"
-  },
-  "magnetSave": {
-    "message": "Enregistrer"
-  },
-  "magnetSaved": {
-    "message": "Paramètres enregistrés"
-  },
-  "magnetSent": {
-    "message": "Lien magnet envoyé"
-  },
-  "magnetFailed": {
-    "message": "Impossible d'envoyer le lien magnet"
-  },
   "tab_blocking": {
     "message": "Blocage de sites"
   },
@@ -806,14 +806,11 @@
   "youtubeHideRelated": {
     "message": "Masquer les vidéos associées"
   },
-  "youtubeHideEndScreen": {
-    "message": "Masquer les écrans de fin et les fiches vidéo"
-  },
   "youtubeCleanSearch": {
     "message": "Masquer les recommandations supplémentaires dans la recherche"
   },
   "youtubeHidePrompts": {
-    "message": "Masquer les commentaires, les suggestions et le chat"
+    "message": "Masquer les invitations et les sondages"
   },
   "youtubePausePreviews": {
     "message": "Masquer les aperçus vidéo intégrés"
@@ -825,7 +822,7 @@
     "message": "Épurer la barre latérale et les abonnements"
   },
   "youtubePrioritizeSubscriptions": {
-    "message": "Remettre les abonnements dans le menu principal"
+    "message": "Garder « Vous » et Abonnements ouverts dans la barre latérale"
   },
   "youtubeCleanFeeds": {
     "message": "Masquer les suggestions et les publications dans les fils"
@@ -870,10 +867,10 @@
     "message": "Retirer les vidéos marquées « Pas intéressé »"
   },
   "youtubeHideChannels": {
-    "message": "Afficher les commandes pour masquer ou rétablir des chaînes"
+    "message": "Ajouter Masquer la chaîne au menu de chaque vidéo"
   },
   "youtubeHiddenChannels": {
-    "message": "Chemins des chaînes masquées, un par ligne"
+    "message": "Chaînes masquées"
   },
   "youtubeListHome": {
     "message": "Afficher l’Accueil en liste"
@@ -889,9 +886,6 @@
   },
   "youtubeMobileGrid": {
     "message": "Utiliser une grille dans les abonnements mobiles et la recherche"
-  },
-  "youtubeSmallSearch": {
-    "message": "Utiliser des miniatures plus petites dans la recherche"
   },
   "youtubeHidePlaceholders": {
     "message": "Masquer les emplacements vides de la grille"
@@ -921,7 +915,7 @@
     "message": "Masquer les résumés par IA"
   },
   "youtubeHideAiChapters": {
-    "message": "Masquer les chapitres générés automatiquement lorsqu’ils sont détectés"
+    "message": "Masquer les chapitres générés automatiquement"
   },
   "youtubeHideGifs": {
     "message": "Masquer les images animées dans les commentaires"
@@ -981,7 +975,7 @@
     "message": "Utiliser une barre de progression unie"
   },
   "youtubeClassicControls": {
-    "message": "Utiliser des commandes de lecteur compactes"
+    "message": "Utiliser les commandes du lecteur précédentes de YouTube"
   },
   "youtubeFullscreenControls": {
     "message": "Masquer les commandes supplémentaires en plein écran"
@@ -990,16 +984,13 @@
     "message": "Masquer « Plus de vidéos » en plein écran"
   },
   "youtubeRestoreMini": {
-    "message": "Afficher le bouton du mini lecteur"
+    "message": "Afficher le bouton du lecteur réduit"
   },
   "youtubeCornerFullscreen": {
     "message": "Utiliser le coin du lecteur pour passer en plein écran"
   },
   "youtubeCompactPlay": {
     "message": "Utiliser un bouton Lecture compact"
-  },
-  "youtubeControlsBackdrop": {
-    "message": "Assombrir l’arrière-plan des commandes du lecteur"
   },
   "youtubeFullscreenTitle": {
     "message": "Masquer le titre en plein écran"
@@ -1093,5 +1084,155 @@
   },
   "youtubeHideChannel": {
     "message": "Masquer la chaîne"
+  },
+  "youtubeGroupPromos": {
+    "message": "Publicités et promotions"
+  },
+  "youtubeGroupFilters": {
+    "message": "Filtres de vidéos"
+  },
+  "youtubeGroupShorts": {
+    "message": "Shorts"
+  },
+  "youtubeGroupPlayback": {
+    "message": "Lecture"
+  },
+  "youtubeGroupChannels": {
+    "message": "Chaînes"
+  },
+  "youtubeHideSponsored": {
+    "message": "Masquer les vidéos sponsorisées et les bannières"
+  },
+  "youtubeHideSponsoredHint": {
+    "message": "Pas les publicités qui passent dans une vidéo."
+  },
+  "youtubeHidePremium": {
+    "message": "Masquer les offres YouTube Premium"
+  },
+  "youtubeHideMixesHint": {
+    "message": "Les chansons qui lancent un mix restent visibles, et leur ouverture ne joue que la chanson, sans mix après."
+  },
+  "youtubeNever": {
+    "message": "Jamais"
+  },
+  "youtubeHiddenChannelsHelp": {
+    "message": "Leurs vidéos n’apparaissent ni dans Accueil, ni dans la recherche, ni à côté d’une vidéo. Abonnements les garde."
+  },
+  "youtubeInvalidChannel": {
+    "message": "Saisissez le @nom d’une chaîne ou collez son adresse."
+  },
+  "youtubeListChannelHeaders": {
+    "message": "Afficher la chaîne au-dessus de chaque vidéo"
+  },
+  "youtubeSearchSize": {
+    "message": "Taille des miniatures dans la recherche"
+  },
+  "youtubeSizeMedium": {
+    "message": "Moyenne"
+  },
+  "youtubeSizeSmall": {
+    "message": "Petite"
+  },
+  "youtubeSizeXsmall": {
+    "message": "Très petite"
+  },
+  "youtubeShortsNoScroll": {
+    "message": "Ne pas passer au Short suivant"
+  },
+  "youtubeVideoQuality": {
+    "message": "Qualité vidéo"
+  },
+  "youtubeQualityHighest": {
+    "message": "Maximale"
+  },
+  "youtubeReloadHint": {
+    "message": "S’applique une fois la page rechargée."
+  },
+  "youtubeControlsBackground": {
+    "message": "Fond des commandes du lecteur"
+  },
+  "youtubeBackgroundDark": {
+    "message": "Sombre"
+  },
+  "youtubeBackgroundBlur": {
+    "message": "Flou"
+  },
+  "youtubeBackgroundTransparent": {
+    "message": "Transparent"
+  },
+  "youtubeSeekControls": {
+    "message": "Garder les commandes visibles pendant qu’on avance ou recule dans la vidéo"
+  },
+  "youtubeHideSeekIndicator": {
+    "message": "Masquer les secondes affichées sur la barre de progression"
+  },
+  "youtubeHideEndCards": {
+    "message": "Masquer les cartes à la fin d’une vidéo"
+  },
+  "youtubeHideEndVideos": {
+    "message": "Masquer les suggestions après la fin d’une vidéo"
+  },
+  "youtubeAlwaysTheater": {
+    "message": "Ouvrir les vidéos en mode cinéma de YouTube"
+  },
+  "youtubeRelatedBelow": {
+    "message": "Seulement quand elles sont sous la vidéo"
+  },
+  "youtubeSmallRelated": {
+    "message": "Utiliser des miniatures plus petites dans les vidéos associées"
+  },
+  "youtubeExpandDescription": {
+    "message": "Ouvrir la description de chaque vidéo"
+  },
+  "youtubeHideShare": {
+    "message": "Masquer « Partager », « Merci » et « Clip »"
+  },
+  "youtubeHideComments": {
+    "message": "Masquer les commentaires"
+  },
+  "youtubeHideChat": {
+    "message": "Masquer le chat en direct"
+  },
+  "youtubeSnapshotFormat": {
+    "message": "Format de l’image"
+  },
+  "youtubeGuideYouFirst": {
+    "message": "Afficher « Vous » avant Abonnements"
+  },
+  "youtubeGuideYouLinks": {
+    "message": "Afficher tous les liens dans « Vous »"
+  },
+  "youtubeHideGuideSubscriptions": {
+    "message": "Masquer les chaînes de la barre latérale"
+  },
+  "youtubeHideLatest": {
+    "message": "Masquer la barre Dernières dans Abonnements"
+  },
+  "youtubeHideCreate": {
+    "message": "Masquer le bouton Créer"
+  },
+  "youtubeThemeDevice": {
+    "message": "Comme l’appareil"
+  },
+  "youtubeThemeLight": {
+    "message": "Clair"
+  },
+  "youtubeThemeDark": {
+    "message": "Sombre"
+  },
+  "youtubeNativeThemeHint": {
+    "message": "Modifie le réglage de YouTube, ce qui recharge la page."
+  },
+  "youtubePlainTitles": {
+    "message": "Utiliser la police normale dans les titres"
+  },
+  "youtubeHideExplore": {
+    "message": "Masquer le bouton « Explorer »"
+  },
+  "youtubeShowChannel": {
+    "message": "Afficher la chaîne"
+  },
+  "youtubeMiniplayer": {
+    "message": "Lecteur réduit"
   }
 }

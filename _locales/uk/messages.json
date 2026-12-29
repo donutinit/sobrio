@@ -351,6 +351,27 @@
   "tab_media": {
     "message": "Медіа"
   },
+  "magnetEnable": {
+    "message": "Надсилати натиснуті magnet-посилання до qBittorrent"
+  },
+  "magnetServer": {
+    "message": "Адреса сервера"
+  },
+  "magnetKey": {
+    "message": "Ключ API"
+  },
+  "magnetSave": {
+    "message": "Зберегти"
+  },
+  "magnetSaved": {
+    "message": "Налаштування збережено"
+  },
+  "magnetSent": {
+    "message": "Magnet-посилання надіслано"
+  },
+  "magnetFailed": {
+    "message": "Не вдалося надіслати magnet-посилання"
+  },
   "tab_stats": {
     "message": "Статистика"
   },
@@ -722,27 +743,6 @@
   "localLeftAlone": {
     "message": "Локальні адреси не чіпаються: змінити це можна в налаштуваннях"
   },
-  "magnetEnable": {
-    "message": "Надсилати натиснуті magnet-посилання до qBittorrent"
-  },
-  "magnetServer": {
-    "message": "Адреса сервера"
-  },
-  "magnetKey": {
-    "message": "Ключ API"
-  },
-  "magnetSave": {
-    "message": "Зберегти"
-  },
-  "magnetSaved": {
-    "message": "Налаштування збережено"
-  },
-  "magnetSent": {
-    "message": "Magnet-посилання надіслано"
-  },
-  "magnetFailed": {
-    "message": "Не вдалося надіслати magnet-посилання"
-  },
   "tab_blocking": {
     "message": "Блокування сайтів"
   },
@@ -806,14 +806,11 @@
   "youtubeHideRelated": {
     "message": "Приховати схожі відео"
   },
-  "youtubeHideEndScreen": {
-    "message": "Приховати кінцеві заставки й картки відео"
-  },
   "youtubeCleanSearch": {
     "message": "Приховати додаткові рекомендації в пошуку"
   },
   "youtubeHidePrompts": {
-    "message": "Приховати коментарі, підказки й чат"
+    "message": "Приховати запити й опитування"
   },
   "youtubePausePreviews": {
     "message": "Приховати вбудовані попередні перегляди відео"
@@ -825,7 +822,7 @@
     "message": "Упорядкувати бічну панель і Підписки"
   },
   "youtubePrioritizeSubscriptions": {
-    "message": "Повернути Підписки в головне меню"
+    "message": "Залишати «Ви» і «Підписки» відкритими на бічній панелі"
   },
   "youtubeCleanFeeds": {
     "message": "Приховати рекомендації й дописи у стрічках"
@@ -870,10 +867,10 @@
     "message": "Прибрати відео з позначкою «Не цікаво»"
   },
   "youtubeHideChannels": {
-    "message": "Показувати елементи керування для приховування й відновлення каналів"
+    "message": "Додавати «Приховати канал» до меню кожного відео"
   },
   "youtubeHiddenChannels": {
-    "message": "Шляхи прихованих каналів, по одному в рядку"
+    "message": "Приховані канали"
   },
   "youtubeListHome": {
     "message": "Використовувати список на Головній"
@@ -889,9 +886,6 @@
   },
   "youtubeMobileGrid": {
     "message": "Використовувати сітку в мобільних Підписках і пошуку"
-  },
-  "youtubeSmallSearch": {
-    "message": "Використовувати менші мініатюри в пошуку"
   },
   "youtubeHidePlaceholders": {
     "message": "Приховувати порожні місця в сітці"
@@ -921,7 +915,7 @@
     "message": "Приховувати підсумки від ШІ"
   },
   "youtubeHideAiChapters": {
-    "message": "Приховувати автоматично створені розділи, якщо їх розпізнано"
+    "message": "Приховувати автоматично створені розділи"
   },
   "youtubeHideGifs": {
     "message": "Приховувати анімовані зображення в коментарях"
@@ -981,7 +975,7 @@
     "message": "Використовувати суцільну смугу відтворення"
   },
   "youtubeClassicControls": {
-    "message": "Використовувати компактні елементи керування програвачем"
+    "message": "Використовувати попередні елементи керування програвачем від YouTube"
   },
   "youtubeFullscreenControls": {
     "message": "Приховувати додаткові елементи керування в повноекранному режимі"
@@ -997,9 +991,6 @@
   },
   "youtubeCompactPlay": {
     "message": "Використовувати компактну кнопку відтворення"
-  },
-  "youtubeControlsBackdrop": {
-    "message": "Затемнювати тло елементів керування програвачем"
   },
   "youtubeFullscreenTitle": {
     "message": "Приховувати назву в повноекранному режимі"
@@ -1093,5 +1084,155 @@
   },
   "youtubeHideChannel": {
     "message": "Приховати канал"
+  },
+  "youtubeGroupPromos": {
+    "message": "Реклама й промо"
+  },
+  "youtubeGroupFilters": {
+    "message": "Фільтри відео"
+  },
+  "youtubeGroupShorts": {
+    "message": "Shorts"
+  },
+  "youtubeGroupPlayback": {
+    "message": "Відтворення"
+  },
+  "youtubeGroupChannels": {
+    "message": "Канали"
+  },
+  "youtubeHideSponsored": {
+    "message": "Приховувати спонсоровані відео й банери"
+  },
+  "youtubeHideSponsoredHint": {
+    "message": "Не реклама, що відтворюється всередині відео."
+  },
+  "youtubeHidePremium": {
+    "message": "Приховувати пропозиції YouTube Premium"
+  },
+  "youtubeHideMixesHint": {
+    "message": "Пісні, які починають Мікс, лишаються і відкриваються без нього."
+  },
+  "youtubeNever": {
+    "message": "Ніколи"
+  },
+  "youtubeHiddenChannelsHelp": {
+    "message": "Їхні відео не показуються на «Головній», у пошуку чи поруч із відео. «Підписки» їх залишають."
+  },
+  "youtubeInvalidChannel": {
+    "message": "Напишіть @назву каналу або вставте його адресу."
+  },
+  "youtubeListChannelHeaders": {
+    "message": "Показувати канал над кожним відео"
+  },
+  "youtubeSearchSize": {
+    "message": "Розмір мініатюр у пошуку"
+  },
+  "youtubeSizeMedium": {
+    "message": "Середній"
+  },
+  "youtubeSizeSmall": {
+    "message": "Малий"
+  },
+  "youtubeSizeXsmall": {
+    "message": "Дуже малий"
+  },
+  "youtubeShortsNoScroll": {
+    "message": "Не переходити до наступного Shorts"
+  },
+  "youtubeVideoQuality": {
+    "message": "Якість відео"
+  },
+  "youtubeQualityHighest": {
+    "message": "Найвища"
+  },
+  "youtubeReloadHint": {
+    "message": "Застосовується після повторного завантаження сторінки."
+  },
+  "youtubeControlsBackground": {
+    "message": "Фон елементів керування програвачем"
+  },
+  "youtubeBackgroundDark": {
+    "message": "Темний"
+  },
+  "youtubeBackgroundBlur": {
+    "message": "Розмитий"
+  },
+  "youtubeBackgroundTransparent": {
+    "message": "Прозорий"
+  },
+  "youtubeSeekControls": {
+    "message": "Залишати елементи керування видимими під час перемотування"
+  },
+  "youtubeHideSeekIndicator": {
+    "message": "Приховувати секунди на смузі відтворення"
+  },
+  "youtubeHideEndCards": {
+    "message": "Приховувати картки в кінці відео"
+  },
+  "youtubeHideEndVideos": {
+    "message": "Приховувати пропозиції після завершення відео"
+  },
+  "youtubeAlwaysTheater": {
+    "message": "Відкривати відео в режимі кінотеатру YouTube"
+  },
+  "youtubeRelatedBelow": {
+    "message": "Лише коли вони під відео"
+  },
+  "youtubeSmallRelated": {
+    "message": "Використовувати менші мініатюри у схожих відео"
+  },
+  "youtubeExpandDescription": {
+    "message": "Відкривати опис кожного відео"
+  },
+  "youtubeHideShare": {
+    "message": "Приховати «Поділитися», «Подякувати» і «Створити кліп»"
+  },
+  "youtubeHideComments": {
+    "message": "Приховати коментарі"
+  },
+  "youtubeHideChat": {
+    "message": "Приховати чат наживо"
+  },
+  "youtubeSnapshotFormat": {
+    "message": "Формат зображення"
+  },
+  "youtubeGuideYouFirst": {
+    "message": "Показувати «Ви» перед «Підписками»"
+  },
+  "youtubeGuideYouLinks": {
+    "message": "Показувати кожне посилання в «Ви»"
+  },
+  "youtubeHideGuideSubscriptions": {
+    "message": "Приховувати канали на бічній панелі"
+  },
+  "youtubeHideLatest": {
+    "message": "Приховувати смугу «Останні» у «Підписках»"
+  },
+  "youtubeHideCreate": {
+    "message": "Приховувати кнопку «Створити»"
+  },
+  "youtubeThemeDevice": {
+    "message": "Як на пристрої"
+  },
+  "youtubeThemeLight": {
+    "message": "Світла"
+  },
+  "youtubeThemeDark": {
+    "message": "Темна"
+  },
+  "youtubeNativeThemeHint": {
+    "message": "Змінює власне налаштування YouTube, і сторінка завантажується знову."
+  },
+  "youtubePlainTitles": {
+    "message": "Використовувати звичайний шрифт у назвах"
+  },
+  "youtubeHideExplore": {
+    "message": "Приховувати кнопку «Що нового»"
+  },
+  "youtubeShowChannel": {
+    "message": "Показувати канал"
+  },
+  "youtubeMiniplayer": {
+    "message": "Мініпрогравач"
   }
 }

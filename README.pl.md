@@ -68,12 +68,13 @@ Zapamiętuje, co z niego otwierasz: zakładka, którą otwierasz często i ostat
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | następna / poprzednia wyszukiwarka |
 | <kbd>Esc</kbd> | zamknij |
 
-Cztery polecenia, wpisywane w switcherze. Działają też z przycisku na pasku narzędzi, na witrynie aktywnej karty, a ich słowa możesz zmienić w Ustawienia › Switcher:
+Pięć poleceń, wpisywanych w switcherze. Działają też z przycisku na pasku narzędzi, na witrynie aktywnej karty, a ich słowa możesz zmienić w Ustawienia › Switcher:
 
 | Polecenie | |
 |---|---|
 | `pz` | tryb ciemny włączony lub wyłączony dla bieżącej witryny |
 | `px` | arkusz stylów włączony lub wyłączony dla bieżącej witryny |
+| `pe` | wyklucza bieżącą witrynę: ładuje się tak, jakby sobrio nie istniało, aż znów wpiszesz `pe` |
 | `pd` | tryb ciemny i arkusz stylów wyłączone we wszystkich witrynach na 3 minuty, potem wracają same; liczba zaraz po nim ustawia minuty (`pd15`, od 1 do 999), a `pd` w trakcie przerwy ją kończy |
 | `settings` | ustawienia (działa też `options`) |
 
@@ -87,9 +88,19 @@ Przeglądarki zostawiają fokus na pasku adresu w nowej karcie i żadne rozszerz
 
 ### Spokojniejszy YouTube
 
-W Ustawieniach › YouTube możesz ukryć Shorts, otwierać udostępnione Shorts w zwykłym odtwarzaczu, pokazywać pełne tytuły filmów i sprawić, by logo otwierało Subskrypcje. Osobne przełączniki ukrywają gadżety i zakupy, powiązane filmy, ekrany końcowe i karty, dodatkowe sugestie w wyszukiwarce, komentarze i czat oraz podglądy filmów odtwarzane w miejscu. Z włączonym *Ukryj kanał główny* otwarcie YouTube prowadzi do Subskrypcji. Przycisk Główna nadal otwiera pełny kanał. Z włączonym *Ukryj Shorts* kanał Shorts otwiera Subskrypcje. Włącz też *Otwieraj Shorts w zwykłym odtwarzaczu*, by obejrzeć pojedynczy Short z bezpośredniego linku. Kanał główny i Subskrypcje możesz ograniczyć do 16 widocznych filmów w siatce z czterema kolumnami na szerokich ekranach, a pasek boczny i kanał subskrypcji uporządkować. Opisy rozwijają się, gdy otworzysz film. Gdy komentarze są ukryte, wpisz w switcherze `yt$comments`, żeby pokazać je na pięć minut, zamiast `yt` używając tytułu twojej zakładki do YouTube. Czat na żywo i nagrania transmisji na żywo zostają ukryte. Wszystkie elementy sterowania YouTube są domyślnie wyłączone i działają też podczas tymczasowego dostępu do witryny, gdy je włączysz.
+Ustawienia › YouTube ma dziesięć grup opcji i wszystkie są domyślnie wyłączone: dopóki nie włączysz którejś, YouTube zostaje taki, jaki jest.
 
-Karta YouTube oferuje też filtry obejrzanych filmów, kanałów i rodzajów wideo, układy siatki i listy, ustawienia wyglądu YouTube i elementów sterowania odtwarzacza, tryb kinowy, który wyśrodkowuje film na czerni z samym paskiem wyszukiwania nad nim, oryginalną ścieżkę dźwiękową, ustawienia kanałów i Shorts oraz narzędzia do zapisu klatki filmu lub transkrypcji. YouTube pokazuje różne elementy sterowania i metadane zależnie od urządzenia, języka i wariantu konta. Opcje korzystają z elementów sterowania i etykiet dostępnych na bieżącej stronie. Żeby przywrócić kanał, usuń jego ścieżkę z listy ukrytych kanałów w ustawieniach.
+Ukryj Shorts albo otwieraj je w zwykłym odtwarzaczu. Przy włączonym Ukryj Shorts kanał Shorts otwiera Subskrypcje; włącz też opcję zwykłego odtwarzacza, by obejrzeć pojedynczego Shorta z bezpośredniego linku. Przy włączonym Ukryj kanał główny otwarcie YouTube prowadzi do Subskrypcji, a przycisk Główna nadal otwiera pełny kanał. Logo też może otwierać Subskrypcje.
+
+Filtry usuwają miksy, playlisty, filmy i seriale, nadchodzące filmy, transmisje na żywo i ich nagrania oraz filmy tylko dla wspierających, z automatycznym dubbingiem, z małą liczbą wyświetleń lub już obejrzane. Menu każdego filmu może dostać wpis *Ukryj kanał*, a lista w ustawieniach przywraca kanał. Osobne przełączniki ukrywają sponsorowane filmy, oferty Premium, zakupy, powiązane filmy, karty końcowe, propozycje na końcu, dodatkowe sugestie w wyszukiwarce, komentarze, czat na żywo i podglądy filmów odtwarzane w miejscu.
+
+Pokaż pełne tytuły, zobacz Główną i Subskrypcje jako listę albo w kolumnach, jakie chcesz, ogranicz je do 16 filmów (cztery kolumny na szerokich ekranach), wybierz rozmiar miniatur w wyszukiwaniu i uporządkuj pasek boczny.
+
+W odtwarzaczu ustaw jakość wideo, oryginalną ścieżkę dźwiękową zamiast dubbingu, wyłącz autoodtwarzanie, poprzednie elementy sterujące YouTube albo tryb kinowy, który wyśrodkowuje film na czerni z samym paskiem wyszukiwania nad nim, i dodaj przyciski zapisywania klatki albo transkrypcji. Opisy mogą otwierać się same. Poprzednie elementy sterujące YouTube i jego wygląd wymagają ponownego załadowania strony.
+
+Gdy komentarze są ukryte, wpisz w switcherze `yt$comments`, żeby pokazać je na pięć minut, używając tytułu twojej zakładki do YouTube zamiast `yt`. Czat na żywo i jego powtórki mają osobny przełącznik. To, co włączysz, działa też podczas tymczasowego wejścia na zablokowaną stronę.
+
+YouTube wyświetla różne strony zależnie od urządzenia, języka i konta, więc opcja działa tylko tam, gdzie YouTube pokazuje to, co zmienia.
 
 Dzięki [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) i jego twórcy, insin, za inspirację tymi opcjami.
 
@@ -105,13 +116,13 @@ Nagraj kombinację klawiszy w ustawieniach i wybierz, co robi: otwiera switcher,
 
 ![Ustawienia na karcie Styl: lista przełączników obok kart Styl, Tryb ciemny, Wyjątki, Switcher, Skróty, Nowa karta, Media i Statystyki.](docs/screens/settings.png)
 
-`settings` w switcherze albo preferencje rozszerzenia w `about:addons` / `chrome://extensions`. Jedna karta na każdą część: Styl, Tryb ciemny, Wyjątki, Switcher, Skróty, Nowa karta, Media i Statystyki. Każda zmiana zapisuje się sama i od razu działa w otwartych kartach.
+`settings` w switcherze albo preferencje rozszerzenia w `about:addons` / `chrome://extensions`. Jedna karta na każdą część: Styl, Tryb ciemny, Wyjątki, Switcher, Skróty, Nowa karta, Media, YouTube, Blokowanie stron i Statystyki. Każda zmiana zapisuje się sama i od razu działa w otwartych kartach.
 
 Kopia zapasowa na dole każdej karty zapisuje wszystko (ustawienia, wyjątki, skróty i pamięć switchera) do pliku i przywraca je w innej przeglądarce. Jest tu też przewodnik powitalny, który otwiera się raz po instalacji.
 
-Adresy lokalne (`localhost`, `127.0.0.1`, `192.168.x`, nazwy `.local` i reszta twojego komputera lub sieci) są domyślnie zostawiane w spokoju, więc twoja własna praca wygląda tak, jak ma wyglądać; przełącznik na górze karty Wyjątki to zmienia.
+Adresy lokalne (`localhost`, `127.0.0.1`, `192.168.x`, nazwy `.local` i reszta twojego komputera lub sieci, na dowolnym porcie) są domyślnie wykluczone, więc twoja własna praca wygląda tak, jak ma wyglądać; przełącznik na górze karty Wyjątki to zmienia.
 
-Wyjątki przyjmują witryny jako `example.com` (tylko ta witryna) albo `*.example.com` (witryna i jej subdomeny), osobno dla arkusza stylów i dla trybu ciemnego. Trzecia lista zachowuje własne animacje i przejścia witryny, podczas gdy reszta CSS sobrio działa; zaczyna się od `chatgpt.com`, którego widok dryfuje podczas pisania, jeśli animacje zostaną wycięte.
+Wyjątki przyjmują witryny jako `example.com` (tylko ta witryna) albo `*.example.com` (witryna i jej subdomeny). Pierwsza lista, ta, którą wypełnia `pe`, wyklucza witrynę ze wszystkiego, co sobrio robi ze stroną: bez trybu ciemnego, bez arkusza stylów, bez elementów sterujących YouTube, bez szybkości mediów, bez skrótów, bez linków magnet. Nadal działają tam tylko switcher, gdy go otworzysz, i zablokowane przez ciebie strony. Zaczyna się od `*.songsterr.com` i `*.vondiego.com`; usuń je, jeśli chcesz. Dwie kolejne listy pomijają tylko arkusz stylów albo tylko tryb ciemny. Ostatnia zachowuje własne animacje i przejścia witryny, podczas gdy reszta arkusza stylów działa; zaczyna się od `chatgpt.com`, którego widok dryfuje podczas pisania, jeśli animacje zostaną wycięte.
 
 ### Motyw z `userContent.css`
 

@@ -68,12 +68,13 @@ Switcher'dan açtıklarınızı hatırlar: sık açtığınız ve yakın zamanda
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | sonraki / önceki arama motoru |
 | <kbd>Esc</kbd> | kapat |
 
-Switcher'a yazılan dört komut. Araç çubuğu düğmesinden de çalışırlar, etkin sekmenin sitesinde. Kelimeleri Ayarlar › Switcher'dan değiştirilebilir:
+Switcher'a yazılan beş komut. Araç çubuğu düğmesinden de çalışırlar, etkin sekmenin sitesinde. Kelimeleri Ayarlar › Switcher'dan değiştirilebilir:
 
 | Komut | |
 |---|---|
 | `pz` | geçerli site için karanlık modu aç ya da kapat |
 | `px` | geçerli site için stil sayfasını aç ya da kapat |
+| `pe` | geçerli siteyi hariç tut: siz `pe` yazana kadar sanki sobrio yokmuş gibi yüklenir |
 | `pd` | her sitede karanlık modu ve stil sayfasını 3 dakika kapat, ardından kendiliğinden yeniden açılır; hemen ardından gelen bir sayı dakikayı belirler (`pd15`, 1 ile 999 arası), duraklatma sırasında `pd` yazmak ise onu bitirir |
 | `settings` | ayarlar (`options` de çalışır) |
 
@@ -87,9 +88,19 @@ Tarayıcılar yeni bir sekmede odağı adres çubuğunda tutar ve hiçbir eklent
 
 ### Daha sakin bir YouTube
 
-Ayarlar › YouTube altında Shorts videolarını gizleyebilir, paylaşılan Shorts'ları normal oynatıcıda açabilir, video başlıklarının tamamını gösterebilir ve YouTube logosunun Abonelikler'i açmasını sağlayabilirsiniz. Ayrı anahtarlar alışveriş önerilerini, ilgili videoları, bitiş ekranlarını ve kartları, aramadaki ek önerileri, yorumları ve sohbeti, satır içi önizlemeleri gizler. *Ana sayfa akışını gizle* açıkken YouTube'u açtığınızda Abonelikler gelir. Ana Sayfa düğmesi yine tam akışı açar. *Shorts videolarını gizle* açıkken Shorts akışı Abonelikler'i açar. Tek bir Short'u doğrudan bağlantıdan izlemek için *Shorts videolarını normal oynatıcıda aç* seçeneğini de açın. Geniş ekranlarda Ana Sayfa ve Abonelikler'i dört sütunluk bir ızgarada en fazla 16 görünür videoyla sınırlayabilir, kenar çubuğunu ve abonelik akışını sadeleştirebilirsiniz. Bir videoyu açtığınızda açıklamalar genişler. Yorumlar gizliyken switcher'a `yt$comments` yazın (`yt` yerine YouTube yer iminizin başlığını kullanın): yorumlar beş dakika boyunca görünür. Canlı sohbet ve tekrarlar gizli kalır. YouTube denetimlerinin hepsi başlangıçta kapalıdır; açıldıklarında geçici bir site geçişinde de uygulanırlar.
+Ayarlar › YouTube altında on grup seçenek var ve hepsi kapalı başlar: siz biri açana kadar YouTube olduğu gibi kalır.
 
-YouTube sekmesinde ayrıca izlenen videolar, kanallar ve video türleri için filtreler; ızgara ve liste görünümleri; YouTube'un kendi tema ve oynatıcı denetimleri; videoyu siyahın ortasında, üstünde yalnızca arama çubuğu olan sinema modu; orijinal ses; kanal ve Shorts ayarları; ayrıca bir video karesini veya transkripti kaydetme araçları bulunur. YouTube, cihazlara, dillere ve hesap türlerine göre farklı oynatıcı denetimleri ve bilgiler gösterir. Seçenekler, o an açık olan sayfadaki denetimleri ve etiketleri kullanır. Bir kanalı geri getirmek için ayarlardaki gizli kanal listesinden yolunu kaldırın.
+Shorts videolarını gizleyin ya da normal oynatıcıda açın. Shorts videolarını gizle açıkken Shorts akışı Abonelikler'i açar; tek bir Short'u doğrudan bağlantıdan izlemek için normal oynatıcı seçeneğini de açın. Ana Sayfa akışını gizle açıkken YouTube'u açtığınızda Abonelikler gelir, ama Ana Sayfa düğmesi yine tam akışı açar. Logo da Abonelikler'i açabilir.
+
+Filtreler Mix'leri, oynatma listelerini, filmleri ve dizileri, yakında gelecek, canlı ya da geçmiş yayınları, yalnızca üyelere özel videoları, makine dublajlı olanları, az görüntülenenleri ya da zaten izlenenleri çıkarır. Her videonun menüsüne *Kanalı gizle* girdisi eklenebilir, ayarlardaki liste de bir kanalı geri getirir. Ayrı anahtarlar sponsorlu videoları, Premium tekliflerini, alışverişi, ilgili videoları, bitiş kartlarını, sondaki önerileri, aramadaki ek önerileri, yorumları, canlı sohbeti ve satır içi önizlemeleri gizler.
+
+Başlıkların tamamını gösterin, Ana Sayfa ve Abonelikler'i liste olarak ya da istediğiniz sütunlarda görün, en fazla 16 videoyla sınırlayın (geniş ekranlarda dört sütun), aramadaki küçük resimlerin boyutunu seçin ve kenar çubuğunu sadeleştirin.
+
+Oynatıcıda video kalitesini, dublaj yerine orijinal sesi, otomatik oynatmayı, YouTube'un önceki denetimlerini ya da videoyu siyahın ortasında, üstünde yalnızca arama çubuğu olan sinema modunu ayarlayın; bir video karesini ya da transkripti kaydetmek için düğmeler ekleyin. Açıklamalar kendiliğinden açılabilir. YouTube'un önceki oynatıcısı ve teması için sayfanın yeniden yüklenmesi gerekir.
+
+Yorumlar gizliyken switcher'a `yt$comments` yazın; yorumlar beş dakika boyunca görünür. `yt` yerine YouTube yer iminizin başlığını kullanın. Canlı sohbetin ve tekrarlarının kendi anahtarı var. Açtıklarınız geçici bir engellenen site geçişinde de uygulanır.
+
+YouTube sayfaları cihaza, dile ve hesaba göre değişir; bir seçenek yalnızca YouTube'un değiştirdiğini gösterdiği yerde bir işe yarar.
 
 Bu denetimlere ilham verdikleri için [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) ve yaratıcısı insin'e teşekkür ederiz.
 
@@ -107,13 +118,13 @@ Ayarlarda bir tuş kombinasyonu kaydedin ve ne yapacağını seçin: switcher'ı
 
 ![Ayarlar, Stil sekmesinde: yanında Stil, Karanlık mod, İstisnalar, Switcher, Kısayollar, Yeni sekme, Medya ve İstatistikler sekmeleri olan bir anahtar listesi.](docs/screens/settings.png)
 
-Switcher'da `settings` yazarak ya da `about:addons` / `chrome://extensions` içindeki eklenti tercihlerinden açın. Her bölüm için bir sekme: Stil, Karanlık mod, İstisnalar, Switcher, Kısayollar, Yeni sekme, Medya ve İstatistikler. Her değişiklik kendiliğinden kaydedilir ve açık sekmelere hemen uygulanır.
+Switcher'da `settings` yazarak ya da `about:addons` / `chrome://extensions` içindeki eklenti tercihlerinden açın. Her bölüm için bir sekme: Stil, Karanlık mod, İstisnalar, Switcher, Kısayollar, Yeni sekme, Medya, YouTube, Site engelleme ve İstatistikler. Her değişiklik kendiliğinden kaydedilir ve açık sekmelere hemen uygulanır.
 
 Her sekmenin altındaki yedekleme, her şeyi (ayarlar, istisnalar, kısayollar ve switcher'ın hafızası) bir dosyaya kaydeder ve başka bir tarayıcıda geri yükler. Eklenti yüklendiğinde bir kez açılan karşılama rehberi de buradadır.
 
-Yerel adresler (`localhost`, `127.0.0.1`, `192.168.x`, `.local` adları ve makinenizin ya da ağınızın geri kalanı) varsayılan olarak olduğu gibi bırakılır; böylece kendi işleriniz olduğu gibi görünür. İstisnalar sekmesinin en üstündeki anahtar bunu değiştirir.
+Yerel adresler (`localhost`, `127.0.0.1`, `192.168.x`, `.local` adları ve makinenizin ya da ağınızın geri kalanı, her bağlantı noktasında) varsayılan olarak hariç tutulur; böylece kendi işleriniz olduğu gibi görünür. İstisnalar sekmesinin en üstündeki anahtar bunu değiştirir.
 
-İstisnalar siteleri `example.com` (yalnızca o site) ya da `*.example.com` (site ve alt alan adları) olarak alır; stil sayfası ve karanlık mod için ayrı ayrı. Üçüncü bir liste, bir sitenin kendi animasyon ve geçişlerini korur; geri kalan stil sayfası uygulanmaya devam eder. Bu liste `chatgpt.com` ile başlar; animasyonları kesilirse yazarken görünümü kaydığı için.
+İstisnalar siteleri `example.com` (yalnızca o site) ya da `*.example.com` (site ve alt alan adları) olarak alır. İlk liste, `pe`nin doldurduğu liste, bir siteyi sobrio'nun sayfaya yaptığı her şeyin dışında tutar: karanlık mod yok, stil sayfası yok, YouTube denetimleri yok, medya hızı yok, kısayollar yok, magnet bağlantıları yok. Yalnızca siz açtığınızda switcher ve engellenen siteleriniz orada çalışmaya devam eder. Liste `*.songsterr.com` ve `*.vondiego.com` ile başlar; isterseniz bunları çıkarın. İki liste daha yalnızca stil sayfasını ya da yalnızca karanlık modu dışarıda bırakır. Sonuncusu, geri kalan stil sayfası uygulanırken bir sitenin kendi animasyon ve geçişlerini korur; `chatgpt.com` ile başlar, çünkü animasyonları kesilirse yazarken görünümü kayar.
 
 ### `userContent.css` dosyasından temalandırma
 

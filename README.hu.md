@@ -68,12 +68,13 @@ Megjegyzi, amit a switcher-ből megnyitsz: a gyakran megnyitott könyvjelző, é
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | következő / előző motor |
 | <kbd>Esc</kbd> | bezárás |
 
-Négy parancs, amelyeket a switcher-be írsz. Az eszköztár gombjából is működnek, az aktív lap webhelyén, a szavaikat pedig te változtathatod meg a Beállítások › Switcher menüpontban:
+Öt parancs, amelyeket a switcher-be írsz. Az eszköztár gombjából is működnek, az aktív lap webhelyén, a szavaikat pedig te változtathatod meg a Beállítások › Switcher menüpontban:
 
 | Parancs | |
 |---|---|
 | `pz` | sötét mód be- vagy kikapcsolása az aktuális webhelyen |
 | `px` | a stíluslap be- vagy kikapcsolása az aktuális webhelyen |
+| `pe` | a jelenlegi webhely kizárása: úgy töltődik be, mintha a sobrio nem is lenne ott, amíg újra be nem írod a `pe` parancsot |
 | `pd` | sötét mód és a stíluslap kikapcsolása mindenhol 3 percre, utána magától visszakapcsol; a szó után írt szám adja meg a perceket (`pd15`, 1 és 999 között), a `pd` pedig szüneteltetés közben véget vet neki |
 | `settings` | a beállítások (az `options` is működik) |
 
@@ -87,9 +88,19 @@ A böngészők új lapon a címsorban tartják a fókuszt, és egy kiterjesztés
 
 ### Nyugodtabb YouTube
 
-A Beállítások › YouTube menüpontban elrejtheted a Shorts-videókat, megnyithatod a megosztott Shorts-videókat a normál lejátszóban, megjelenítheted a videók teljes címét, és beállíthatod, hogy a YouTube logója az Előfizetésekre vigyen. Külön kapcsolókkal elrejtheted a termékeket és a vásárlást, a kapcsolódó videókat, a záróképernyőket és a videókártyákat, a további javaslatokat a keresésben, a hozzászólásokat, a kérdéseket és a chatet, valamint a beágyazott videóelőnézeteket. Ha a *A kezdőlap feedjének elrejtése* be van kapcsolva, a YouTube megnyitásakor az Előfizetések jelennek meg. A Kezdőlap gomb továbbra is a teljes feedet nyitja meg. A *Shorts-videók elrejtése* mellett a Shorts-feed az Előfizetésekre visz. Ha egy Shorts-videót közvetlen hivatkozásból szeretnél megnézni, a *A Shorts-videók megnyitása a normál lejátszóban* lehetőséget is be kell kapcsolnod. A Kezdőlapot és az Előfizetéseket széles képernyőn négyoszlopos rácsban legfeljebb 16 látható videóra korlátozhatod, és letisztíthatod az oldalsávot és az előfizetési feedet. A leírások kibővülnek, amikor megnyitsz egy videót. Ha a hozzászólások rejtve vannak, a switcher-be írt `yt$comments` öt percre megmutatja őket: a `yt` helyett a YouTube-könyvjelződ címét írd. Az élő chat és az ismétlések rejtve maradnak. Minden YouTube-kapcsoló alapból ki van kapcsolva, és ideiglenes hozzáférés alatt is érvényes, ha be van kapcsolva.
+A Beállítások › YouTube menüpontban tíz csoport beállítás található, és mindegyik ki van kapcsolva: amíg be nem kapcsolsz egyet, a YouTube változatlan marad.
 
-A YouTube lapon szűrők találhatók a megnézett videókhoz, a csatornákhoz és a videótípusokhoz, rács- és listanézet, a YouTube saját megjelenésének és lejátszóvezérlőinek beállításai, mozi mód, amely a videót a fekete háttér közepére teszi, fölötte csak a keresősávval, eredeti hangsáv, csatorna- és Shorts-beállítások, valamint eszközök egy videókocka vagy az átirat mentéséhez. A YouTube eszközönként, nyelvenként és fiókonként más lejátszóvezérlőket és adatokat mutat. A beállítások az aktuális oldalon látható vezérlőket és címkéket használják. Egy csatorna visszaállításához töröld az útvonalát a beállítások rejtett csatornáinak listájából.
+Elrejtheted a Shorts-videókat, vagy megnyithatod őket a normál lejátszóban. A Shorts-videók elrejtése mellett a Shorts-feed a Feliratkozásokra visz; ha egy Shorts-videót közvetlen hivatkozásból szeretnél megnézni, a normál lejátszó beállítását is be kell kapcsolnod. A kezdőlap feedjének elrejtése bekapcsolása mellett a YouTube megnyitásakor a Feliratkozások jelennek meg, a Kezdőlap gomb pedig továbbra is a teljes feedet nyitja meg. A logó is megnyithatja a Feliratkozásokat.
+
+A szűrők eltávolítják a Mixeket, a lejátszási listákat, a filmeket, a közelgő, élő vagy korábbi közvetítéseket, a csak tagoknak szóló videókat, a gépi szinkronnal készülteket, a kevés megtekintésűeket és a már megnézetteket. Minden videó menüjében megjelenhet egy *Csatorna elrejtése* elem, a beállításokban lévő lista pedig visszahozza a csatornát. Külön kapcsolókkal elrejthetők a szponzorált videók, a Premium ajánlatok, a vásárlás, a kapcsolódó videók, a zárókártyák, a videó végén lévő javaslatok, a keresés további javaslatai, a hozzászólások, az élő chat és a beágyazott előnézetek.
+
+Mutasd a teljes címeket, láthatod a Kezdőlapot és a Feliratkozásokat listanézetben vagy a kívánt oszlopokban, 16 videóra korlátozhatod őket (széles képernyőn négy oszlop), kiválaszthatod a keresési bélyegképek méretét, és letisztíthatod az oldalsávot.
+
+A lejátszóban beállíthatod a videó minőségét, az eredeti hangsávot a szinkron helyett, az automatikus lejátszás kikapcsolását, a YouTube korábbi vezérlőit vagy a mozi módot, amely a videót a fekete háttér közepére teszi, fölötte csak a keresősávval, és gombokat adhatsz hozzá egy képkocka vagy az átirat mentéséhez. A leírások maguktól is megnyílhatnak. A YouTube korábbi lejátszója és megjelenése csak akkor lép életbe, ha az oldal újratöltődik.
+
+Ha a hozzászólások el vannak rejtve, a switcher-be írt `yt$comments` öt percre megmutatja őket: a `yt` helyett a YouTube-könyvjelződ címét írd. Az élő chatnek és a visszajátszásainak saját kapcsolója van. Amit bekapcsolsz, az ideiglenes átengedés alatt is érvényes egy letiltott webhelyen.
+
+A YouTube eszközönként, nyelvenként és fiókonként más oldalakat szolgál ki, ezért egy beállítás csak ott hat, ahol a YouTube azt mutatja, amit megváltoztat.
 
 Köszönet jár a [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) projektnek és alkotójának, insinnek, amely ihletet adott ezekhez a vezérlőkhöz.
 
@@ -107,13 +118,13 @@ Rögzíts egy billentyűkombinációt a beállításokban, és válaszd ki, mit 
 
 ![A beállítások a Stílus lapon: kapcsolók listája, mellette a lapok: Stílus, Sötét mód, Kivételek, Switcher, Billentyűparancsok, Új lap, Média és Statisztika.](docs/screens/settings.png)
 
-Írd be a `settings` parancsot a switcher-be, vagy nyisd meg a bővítmény beállításait a `about:addons` / `chrome://extensions` oldalon. Minden résznek külön lapja van: Stílus, Sötét mód, Kivételek, Switcher, Billentyűparancsok, Új lap, Média és Statisztika. Minden módosítás magától mentődik, és azonnal alkalmazódik a megnyitott lapokon.
+`settings` a switcher-ben, vagy a bővítmény beállításai az `about:addons` / `chrome://extensions` oldalon. Minden résznek külön lapja van: Stílus, Sötét mód, Kivételek, Switcher, Billentyűparancsok, Új lap, Média, YouTube, Webhelyek blokkolása és Statisztika. Minden módosítás magától mentődik, és azonnal alkalmazódik a megnyitott lapokon.
 
 Minden lap alján van egy biztonsági mentés, amely mindent (a beállításokat, a kivételeket, a billentyűparancsokat és a switcher memóriáját) egy fájlba menti, és egy másik böngészőben visszaállítja. Az üdvözlő útmutató, amely telepítéskor egyszer megnyílik, szintén itt van.
 
-A helyi címek (`localhost`, `127.0.0.1`, `192.168.x`, `.local` nevek és a géped vagy a hálózatod többi címe) alapból érintetlenek maradnak, így a saját munkád úgy látszik, ahogy van; a Kivételek lap tetején lévő kapcsoló ezt változtatja meg.
+A helyi címek (`localhost`, `127.0.0.1`, `192.168.x`, `.local` nevek és a géped vagy a hálózatod többi címe, bármelyik porton) alapból kizártak, így a saját munkád úgy látszik, ahogy van; a Kivételek lap tetején lévő kapcsoló ezt változtatja meg.
 
-A kivételek webhelyeket fogadnak el `example.com` (csak az a webhely) vagy `*.example.com` (a webhely és az aldomainjei) formában, külön a stíluslapra és külön a sötét módra. Egy harmadik lista megtartja egy webhely saját animációit és átmeneteit, miközben a többi stíluslap érvényes; ez a `chatgpt.com`-mal indul, amelynek a nézete elcsúszik az írás közben, ha az animációi le vannak vágva.
+A kivételek webhelyeket fogadnak el `example.com` (csak az a webhely) vagy `*.example.com` (a webhely és az aldomainjei) formában. Az első lista, amelyet a `pe` tölt meg, kizár egy webhelyet mindenből, amit a sobrio egy oldallal tesz: nincs sötét mód, nincs stíluslap, nincsenek YouTube-vezérlők, nincs médiasebesség, nincsenek billentyűparancsok, nincsenek mágneslinkek. Csak a switcher, ha megnyitod, és a letiltott webhelyek működnek ott továbbra is. Alapból a `*.songsterr.com` és a `*.vondiego.com` van benne; ha akarod, vedd ki őket. Két további lista csak a stíluslapot vagy csak a sötét módot hagyja ki. Az utolsó megtartja egy webhely saját animációit és átmeneteit, miközben a stíluslap többi része érvényes; a `chatgpt.com`-mal indul, amelynek a nézete elcsúszik az írás közben, ha az animációi le vannak vágva.
 
 ### Témázd a `userContent.css`-ből
 

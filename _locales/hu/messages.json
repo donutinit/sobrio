@@ -540,6 +540,27 @@
   "mediaPauseAutoplay": {
     "message": "Szünetelteti a magától induló videót és hangot"
   },
+  "magnetEnable": {
+    "message": "A rákattintott magnet hivatkozások küldése a qBittorrentnek"
+  },
+  "magnetServer": {
+    "message": "Szerver címe"
+  },
+  "magnetKey": {
+    "message": "API-kulcs"
+  },
+  "magnetSave": {
+    "message": "Mentés"
+  },
+  "magnetSaved": {
+    "message": "A beállítások mentve"
+  },
+  "magnetSent": {
+    "message": "A magnet hivatkozás elküldve"
+  },
+  "magnetFailed": {
+    "message": "Nem sikerült elküldeni a magnet hivatkozást"
+  },
   "toastSpeedOff": {
     "message": "A média sebessége ki van kapcsolva a beállításokban"
   },
@@ -722,27 +743,6 @@
   "localLeftAlone": {
     "message": "A helyi címek érintetlenek maradnak: a beállításokban módosíthatod"
   },
-  "magnetEnable": {
-    "message": "A rákattintott magnet hivatkozások küldése a qBittorrentnek"
-  },
-  "magnetServer": {
-    "message": "Szerver címe"
-  },
-  "magnetKey": {
-    "message": "API-kulcs"
-  },
-  "magnetSave": {
-    "message": "Mentés"
-  },
-  "magnetSaved": {
-    "message": "A beállítások mentve"
-  },
-  "magnetSent": {
-    "message": "A magnet hivatkozás elküldve"
-  },
-  "magnetFailed": {
-    "message": "Nem sikerült elküldeni a magnet hivatkozást"
-  },
   "tab_blocking": {
     "message": "Webhelyek blokkolása"
   },
@@ -795,7 +795,7 @@
     "message": "Teljes videócímek megjelenítése"
   },
   "youtubeSubscriptionsLogo": {
-    "message": "Az előfizetések megnyitása a YouTube logójáról"
+    "message": "A Feliratkozások megnyitása a YouTube logójáról"
   },
   "youtubeHideMerch": {
     "message": "Termékek és vásárlás elrejtése"
@@ -806,26 +806,23 @@
   "youtubeHideRelated": {
     "message": "Kapcsolódó videók elrejtése"
   },
-  "youtubeHideEndScreen": {
-    "message": "Záróképernyők és videókártyák elrejtése"
-  },
   "youtubeCleanSearch": {
     "message": "További ajánlások elrejtése a keresésben"
   },
   "youtubeHidePrompts": {
-    "message": "Hozzászólások, kérdések és chat elrejtése"
+    "message": "Kérdések és felmérések elrejtése"
   },
   "youtubePausePreviews": {
     "message": "Beágyazott videóelőnézetek elrejtése"
   },
   "youtubeLimitFeeds": {
-    "message": "Csak az első 16 videó megjelenítése a kezdőlapon és az Előfizetések lapon"
+    "message": "Csak az első 16 videó megjelenítése a kezdőlapon és a Feliratkozások lapon"
   },
   "youtubeTidyGuide": {
-    "message": "Az oldalsáv és az Előfizetések oldal letisztítása"
+    "message": "Az oldalsáv és a Feliratkozások oldal letisztítása"
   },
   "youtubePrioritizeSubscriptions": {
-    "message": "Az Előfizetések visszaállítása a főmenübe"
+    "message": "A Te és a Feliratkozások nyitva tartása az oldalsávon"
   },
   "youtubeCleanFeeds": {
     "message": "Ajánlások és bejegyzések elrejtése a feedekben"
@@ -855,7 +852,7 @@
     "message": "Csak tagoknak szóló videók elrejtése"
   },
   "youtubeHideCollaborations": {
-    "message": "Együttműködések elrejtése az Előfizetésekben"
+    "message": "Együttműködések elrejtése a Feliratkozásokban"
   },
   "youtubeHideLowViews": {
     "message": "Az 1000-nél kevesebb megtekintésű kapcsolódó videók elrejtése"
@@ -870,16 +867,16 @@
     "message": "A Nem érdekelként megjelölt videók eltávolítása"
   },
   "youtubeHideChannels": {
-    "message": "Csatornák elrejtésére vagy visszaállítására szolgáló vezérlők megjelenítése"
+    "message": "A Csatorna elrejtése elem hozzáadása minden videó menüjéhez"
   },
   "youtubeHiddenChannels": {
-    "message": "Rejtett csatornaútvonalak, soronként egy"
+    "message": "Elrejtett csatornák"
   },
   "youtubeListHome": {
     "message": "Listanézet használata a kezdőlapon"
   },
   "youtubeListSubscriptions": {
-    "message": "Listanézet használata az Előfizetésekben"
+    "message": "Listanézet használata a Feliratkozásokban"
   },
   "youtubeGridColumns": {
     "message": "Videók soronként"
@@ -888,10 +885,7 @@
     "message": "Shorts-videók soronként"
   },
   "youtubeMobileGrid": {
-    "message": "Rácsnézet használata a mobilos Előfizetésekben és keresésben"
-  },
-  "youtubeSmallSearch": {
-    "message": "Kisebb bélyegképek használata a keresésben"
+    "message": "Rácsnézet használata a mobilos Feliratkozásokban és keresésben"
   },
   "youtubeHidePlaceholders": {
     "message": "Üres rácshelyek elrejtése"
@@ -921,7 +915,7 @@
     "message": "MI összefoglalók elrejtése"
   },
   "youtubeHideAiChapters": {
-    "message": "Az automatikusan létrehozott fejezetek elrejtése, ha felismerhetők"
+    "message": "Automatikusan létrehozott fejezetek elrejtése"
   },
   "youtubeHideGifs": {
     "message": "Animált képek elrejtése a hozzászólásokban"
@@ -981,7 +975,7 @@
     "message": "Egyszínű lejátszási sáv használata"
   },
   "youtubeClassicControls": {
-    "message": "Kompakt lejátszóvezérlők használata"
+    "message": "A YouTube korábbi lejátszóvezérlőinek használata"
   },
   "youtubeFullscreenControls": {
     "message": "További teljes képernyős vezérlők elrejtése"
@@ -997,9 +991,6 @@
   },
   "youtubeCompactPlay": {
     "message": "Kompakt Lejátszás gomb használata"
-  },
-  "youtubeControlsBackdrop": {
-    "message": "A lejátszó vezérlői mögötti háttér sötétítése"
   },
   "youtubeFullscreenTitle": {
     "message": "A cím elrejtése teljes képernyőn"
@@ -1093,5 +1084,155 @@
   },
   "youtubeHideChannel": {
     "message": "Csatorna elrejtése"
+  },
+  "youtubeGroupPromos": {
+    "message": "Hirdetések és promóciók"
+  },
+  "youtubeGroupFilters": {
+    "message": "Videószűrők"
+  },
+  "youtubeGroupShorts": {
+    "message": "Shorts"
+  },
+  "youtubeGroupPlayback": {
+    "message": "Lejátszás"
+  },
+  "youtubeGroupChannels": {
+    "message": "Csatornák"
+  },
+  "youtubeHideSponsored": {
+    "message": "Szponzorált videók és szalagok elrejtése"
+  },
+  "youtubeHideSponsoredHint": {
+    "message": "Nem a videón belül lejátszódó hirdetések."
+  },
+  "youtubeHidePremium": {
+    "message": "A YouTube Premium ajánlatok elrejtése"
+  },
+  "youtubeHideMixesHint": {
+    "message": "A Mixszel induló dalok megmaradnak, és Mix nélkül nyílnak meg."
+  },
+  "youtubeNever": {
+    "message": "Soha"
+  },
+  "youtubeHiddenChannelsHelp": {
+    "message": "Videóik nem jelennek meg a Kezdőlapon, a keresésben vagy a videó mellett. A Feliratkozásokban megmaradnak."
+  },
+  "youtubeInvalidChannel": {
+    "message": "Írd be a csatorna @nevét, vagy illeszd be a címét."
+  },
+  "youtubeListChannelHeaders": {
+    "message": "A csatorna megjelenítése minden videó felett"
+  },
+  "youtubeSearchSize": {
+    "message": "Bélyegkép mérete a keresésben"
+  },
+  "youtubeSizeMedium": {
+    "message": "Közepes"
+  },
+  "youtubeSizeSmall": {
+    "message": "Kicsi"
+  },
+  "youtubeSizeXsmall": {
+    "message": "Extra kicsi"
+  },
+  "youtubeShortsNoScroll": {
+    "message": "Ne görgessen a következő Shorts-videóra"
+  },
+  "youtubeVideoQuality": {
+    "message": "Videóminőség"
+  },
+  "youtubeQualityHighest": {
+    "message": "Legmagasabb"
+  },
+  "youtubeReloadHint": {
+    "message": "Az oldal újratöltése után lép életbe."
+  },
+  "youtubeControlsBackground": {
+    "message": "A lejátszó vezérlőinek háttere"
+  },
+  "youtubeBackgroundDark": {
+    "message": "Sötét"
+  },
+  "youtubeBackgroundBlur": {
+    "message": "Elmosott"
+  },
+  "youtubeBackgroundTransparent": {
+    "message": "Átlátszó"
+  },
+  "youtubeSeekControls": {
+    "message": "A vezérlők láthatók maradnak tekerés közben"
+  },
+  "youtubeHideSeekIndicator": {
+    "message": "A folyamatjelző sávon megjelenő másodpercek elrejtése"
+  },
+  "youtubeHideEndCards": {
+    "message": "A videó végén megjelenő kártyák elrejtése"
+  },
+  "youtubeHideEndVideos": {
+    "message": "A videó vége utáni javaslatok elrejtése"
+  },
+  "youtubeAlwaysTheater": {
+    "message": "A videók megnyitása a YouTube mozi módjában"
+  },
+  "youtubeRelatedBelow": {
+    "message": "Csak ha a videó alatt vannak"
+  },
+  "youtubeSmallRelated": {
+    "message": "Kisebb bélyegképek használata a kapcsolódó videóknál"
+  },
+  "youtubeExpandDescription": {
+    "message": "Minden videó leírásának megnyitása"
+  },
+  "youtubeHideShare": {
+    "message": "A Megosztás, a Köszönet és a Klip elrejtése"
+  },
+  "youtubeHideComments": {
+    "message": "Hozzászólások elrejtése"
+  },
+  "youtubeHideChat": {
+    "message": "Élő chat elrejtése"
+  },
+  "youtubeSnapshotFormat": {
+    "message": "Képformátum"
+  },
+  "youtubeGuideYouFirst": {
+    "message": "A Te megjelenítése a Feliratkozások előtt"
+  },
+  "youtubeGuideYouLinks": {
+    "message": "Minden hivatkozás megjelenítése a Te részben"
+  },
+  "youtubeHideGuideSubscriptions": {
+    "message": "A csatornák elrejtése az oldalsávon"
+  },
+  "youtubeHideLatest": {
+    "message": "A Legújabb sáv elrejtése a Feliratkozásokban"
+  },
+  "youtubeHideCreate": {
+    "message": "A Létrehozás gomb elrejtése"
+  },
+  "youtubeThemeDevice": {
+    "message": "Ugyanaz, mint az eszközön"
+  },
+  "youtubeThemeLight": {
+    "message": "Világos"
+  },
+  "youtubeThemeDark": {
+    "message": "Sötét"
+  },
+  "youtubeNativeThemeHint": {
+    "message": "A YouTube saját beállítását módosítja, ami újratölti az oldalt."
+  },
+  "youtubePlainTitles": {
+    "message": "A normál betűtípus használata a címekben"
+  },
+  "youtubeHideExplore": {
+    "message": "A Felfedezés gomb elrejtése"
+  },
+  "youtubeShowChannel": {
+    "message": "Csatorna megjelenítése"
+  },
+  "youtubeMiniplayer": {
+    "message": "Minilejátszó"
   }
 }

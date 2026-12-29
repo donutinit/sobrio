@@ -540,6 +540,27 @@
   "mediaPauseAutoplay": {
     "message": "Pozastavit video a zvuk, které se spouštějí samy"
   },
+  "magnetEnable": {
+    "message": "Odesílat kliknuté magnet odkazy do qBittorrentu"
+  },
+  "magnetServer": {
+    "message": "Adresa serveru"
+  },
+  "magnetKey": {
+    "message": "Klíč API"
+  },
+  "magnetSave": {
+    "message": "Uložit"
+  },
+  "magnetSaved": {
+    "message": "Nastavení uloženo"
+  },
+  "magnetSent": {
+    "message": "Magnet odkaz odeslán"
+  },
+  "magnetFailed": {
+    "message": "Magnet odkaz se nepodařilo odeslat"
+  },
   "toastSpeedOff": {
     "message": "Rychlost médií je v nastavení vypnutá"
   },
@@ -722,27 +743,6 @@
   "localLeftAlone": {
     "message": "Místní adresy zůstávají nedotčené: změníte to v nastavení"
   },
-  "magnetEnable": {
-    "message": "Odesílat kliknuté magnet odkazy do qBittorrentu"
-  },
-  "magnetServer": {
-    "message": "Adresa serveru"
-  },
-  "magnetKey": {
-    "message": "Klíč API"
-  },
-  "magnetSave": {
-    "message": "Uložit"
-  },
-  "magnetSaved": {
-    "message": "Nastavení uloženo"
-  },
-  "magnetSent": {
-    "message": "Magnet odkaz odeslán"
-  },
-  "magnetFailed": {
-    "message": "Magnet odkaz se nepodařilo odeslat"
-  },
   "tab_blocking": {
     "message": "Blokování webů"
   },
@@ -806,14 +806,11 @@
   "youtubeHideRelated": {
     "message": "Skrýt související videa"
   },
-  "youtubeHideEndScreen": {
-    "message": "Skrýt závěrečné obrazovky a karty videí"
-  },
   "youtubeCleanSearch": {
     "message": "Skrýt další doporučení ve výsledcích hledání"
   },
   "youtubeHidePrompts": {
-    "message": "Skrýt komentáře, výzvy a chat"
+    "message": "Skrýt výzvy a průzkumy"
   },
   "youtubePausePreviews": {
     "message": "Skrýt náhledy videí přímo na stránce"
@@ -825,7 +822,7 @@
     "message": "Uspořádat postranní panel a odběry"
   },
   "youtubePrioritizeSubscriptions": {
-    "message": "Vrátit odběry do hlavní nabídky"
+    "message": "Nechat Vy a Odběry otevřené v postranním panelu"
   },
   "youtubeCleanFeeds": {
     "message": "Skrýt doporučení a příspěvky ve feedech"
@@ -870,10 +867,10 @@
     "message": "Odebrat videa označená jako Nezajímá mě"
   },
   "youtubeHideChannels": {
-    "message": "Zobrazit ovládání pro skrytí nebo obnovení kanálů"
+    "message": "Přidat Skrýt kanál do nabídky každého videa"
   },
   "youtubeHiddenChannels": {
-    "message": "Skryté cesty ke kanálům, jedna na řádek"
+    "message": "Skryté kanály"
   },
   "youtubeListHome": {
     "message": "Používat seznam v domovské nabídce"
@@ -889,9 +886,6 @@
   },
   "youtubeMobileGrid": {
     "message": "Používat mřížku v mobilních odběrech a hledání"
-  },
-  "youtubeSmallSearch": {
-    "message": "Používat menší náhledy ve výsledcích hledání"
   },
   "youtubeHidePlaceholders": {
     "message": "Skrýt prázdná místa v mřížce"
@@ -921,7 +915,7 @@
     "message": "Skrýt shrnutí vytvořená AI"
   },
   "youtubeHideAiChapters": {
-    "message": "Skrýt automaticky vytvořené kapitoly, pokud jsou rozpoznány"
+    "message": "Skrýt automaticky generované kapitoly"
   },
   "youtubeHideGifs": {
     "message": "Skrýt animované obrázky v komentářích"
@@ -981,7 +975,7 @@
     "message": "Používat jednolitý ukazatel průběhu"
   },
   "youtubeClassicControls": {
-    "message": "Používat kompaktní ovládací prvky přehrávače"
+    "message": "Používat předchozí ovládací prvky přehrávače YouTube"
   },
   "youtubeFullscreenControls": {
     "message": "Skrýt další ovládací prvky na celou obrazovku"
@@ -997,9 +991,6 @@
   },
   "youtubeCompactPlay": {
     "message": "Používat kompaktní tlačítko Přehrát"
-  },
-  "youtubeControlsBackdrop": {
-    "message": "Ztmavit pozadí ovládacích prvků přehrávače"
   },
   "youtubeFullscreenTitle": {
     "message": "Skrýt název na celé obrazovce"
@@ -1093,5 +1084,155 @@
   },
   "youtubeHideChannel": {
     "message": "Skrýt kanál"
+  },
+  "youtubeGroupPromos": {
+    "message": "Reklamy a propagace"
+  },
+  "youtubeGroupFilters": {
+    "message": "Filtry videí"
+  },
+  "youtubeGroupShorts": {
+    "message": "Shorts"
+  },
+  "youtubeGroupPlayback": {
+    "message": "Přehrávání"
+  },
+  "youtubeGroupChannels": {
+    "message": "Kanály"
+  },
+  "youtubeHideSponsored": {
+    "message": "Skrýt sponzorovaná videa a bannery"
+  },
+  "youtubeHideSponsoredHint": {
+    "message": "Ne reklamy, které se přehrávají uvnitř videa."
+  },
+  "youtubeHidePremium": {
+    "message": "Skrýt nabídky YouTube Premium"
+  },
+  "youtubeHideMixesHint": {
+    "message": "Písničky, které spouštějí mix, zůstanou a otevřou se bez něj."
+  },
+  "youtubeNever": {
+    "message": "Nikdy"
+  },
+  "youtubeHiddenChannelsHelp": {
+    "message": "Jejich videa se nezobrazují na domovské stránce, ve hledání ani vedle videa. Odběry je ponechávají."
+  },
+  "youtubeInvalidChannel": {
+    "message": "Napište @jméno kanálu nebo vložte jeho adresu."
+  },
+  "youtubeListChannelHeaders": {
+    "message": "Zobrazovat kanál nad každým videem"
+  },
+  "youtubeSearchSize": {
+    "message": "Velikost náhledů ve hledání"
+  },
+  "youtubeSizeMedium": {
+    "message": "Střední"
+  },
+  "youtubeSizeSmall": {
+    "message": "Malá"
+  },
+  "youtubeSizeXsmall": {
+    "message": "Extra malá"
+  },
+  "youtubeShortsNoScroll": {
+    "message": "Nepřecházet na další Short"
+  },
+  "youtubeVideoQuality": {
+    "message": "Kvalita videa"
+  },
+  "youtubeQualityHighest": {
+    "message": "Nejvyšší"
+  },
+  "youtubeReloadHint": {
+    "message": "Použije se po znovunačtení stránky."
+  },
+  "youtubeControlsBackground": {
+    "message": "Pozadí ovládacích prvků přehrávače"
+  },
+  "youtubeBackgroundDark": {
+    "message": "Tmavé"
+  },
+  "youtubeBackgroundBlur": {
+    "message": "Rozostřené"
+  },
+  "youtubeBackgroundTransparent": {
+    "message": "Průhledné"
+  },
+  "youtubeSeekControls": {
+    "message": "Nechat ovládací prvky viditelné při přetáčení"
+  },
+  "youtubeHideSeekIndicator": {
+    "message": "Skrýt sekundy zobrazené na ukazateli průběhu"
+  },
+  "youtubeHideEndCards": {
+    "message": "Skrýt karty na konci videa"
+  },
+  "youtubeHideEndVideos": {
+    "message": "Skrýt návrhy po skončení videa"
+  },
+  "youtubeAlwaysTheater": {
+    "message": "Otevírat videa v režimu kina YouTube"
+  },
+  "youtubeRelatedBelow": {
+    "message": "Jen když jsou pod videem"
+  },
+  "youtubeSmallRelated": {
+    "message": "Používat menší náhledy u souvisejících videí"
+  },
+  "youtubeExpandDescription": {
+    "message": "Otevírat popis každého videa"
+  },
+  "youtubeHideShare": {
+    "message": "Skrýt Sdílet, Díky a Klip"
+  },
+  "youtubeHideComments": {
+    "message": "Skrýt komentáře"
+  },
+  "youtubeHideChat": {
+    "message": "Skrýt živý chat"
+  },
+  "youtubeSnapshotFormat": {
+    "message": "Formát obrázku"
+  },
+  "youtubeGuideYouFirst": {
+    "message": "Zobrazovat Vy před Odběry"
+  },
+  "youtubeGuideYouLinks": {
+    "message": "Zobrazovat všechny odkazy v sekci Vy"
+  },
+  "youtubeHideGuideSubscriptions": {
+    "message": "Skrýt kanály v postranním panelu"
+  },
+  "youtubeHideLatest": {
+    "message": "Skrýt lištu Nejnovější v Odběrech"
+  },
+  "youtubeHideCreate": {
+    "message": "Skrýt tlačítko Vytvořit"
+  },
+  "youtubeThemeDevice": {
+    "message": "Stejný jako zařízení"
+  },
+  "youtubeThemeLight": {
+    "message": "Světlý"
+  },
+  "youtubeThemeDark": {
+    "message": "Tmavý"
+  },
+  "youtubeNativeThemeHint": {
+    "message": "Změní nastavení samotného YouTube, stránka se tím znovu načte."
+  },
+  "youtubePlainTitles": {
+    "message": "Používat běžné písmo v názvech"
+  },
+  "youtubeHideExplore": {
+    "message": "Skrýt tlačítko Prozkoumat"
+  },
+  "youtubeShowChannel": {
+    "message": "Zobrazit kanál"
+  },
+  "youtubeMiniplayer": {
+    "message": "Minipřehrávač"
   }
 }

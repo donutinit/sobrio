@@ -68,12 +68,13 @@ Hij onthoudt wat je er vanuit opent: een bladwijzer die je vaak opent, en die re
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | volgende / vorige zoekmachine |
 | <kbd>Esc</kbd> | sluiten |
 
-Vier opdrachten, getypt in de switcher. Ze werken ook vanaf de knop in de werkbalk, op de site van het actieve tabblad, en hun woorden kun je zelf wijzigen onder Instellingen › Switcher:
+Vijf opdrachten, getypt in de switcher. Ze werken ook vanaf de knop in de werkbalk, op de site van het actieve tabblad, en hun woorden kun je zelf wijzigen onder Instellingen › Switcher:
 
 | Opdracht | |
 |---|---|
 | `pz` | donkere modus aan of uit voor de huidige site |
 | `px` | de stijlpagina aan of uit voor de huidige site |
+| `pe` | sluit de huidige site uit: hij laadt alsof sobrio er niet is, tot je `pe` opnieuw typt |
 | `pd` | donkere modus en de stijlpagina overal uit voor 3 minuten, daarna vanzelf weer aan; een getal direct erna zet de minuten (`pd15`, van 1 tot 999), en `pd` tijdens een pauze stopt die |
 | `settings` | de instellingen (`options` werkt ook) |
 
@@ -87,9 +88,19 @@ Browsers houden de focus op een nieuw tabblad in de adresbalk, en een extensie k
 
 ### Een rustiger YouTube
 
-Onder Instellingen › YouTube kun je Shorts verbergen, gedeelde Shorts openen in de gewone speler, volledige videotitels tonen en het logo laten openen op Abonnementen. Aparte schakelaars verbergen winkelen, gerelateerde video's, eindschermen en kaarten, extra suggesties in zoekresultaten, reacties en chat, en videovoorbeelden in de pagina. Met *De startfeed verbergen* aan, opent YouTube op Abonnementen. De knop Home opent nog steeds de volledige feed. Met *Shorts verbergen* aan, opent de Shorts-feed Abonnementen. Zet ook de optie voor de gewone speler aan om één Short via een directe link te bekijken. Je kunt Home en Abonnementen beperken tot 16 zichtbare video's in een raster van vier kolommen op brede schermen, en de zijbalk en de feed van abonnementen opschonen. Beschrijvingen klappen open als je een video opent. Als reacties verborgen zijn, typ je `yt$comments` in de switcher om ze vijf minuten te tonen; gebruik daarbij de titel van je YouTube-bladwijzer in plaats van `yt`. Live chat en herhalingen blijven verborgen. Alle bediening van YouTube staat standaard uit en werkt ook tijdens een tijdelijke toegang tot de site, als die aan staat.
+Instellingen › YouTube heeft tien groepen opties, en ze staan allemaal uit: zolang je er geen aanzet, blijft YouTube zoals het is.
 
-Het tabblad YouTube biedt ook filters voor bekeken video's, kanalen en videotypen, raster- en lijstweergaven, de weergave en spelerbediening van YouTube, een theatermodus die de video over zwart centreert met alleen de zoekbalk erboven, het oorspronkelijke audiospoor, aanpassingen voor kanalen en Shorts, en hulpmiddelen om een videoframe of transcript op te slaan. YouTube toont op verschillende apparaten, talen en accountvarianten andere spelerbediening en metadata. De opties gebruiken de bediening en labels die op de huidige pagina beschikbaar zijn. Om een kanaal terug te zetten, haal je het pad uit de lijst met verborgen kanalen in de instellingen.
+Shorts verbergen, of ze openen in de gewone speler. Met Shorts verbergen aan, opent de Shorts-feed Abonnementen; zet ook de optie voor de gewone speler aan om één Short via een directe link te bekijken. Met De startfeed verbergen aan, opent YouTube op Abonnementen, en de knop Home opent nog steeds de volledige feed. Het logo kan ook Abonnementen openen.
+
+Filters halen Mixes, afspeellijsten, films, aankomende video's, livevideo's, opnamen van livestreams en video's alleen voor leden weg, video's die automatisch zijn nagesynchroniseerd, video's met weinig weergaven of video's die al bekeken zijn. Het menu van elke video kan een item *Kanaal verbergen* krijgen, en de lijst in de instellingen zet een kanaal weer terug. Aparte schakelaars verbergen gesponsorde video's, Premium-aanbiedingen, winkelen, gerelateerde video's, eindkaarten, de suggesties aan het eind, extra aanbevelingen in zoekresultaten, reacties, livechat en videovoorbeelden in de pagina.
+
+Toon volledige titels, bekijk Home en Abonnementen als lijst of in de kolommen die je wilt, beperk ze tot 16 video's (vier kolommen op brede schermen), kies de grootte van de miniaturen in zoekresultaten en maak de zijbalk schoon.
+
+In de speler stel je de videokwaliteit in, het oorspronkelijke audiospoor in plaats van een nasynchronisatie, automatisch afspelen uit, de vorige spelerbediening van YouTube of een theatermodus die de video over zwart centreert met alleen de zoekbalk erboven, en voeg je knoppen toe om een frame of het transcript op te slaan. Beschrijvingen kunnen zich vanzelf openen. De vorige speler en het thema van YouTube vereisen dat de pagina opnieuw wordt geladen.
+
+Als reacties verborgen zijn, typ je `yt$comments` in de switcher om ze vijf minuten te tonen; gebruik daarbij de titel van je YouTube-bladwijzer in plaats van `yt`. Livechat en de herhalingen ervan hebben een eigen schakelaar. Wat je aanzet, geldt ook tijdens een tijdelijke toegang tot een geblokkeerde site.
+
+YouTube toont op verschillende apparaten, talen en accounts andere pagina's, dus een optie werkt alleen waar YouTube laat zien wat ze verandert.
 
 Met dank aan [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) en de maker, insin, voor de inspiratie voor deze bediening.
 
@@ -105,13 +116,13 @@ Neem in de instellingen een toetscombinatie op en kies wat die doet: de switcher
 
 ![De instellingen, op het tabblad Stijl: een lijst met schakelaars naast de tabbladen Stijl, Donkere modus, Uitzonderingen, Switcher, Sneltoetsen, Nieuw tabblad, Media en Statistieken.](docs/screens/settings.png)
 
-`settings` in de switcher, of de voorkeuren van de extensie in `about:addons` / `chrome://extensions`. Één tabblad per onderdeel: Stijl, Donkere modus, Uitzonderingen, Switcher, Sneltoetsen, Nieuw tabblad, Media en Statistieken. Elke wijziging wordt meteen opgeslagen en geldt direct voor open tabbladen.
+`settings` in de switcher, of de voorkeuren van de extensie in `about:addons` / `chrome://extensions`. Één tabblad per onderdeel: Stijl, Donkere modus, Uitzonderingen, Switcher, Sneltoetsen, Nieuw tabblad, Media, YouTube, Websites blokkeren en Statistieken. Elke wijziging wordt meteen opgeslagen en geldt direct voor open tabbladen.
 
 Onderaan elk tabblad slaat een back-up alles op (instellingen, uitzonderingen, sneltoetsen en het geheugen van de switcher) in een bestand, en zet het terug in een andere browser. De welkomstgids, die één keer opent bij de installatie, staat er ook.
 
-Lokale adressen (`localhost`, `127.0.0.1`, `192.168.x`, `.local`-namen en de rest van je computer of netwerk) worden standaard met rust gelaten, zodat je eigen werk er zoals het is uitziet; een schakelaar bovenaan het tabblad Uitzonderingen verandert dat.
+Lokale adressen (`localhost`, `127.0.0.1`, `192.168.x`, `.local`-namen en de rest van je computer of netwerk, op elke poort) worden standaard uitgesloten, zodat je eigen werk eruitziet zoals het is; een schakelaar bovenaan het tabblad Uitzonderingen verandert dat.
 
-Uitzonderingen zijn sites zoals `example.com` (alleen die site) of `*.example.com` (de site en zijn subdomeinen), apart voor de stijlpagina en voor de donkere modus. Een derde lijst houdt de eigen animaties en overgangen van een site in stand, terwijl de rest van de stijlpagina geldt; ze begint met `chatgpt.com`, waarvan het beeld wegschuift terwijl het schrijft als de animaties worden afgekapt.
+Uitzonderingen nemen sites op als `example.com` (alleen die site) of `*.example.com` (de site en zijn subdomeinen). De eerste lijst, die `pe` vult, sluit een site uit van alles wat sobrio met een pagina doet: geen donkere modus, geen stijlpagina, geen YouTube-bediening, geen mediasnelheid, geen sneltoetsen, geen magnetlinks. Alleen de switcher, als je hem opent, en je geblokkeerde sites blijven daar werken. Hij begint met `*.songsterr.com` en `*.vondiego.com`; haal ze eruit als je wilt. Twee andere lijsten laten alleen de stijlpagina of alleen de donkere modus weg. De laatste houdt de eigen animaties en overgangen van een site in stand terwijl de rest van de stijlpagina geldt; hij begint met `chatgpt.com`, waarvan het beeld wegschuift terwijl het schrijft als de animaties worden afgekapt.
 
 ### Thema instellen via `userContent.css`
 

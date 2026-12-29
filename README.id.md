@@ -68,12 +68,13 @@ Ia mengingat apa yang kamu buka dari sini: markah yang sering dibuka, dan yang b
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | mesin berikutnya / sebelumnya |
 | <kbd>Esc</kbd> | tutup |
 
-Empat perintah, diketik di switcher. Perintah ini juga bekerja dari tombol di bilah alat, untuk situs di tab yang aktif, dan katanya bisa kamu ubah di Pengaturan › Switcher:
+Lima perintah, diketik di switcher. Perintah ini juga bekerja dari tombol di bilah alat, untuk situs di tab yang aktif, dan katanya bisa kamu ubah di Pengaturan › Switcher:
 
 | Perintah | |
 |---|---|
 | `pz` | mode gelap untuk situs saat ini, nyala atau mati |
 | `px` | stylesheet untuk situs saat ini, nyala atau mati |
+| `pe` | kecualikan situs saat ini: ia dimuat seolah sobrio tidak ada, sampai kamu mengetik `pe` lagi |
 | `pd` | mode gelap dan stylesheet mati di semua situs selama 3 menit, lalu nyala sendiri; angka yang langsung mengikuti kata ini mengatur menitnya (`pd15`, dari 1 sampai 999), dan `pd` saat jeda mengakhirinya |
 | `settings` | pengaturan (`options` juga berfungsi) |
 
@@ -87,9 +88,19 @@ Peramban menyimpan fokus di bilah alamat pada tab baru, dan ekstensi tidak bisa 
 
 ### YouTube yang lebih tenang
 
-Di Pengaturan › YouTube, kamu bisa menyembunyikan Shorts, membuka Shorts yang dibagikan di pemutar biasa, menampilkan judul video lengkap, dan membuat logo membuka Subscription. Sakelar terpisah menyembunyikan belanja, video terkait, layar akhir dan kartu, saran tambahan di penelusuran, komentar dan chat, serta pratinjau sebaris. Dengan Sembunyikan feed Beranda aktif, membuka YouTube langsung ke Subscription. Tombol Beranda tetap membuka feed lengkap. Dengan Sembunyikan Shorts aktif, feed Shorts membuka Subscription. Aktifkan juga opsi pemutar biasa untuk menonton satu Short dari tautan langsung. Kamu bisa membatasi Beranda dan Subscription hingga 16 video yang terlihat dalam empat kolom di layar lebar, serta merapikan sidebar dan feed subscription. Deskripsi terbuka saat kamu membuka video. Saat komentar disembunyikan, ketik `yt$comments` di switcher untuk menampilkannya selama lima menit, dengan judul markah YouTube-mu menggantikan `yt`. Chat siaran langsung dan replay tetap tersembunyi. Semua kontrol YouTube mati secara bawaan dan juga berlaku selama akses sementara di situs saat diaktifkan.
+Pengaturan › YouTube memiliki sepuluh grup opsi, dan semuanya mati di awal: sampai kamu menyalakan satu, YouTube tetap seperti adanya.
 
-Tab YouTube juga menawarkan filter untuk video yang sudah ditonton, channel dan jenis video, tampilan kisi dan daftar, kontrol tema dan pemutar bawaan YouTube, mode teater yang memusatkan video di atas latar hitam dengan hanya bilah pencarian di atasnya, audio asli, penyesuaian channel dan Shorts, serta alat untuk menyimpan bingkai video atau transkrip. YouTube menampilkan kontrol pemutar dan metadata yang berbeda di setiap perangkat, bahasa, dan varian akun. Opsinya memakai kontrol dan label yang tersedia di halaman saat itu. Untuk memulihkan channel, hapus path-nya dari daftar channel tersembunyi di pengaturan.
+Sembunyikan Shorts, atau buka di pemutar biasa. Dengan Sembunyikan Shorts menyala, feed Shorts membuka Subscription; nyalakan juga opsi pemutar biasa untuk menonton satu Short dari tautan langsung. Dengan Sembunyikan feed Beranda menyala, membuka YouTube langsung ke Subscription, dan tombol Beranda tetap membuka feed lengkap. Logo juga bisa membuka Subscription.
+
+Filter menyingkirkan Mix, playlist, film, video mendatang, siaran langsung atau rekaman siaran, video khusus anggota, video sulih suara otomatis, video dengan sedikit penayangan, dan video yang sudah ditonton. Menu setiap video bisa mendapat entri *Sembunyikan channel*, dan daftar di pengaturan mengembalikan channel. Sakelar terpisah menyembunyikan video bersponsor, penawaran Premium, belanja, video terkait, kartu akhir, saran di akhir, saran tambahan di penelusuran, komentar, chat siaran langsung, dan pratinjau sebaris.
+
+Tampilkan judul lengkap, lihat Beranda dan Subscription sebagai daftar atau dalam kolom yang kamu mau, batasi hingga 16 video (empat kolom di layar lebar), pilih ukuran thumbnail di penelusuran, dan rapikan sidebar.
+
+Di pemutar, atur kualitas video, audio asli alih-alih sulih suara, putar otomatis mati, kontrol pemutar YouTube sebelumnya, atau mode teater yang memusatkan video di atas latar hitam dengan hanya bilah pencarian di atasnya, dan tambahkan tombol untuk menyimpan bingkai atau transkrip. Deskripsi bisa terbuka sendiri. Pemutar YouTube sebelumnya dan temanya butuh halaman dimuat ulang.
+
+Saat komentar disembunyikan, ketik `yt$comments` di switcher untuk menampilkannya selama lima menit, dengan judul markah YouTube-mu menggantikan `yt`. Chat siaran langsung dan rekamannya punya sakelar sendiri. Yang kamu nyalakan juga berlaku selama akses sementara ke situs yang diblokir.
+
+YouTube menyajikan halaman yang berbeda menurut perangkat, bahasa, dan akun, jadi sebuah opsi hanya berpengaruh di tempat YouTube menampilkan apa yang diubahnya.
 
 Terima kasih kepada [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) dan pembuatnya, insin, yang menginspirasi kontrol-kontrol ini.
 
@@ -105,13 +116,13 @@ Rekam kombinasi tombol di pengaturan dan pilih fungsinya: membuka switcher, menc
 
 ![Pengaturan, di tab Gaya: daftar sakelar di samping tab Gaya, Mode gelap, Pengecualian, Switcher, Pintasan, Tab baru, Media dan Statistik.](docs/screens/settings.png)
 
-`settings` di switcher, atau preferensi ekstensi di `about:addons` / `chrome://extensions`. Satu tab untuk setiap bagian: Gaya, Mode gelap, Pengecualian, Switcher, Pintasan, Tab baru, Media dan Statistik. Setiap perubahan tersimpan otomatis dan langsung berlaku di tab yang terbuka.
+`settings` di switcher, atau preferensi ekstensi di `about:addons` / `chrome://extensions`. Satu tab untuk setiap bagian: Gaya, Mode gelap, Pengecualian, Switcher, Pintasan, Tab baru, Media, YouTube, Pemblokiran situs dan Statistik. Setiap perubahan tersimpan sendiri dan langsung berlaku di tab yang terbuka.
 
 Cadangan di bagian bawah setiap tab menyimpan semuanya (pengaturan, pengecualian, pintasan, dan ingatan switcher) ke sebuah berkas, dan memulihkannya di peramban lain. Panduan selamat datang, yang terbuka sekali saat pemasangan, juga ada di sini.
 
-Alamat lokal (`localhost`, `127.0.0.1`, `192.168.x`, nama `.local` dan sisa mesin atau jaringanmu) dibiarkan apa adanya secara bawaan, sehingga pekerjaanmu sendiri tampil sebagaimana adanya; sakelar di bagian atas tab Pengecualian mengubah itu.
+Alamat lokal (`localhost`, `127.0.0.1`, `192.168.x`, nama `.local` dan sisa mesin atau jaringanmu, di port mana pun) dikecualikan secara bawaan, sehingga pekerjaanmu sendiri tampil apa adanya; sakelar di bagian atas tab Pengecualian mengubah itu.
 
-Pengecualian menerima situs seperti `example.com` (hanya situs itu) atau `*.example.com` (situs dan subdomainnya), untuk stylesheet dan mode gelap secara terpisah. Daftar ketiga mempertahankan animasi dan transisi milik sebuah situs sementara sisa stylesheet tetap berlaku; daftar ini dimulai dengan `chatgpt.com`, yang tampilannya bergeser saat menulis jika animasinya dipotong.
+Pengecualian menerima situs sebagai `example.com` (situs itu saja) atau `*.example.com` (situs dan subdomainnya). Daftar pertama, yang diisi `pe`, mengecualikan situs dari semua yang dilakukan sobrio pada halaman: tanpa mode gelap, tanpa stylesheet, tanpa kontrol YouTube, tanpa kecepatan media, tanpa pintasan, tanpa tautan magnet. Hanya switcher, jika kamu membukanya, dan situs yang kamu blokir yang tetap berfungsi di sana. Daftar itu dimulai dengan `*.songsterr.com` dan `*.vondiego.com`; hapus keduanya jika kamu mau. Dua daftar lain hanya meninggalkan stylesheet atau hanya mode gelap. Daftar terakhir mempertahankan animasi dan transisi milik sebuah situs selagi sisa stylesheet tetap berlaku; daftar ini dimulai dengan `chatgpt.com`, yang tampilannya bergeser saat menulis jika animasinya dipotong.
 
 ### Atur tema lewat `userContent.css`
 

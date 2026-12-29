@@ -68,12 +68,13 @@ Ele lembra o que você abre por ele: um favorito que você abre com frequência,
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | próximo / anterior mecanismo |
 | <kbd>Esc</kbd> | fechar |
 
-Quatro comandos, digitados no switcher. Eles também funcionam pelo botão da barra de ferramentas, no site da aba ativa, e as palavras deles podem ser trocadas em Configurações › Switcher:
+Cinco comandos, digitados no switcher. Eles também funcionam pelo botão da barra de ferramentas, no site da aba ativa, e as palavras deles podem ser trocadas em Configurações › Switcher:
 
 | Comando | |
 |---|---|
 | `pz` | modo escuro ligado ou desligado no site atual |
 | `px` | a folha de estilo ligada ou desligada no site atual |
+| `pe` | excluir o site atual: ele carrega como se o sobrio não estivesse ali, até você digitar `pe` de novo |
 | `pd` | modo escuro e a folha de estilo desligados em todos os sites por 3 minutos, depois voltam sozinhos; um número logo depois define os minutos (`pd15`, de 1 a 999), e `pd` durante a pausa a encerra |
 | `settings` | as configurações (`options` também funciona) |
 
@@ -87,9 +88,19 @@ Os navegadores mantêm o foco na barra de endereços em uma nova aba, e nenhuma 
 
 ### Um YouTube mais calmo
 
-Em Configurações › YouTube, você pode esconder os Shorts, abrir os Shorts compartilhados no player normal, mostrar os títulos completos dos vídeos e fazer o logo abrir as Inscrições. Interruptores separados escondem produtos e compras, vídeos relacionados, telas finais e cards, sugestões extras na pesquisa, comentários e chat, e as prévias na página. Com Esconder o feed da página inicial ligado, abrir o YouTube leva às Inscrições. O botão Início continua abrindo o feed completo. Com Esconder os Shorts ligado, o feed de Shorts abre as Inscrições. Ligue também Abrir Shorts no player normal para assistir a um Short individual por um link direto. Você pode limitar a página inicial e as Inscrições a 16 vídeos visíveis, em uma grade de quatro colunas nas telas largas, e organizar a barra lateral e o feed de inscrições. As descrições se expandem quando você abre um vídeo. Quando os comentários estão escondidos, digite `yt$comments` no switcher para mostrá-los por cinco minutos, usando o título do seu favorito do YouTube no lugar de `yt`. O chat ao vivo e as reprises continuam escondidos. Todos os controles do YouTube vêm desligados por padrão e também valem durante uma passagem temporária pelo site, quando ligados.
+Configurações › YouTube tem dez grupos de opções, e todos começam desligados: enquanto você não liga uma, o YouTube continua como está.
 
-A aba YouTube também oferece filtros para vídeos assistidos, canais e tipos de vídeo, layouts em grade e em lista, controles do tema nativo e do player, um modo cinema que centraliza o vídeo sobre o preto, com só a barra de pesquisa acima dele, áudio original, ajustes de canal e de Shorts, e ferramentas para salvar um quadro do vídeo ou a transcrição. O YouTube oferece controles e metadados diferentes conforme o dispositivo, o idioma e a variante da conta. As opções usam os controles e rótulos disponíveis na página atual. Para restaurar um canal, remova o caminho dele da lista de canais ocultos nas configurações.
+Esconda os Shorts ou abra-os no player normal. Com Esconder os Shorts ligado, o feed de Shorts abre as Inscrições; ligue também a opção do player normal para assistir a um único Short por um link direto. Com Esconder o feed da página inicial ligado, abrir o YouTube leva às Inscrições, e o botão Início continua abrindo o feed completo. O logo também pode abrir as Inscrições.
+
+Os filtros tiram Mixes, playlists, filmes, vídeos programados, transmissões ao vivo ou já encerradas e vídeos exclusivos para membros, dublados por máquina, com poucas visualizações ou já assistidos. O menu de cada vídeo pode ganhar a entrada *Esconder canal*, e a lista nas configurações traz um canal de volta. Interruptores separados escondem vídeos patrocinados, ofertas do Premium, compras, vídeos relacionados, cards finais, sugestões no fim do vídeo, sugestões extras na pesquisa, comentários, chat ao vivo e prévias na página.
+
+Mostre os títulos completos, veja a Página inicial e as Inscrições como lista ou nas colunas que quiser, limite-as a 16 vídeos (quatro colunas nas telas largas), escolha o tamanho das miniaturas na pesquisa e organize a barra lateral.
+
+No player, defina a qualidade do vídeo, o áudio original em vez de uma dublagem, a reprodução automática desligada, os controles anteriores do YouTube ou um modo cinema que centraliza o vídeo sobre o preto, com só a barra de pesquisa acima dele, e adicione botões para salvar um quadro ou a transcrição. As descrições podem abrir sozinhas. Os controles anteriores do player e o tema do YouTube precisam que a página seja carregada de novo.
+
+Com os comentários escondidos, digite `yt$comments` no switcher para mostrá-los por cinco minutos, usando o título do seu favorito do YouTube no lugar de `yt`. O chat ao vivo e as reprises têm um interruptor próprio. O que você liga também vale durante uma passagem temporária por um site bloqueado.
+
+O YouTube entrega páginas diferentes por dispositivo, idioma e conta, então uma opção só faz algo onde o YouTube mostra o que ela muda.
 
 Obrigado ao [Control Panel for YouTube](https://github.com/insin/control-panel-for-youtube) e ao criador dele, insin, por inspirar esses controles.
 
@@ -107,13 +118,13 @@ Grave uma combinação de teclas nas configurações e escolha o que ela faz: ab
 
 ![As configurações, na aba Estilo: uma lista de interruptores ao lado das abas Estilo, Modo escuro, Exceções, Switcher, Atalhos, Nova aba, Mídia e Estatísticas.](docs/screens/settings.png)
 
-`settings` no switcher, ou as preferências da extensão em `about:addons` / `chrome://extensions`. Uma aba para cada parte: Estilo, Modo escuro, Exceções, Switcher, Atalhos, Nova aba, Mídia e Estatísticas. Cada alteração é salva sozinha e aplicada na hora nas abas abertas.
+`settings` no switcher, ou as preferências da extensão em `about:addons` / `chrome://extensions`. Uma aba para cada parte: Estilo, Modo escuro, Exceções, Switcher, Atalhos, Nova aba, Mídia, YouTube, Bloqueio de sites e Estatísticas. Cada alteração é salva sozinha e aplicada na hora nas abas abertas.
 
 Um backup no fim de cada aba salva tudo (configurações, exceções, atalhos e a memória do switcher) em um arquivo, e o restaura em outro navegador. O guia de boas-vindas, que abre uma vez ao instalar, também está aqui.
 
-Endereços locais (`localhost`, `127.0.0.1`, `192.168.x`, nomes `.local` e o restante da sua máquina ou rede) são deixados em paz por padrão, para que o seu próprio trabalho apareça como é; um interruptor no topo da aba Exceções muda isso.
+Endereços locais (`localhost`, `127.0.0.1`, `192.168.x`, nomes `.local` e o restante da sua máquina ou rede, em qualquer porta) são excluídos por padrão, para que o seu próprio trabalho apareça como é; um interruptor no topo da aba Exceções muda isso.
 
-As exceções aceitam sites como `example.com` (só esse site) ou `*.example.com` (o site e os subdomínios dele), para a folha de estilo e para o modo escuro, separadamente. Uma terceira lista mantém as animações e transições próprias de um site enquanto o resto da folha de estilo se aplica; ela começa com `chatgpt.com`, cuja tela se desloca enquanto ele escreve se as animações forem cortadas.
+As exceções aceitam sites como `example.com` (só esse site) ou `*.example.com` (o site e os subdomínios dele). A primeira lista, a que o `pe` preenche, exclui um site de tudo o que o sobrio faz numa página: sem modo escuro, sem folha de estilo, sem controles do YouTube, sem velocidade de mídia, sem atalhos, sem links magnet. Só o switcher, quando você o abrir, e os seus sites bloqueados continuam funcionando ali. Ela começa com `*.songsterr.com` e `*.vondiego.com`; pode tirá-los da lista se quiser. Mais duas listas deixam de fora só a folha de estilo ou só o modo escuro. A última mantém as animações e transições próprias de um site enquanto o resto da folha de estilo se aplica; ela começa com `chatgpt.com`, cuja tela se desloca enquanto ele escreve se as animações forem cortadas.
 
 ### Personalize com `userContent.css`
 

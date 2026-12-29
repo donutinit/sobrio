@@ -806,14 +806,11 @@
   "youtubeHideRelated": {
     "message": "Sembunyikan video terkait"
   },
-  "youtubeHideEndScreen": {
-    "message": "Sembunyikan layar akhir dan kartu video"
-  },
   "youtubeCleanSearch": {
     "message": "Sembunyikan rekomendasi tambahan di penelusuran"
   },
   "youtubeHidePrompts": {
-    "message": "Sembunyikan komentar, prompt, dan chat"
+    "message": "Sembunyikan prompt dan survei"
   },
   "youtubePausePreviews": {
     "message": "Sembunyikan pratinjau video di halaman"
@@ -825,7 +822,7 @@
     "message": "Rapikan sidebar dan Subscription"
   },
   "youtubePrioritizeSubscriptions": {
-    "message": "Pulihkan Subscription di menu utama"
+    "message": "Biarkan Anda dan Subscription terbuka di sidebar"
   },
   "youtubeCleanFeeds": {
     "message": "Sembunyikan saran dan postingan di feed"
@@ -870,10 +867,10 @@
     "message": "Hapus video yang ditandai Tidak tertarik"
   },
   "youtubeHideChannels": {
-    "message": "Tampilkan kontrol untuk menyembunyikan atau memulihkan channel"
+    "message": "Tambahkan Sembunyikan channel ke menu setiap video"
   },
   "youtubeHiddenChannels": {
-    "message": "Path channel tersembunyi, satu per baris"
+    "message": "Channel yang disembunyikan"
   },
   "youtubeListHome": {
     "message": "Gunakan tampilan daftar di Beranda"
@@ -889,9 +886,6 @@
   },
   "youtubeMobileGrid": {
     "message": "Gunakan kisi di Subscription dan penelusuran versi seluler"
-  },
-  "youtubeSmallSearch": {
-    "message": "Gunakan thumbnail yang lebih kecil di penelusuran"
   },
   "youtubeHidePlaceholders": {
     "message": "Sembunyikan ruang kosong pada kisi"
@@ -921,7 +915,7 @@
     "message": "Sembunyikan ringkasan AI"
   },
   "youtubeHideAiChapters": {
-    "message": "Sembunyikan bab yang dibuat otomatis saat terdeteksi"
+    "message": "Sembunyikan bab yang dibuat otomatis"
   },
   "youtubeHideGifs": {
     "message": "Sembunyikan gambar animasi di komentar"
@@ -981,7 +975,7 @@
     "message": "Gunakan bilah progres polos"
   },
   "youtubeClassicControls": {
-    "message": "Gunakan kontrol pemutar yang ringkas"
+    "message": "Gunakan kontrol pemutar YouTube sebelumnya"
   },
   "youtubeFullscreenControls": {
     "message": "Sembunyikan kontrol tambahan dalam layar penuh"
@@ -997,9 +991,6 @@
   },
   "youtubeCompactPlay": {
     "message": "Gunakan tombol Putar yang ringkas"
-  },
-  "youtubeControlsBackdrop": {
-    "message": "Gelapkan latar kontrol pemutar"
   },
   "youtubeFullscreenTitle": {
     "message": "Sembunyikan judul dalam layar penuh"
@@ -1093,5 +1084,155 @@
   },
   "youtubeHideChannel": {
     "message": "Sembunyikan channel"
+  },
+  "youtubeGroupPromos": {
+    "message": "Iklan dan promosi"
+  },
+  "youtubeGroupFilters": {
+    "message": "Filter video"
+  },
+  "youtubeGroupShorts": {
+    "message": "Shorts"
+  },
+  "youtubeGroupPlayback": {
+    "message": "Pemutaran"
+  },
+  "youtubeGroupChannels": {
+    "message": "Channel"
+  },
+  "youtubeHideSponsored": {
+    "message": "Sembunyikan video dan banner bersponsor"
+  },
+  "youtubeHideSponsoredHint": {
+    "message": "Bukan iklan yang diputar di dalam video."
+  },
+  "youtubeHidePremium": {
+    "message": "Sembunyikan penawaran YouTube Premium"
+  },
+  "youtubeHideMixesHint": {
+    "message": "Lagu yang memulai Mix tetap tampil, dan saat dibuka hanya memutar lagu itu, tanpa Mix setelahnya."
+  },
+  "youtubeNever": {
+    "message": "Tidak pernah"
+  },
+  "youtubeHiddenChannelsHelp": {
+    "message": "Video mereka tidak muncul di Beranda, di penelusuran, atau di samping video. Subscription tetap menampilkannya."
+  },
+  "youtubeInvalidChannel": {
+    "message": "Tulis @nama channel atau tempel alamatnya."
+  },
+  "youtubeListChannelHeaders": {
+    "message": "Tampilkan channel di atas setiap video"
+  },
+  "youtubeSearchSize": {
+    "message": "Ukuran thumbnail di penelusuran"
+  },
+  "youtubeSizeMedium": {
+    "message": "Sedang"
+  },
+  "youtubeSizeSmall": {
+    "message": "Kecil"
+  },
+  "youtubeSizeXsmall": {
+    "message": "Sangat kecil"
+  },
+  "youtubeShortsNoScroll": {
+    "message": "Jangan gulir ke Short berikutnya"
+  },
+  "youtubeVideoQuality": {
+    "message": "Kualitas video"
+  },
+  "youtubeQualityHighest": {
+    "message": "Tertinggi"
+  },
+  "youtubeReloadHint": {
+    "message": "Berlaku setelah halaman dimuat ulang."
+  },
+  "youtubeControlsBackground": {
+    "message": "Latar belakang kontrol pemutar"
+  },
+  "youtubeBackgroundDark": {
+    "message": "Gelap"
+  },
+  "youtubeBackgroundBlur": {
+    "message": "Buram"
+  },
+  "youtubeBackgroundTransparent": {
+    "message": "Transparan"
+  },
+  "youtubeSeekControls": {
+    "message": "Biarkan kontrol tetap terlihat saat mencari posisi"
+  },
+  "youtubeHideSeekIndicator": {
+    "message": "Sembunyikan detik yang tampil di bilah progres"
+  },
+  "youtubeHideEndCards": {
+    "message": "Sembunyikan kartu di akhir video"
+  },
+  "youtubeHideEndVideos": {
+    "message": "Sembunyikan saran setelah video selesai"
+  },
+  "youtubeAlwaysTheater": {
+    "message": "Buka video dalam mode teater YouTube"
+  },
+  "youtubeRelatedBelow": {
+    "message": "Hanya saat berada di bawah video"
+  },
+  "youtubeSmallRelated": {
+    "message": "Gunakan thumbnail yang lebih kecil di video terkait"
+  },
+  "youtubeExpandDescription": {
+    "message": "Buka deskripsi setiap video"
+  },
+  "youtubeHideShare": {
+    "message": "Sembunyikan Bagikan, Thanks, dan Klip"
+  },
+  "youtubeHideComments": {
+    "message": "Sembunyikan komentar"
+  },
+  "youtubeHideChat": {
+    "message": "Sembunyikan chat siaran langsung"
+  },
+  "youtubeSnapshotFormat": {
+    "message": "Format gambar"
+  },
+  "youtubeGuideYouFirst": {
+    "message": "Tampilkan Anda sebelum Subscription"
+  },
+  "youtubeGuideYouLinks": {
+    "message": "Tampilkan semua tautan di Anda"
+  },
+  "youtubeHideGuideSubscriptions": {
+    "message": "Sembunyikan channel di sidebar"
+  },
+  "youtubeHideLatest": {
+    "message": "Sembunyikan bilah Terbaru di Subscription"
+  },
+  "youtubeHideCreate": {
+    "message": "Sembunyikan tombol Buat"
+  },
+  "youtubeThemeDevice": {
+    "message": "Sama seperti perangkat"
+  },
+  "youtubeThemeLight": {
+    "message": "Terang"
+  },
+  "youtubeThemeDark": {
+    "message": "Gelap"
+  },
+  "youtubeNativeThemeHint": {
+    "message": "Mengubah pengaturan YouTube sendiri, yang memuat ulang halaman."
+  },
+  "youtubePlainTitles": {
+    "message": "Gunakan font biasa untuk judul"
+  },
+  "youtubeHideExplore": {
+    "message": "Sembunyikan tombol Eksplorasi"
+  },
+  "youtubeShowChannel": {
+    "message": "Tampilkan channel"
+  },
+  "youtubeMiniplayer": {
+    "message": "Miniplayer"
   }
 }

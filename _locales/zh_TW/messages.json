@@ -806,14 +806,11 @@
   "youtubeHideRelated": {
     "message": "隱藏相關影片"
   },
-  "youtubeHideEndScreen": {
-    "message": "隱藏片尾畫面和影片資訊卡"
-  },
   "youtubeCleanSearch": {
     "message": "隱藏搜尋結果中的額外推薦"
   },
   "youtubeHidePrompts": {
-    "message": "隱藏留言、提示和聊天室"
+    "message": "隱藏提示和問卷"
   },
   "youtubePausePreviews": {
     "message": "隱藏影片內嵌預覽"
@@ -825,7 +822,7 @@
     "message": "整理側邊欄和訂閱內容"
   },
   "youtubePrioritizeSubscriptions": {
-    "message": "在主選單中恢復訂閱內容"
+    "message": "讓「個人中心」和「訂閱內容」在側邊欄保持展開"
   },
   "youtubeCleanFeeds": {
     "message": "隱藏動態中的推薦內容和貼文"
@@ -870,10 +867,10 @@
     "message": "移除標示為「不感興趣」的影片"
   },
   "youtubeHideChannels": {
-    "message": "顯示隱藏或還原頻道的控制項"
+    "message": "在每部影片的選單中加入「隱藏頻道」"
   },
   "youtubeHiddenChannels": {
-    "message": "已隱藏的頻道路徑，每行一個"
+    "message": "已隱藏的頻道"
   },
   "youtubeListHome": {
     "message": "在首頁使用清單檢視"
@@ -889,9 +886,6 @@
   },
   "youtubeMobileGrid": {
     "message": "在行動版訂閱內容和搜尋結果中使用格狀檢視"
-  },
-  "youtubeSmallSearch": {
-    "message": "在搜尋結果中使用較小的縮圖"
   },
   "youtubeHidePlaceholders": {
     "message": "隱藏空白的格狀版面佔位項目"
@@ -921,7 +915,7 @@
     "message": "隱藏 AI 摘要"
   },
   "youtubeHideAiChapters": {
-    "message": "確認為自動產生後，隱藏章節"
+    "message": "隱藏自動產生的章節"
   },
   "youtubeHideGifs": {
     "message": "隱藏留言中的動態圖片"
@@ -981,7 +975,7 @@
     "message": "使用純色播放進度列"
   },
   "youtubeClassicControls": {
-    "message": "使用精簡的播放器控制項"
+    "message": "使用 YouTube 先前的播放器控制項"
   },
   "youtubeFullscreenControls": {
     "message": "隱藏全螢幕的額外控制項"
@@ -997,9 +991,6 @@
   },
   "youtubeCompactPlay": {
     "message": "使用精簡的播放按鈕"
-  },
-  "youtubeControlsBackdrop": {
-    "message": "調暗播放器控制項的背景"
   },
   "youtubeFullscreenTitle": {
     "message": "隱藏全螢幕標題"
@@ -1093,5 +1084,155 @@
   },
   "youtubeHideChannel": {
     "message": "隱藏頻道"
+  },
+  "youtubeGroupPromos": {
+    "message": "廣告和推廣"
+  },
+  "youtubeGroupFilters": {
+    "message": "影片篩選"
+  },
+  "youtubeGroupShorts": {
+    "message": "Shorts"
+  },
+  "youtubeGroupPlayback": {
+    "message": "播放"
+  },
+  "youtubeGroupChannels": {
+    "message": "頻道"
+  },
+  "youtubeHideSponsored": {
+    "message": "隱藏贊助影片和橫幅"
+  },
+  "youtubeHideSponsoredHint": {
+    "message": "不包括影片中播放的廣告。"
+  },
+  "youtubeHidePremium": {
+    "message": "隱藏 YouTube Premium 優惠"
+  },
+  "youtubeHideMixesHint": {
+    "message": "會開啟混音清單的歌曲仍會顯示，開啟時不會附帶混音清單。"
+  },
+  "youtubeNever": {
+    "message": "從不"
+  },
+  "youtubeHiddenChannelsHelp": {
+    "message": "這些頻道的影片不會出現在首頁、搜尋結果或影片旁邊。訂閱內容仍會保留它們。"
+  },
+  "youtubeInvalidChannel": {
+    "message": "請輸入頻道的 @名稱，或貼上它的網址。"
+  },
+  "youtubeListChannelHeaders": {
+    "message": "在每部影片上方顯示頻道"
+  },
+  "youtubeSearchSize": {
+    "message": "搜尋時的縮圖大小"
+  },
+  "youtubeSizeMedium": {
+    "message": "中"
+  },
+  "youtubeSizeSmall": {
+    "message": "小"
+  },
+  "youtubeSizeXsmall": {
+    "message": "特小"
+  },
+  "youtubeShortsNoScroll": {
+    "message": "不捲動到下一個 Short"
+  },
+  "youtubeVideoQuality": {
+    "message": "影片畫質"
+  },
+  "youtubeQualityHighest": {
+    "message": "最高"
+  },
+  "youtubeReloadHint": {
+    "message": "重新載入頁面後才會套用。"
+  },
+  "youtubeControlsBackground": {
+    "message": "播放器控制項的背景"
+  },
+  "youtubeBackgroundDark": {
+    "message": "深色"
+  },
+  "youtubeBackgroundBlur": {
+    "message": "模糊"
+  },
+  "youtubeBackgroundTransparent": {
+    "message": "透明"
+  },
+  "youtubeSeekControls": {
+    "message": "用鍵盤快轉或倒轉時，保持控制項可見"
+  },
+  "youtubeHideSeekIndicator": {
+    "message": "隱藏進度列上顯示的秒數"
+  },
+  "youtubeHideEndCards": {
+    "message": "隱藏影片結尾的資訊卡"
+  },
+  "youtubeHideEndVideos": {
+    "message": "影片結束後隱藏推薦內容"
+  },
+  "youtubeAlwaysTheater": {
+    "message": "以 YouTube 的劇院模式開啟影片"
+  },
+  "youtubeRelatedBelow": {
+    "message": "只在相關影片位於影片下方時"
+  },
+  "youtubeSmallRelated": {
+    "message": "相關影片使用較小的縮圖"
+  },
+  "youtubeExpandDescription": {
+    "message": "自動展開每部影片的說明"
+  },
+  "youtubeHideShare": {
+    "message": "隱藏分享、感謝和剪輯"
+  },
+  "youtubeHideComments": {
+    "message": "隱藏留言"
+  },
+  "youtubeHideChat": {
+    "message": "隱藏直播聊天室"
+  },
+  "youtubeSnapshotFormat": {
+    "message": "圖片格式"
+  },
+  "youtubeGuideYouFirst": {
+    "message": "將「個人中心」顯示在「訂閱內容」之前"
+  },
+  "youtubeGuideYouLinks": {
+    "message": "顯示「個人中心」中的每個連結"
+  },
+  "youtubeHideGuideSubscriptions": {
+    "message": "隱藏側邊欄中的頻道"
+  },
+  "youtubeHideLatest": {
+    "message": "隱藏訂閱內容頁面頂部的「最新」列"
+  },
+  "youtubeHideCreate": {
+    "message": "隱藏「建立」按鈕"
+  },
+  "youtubeThemeDevice": {
+    "message": "與裝置相同"
+  },
+  "youtubeThemeLight": {
+    "message": "淺色"
+  },
+  "youtubeThemeDark": {
+    "message": "深色"
+  },
+  "youtubeNativeThemeHint": {
+    "message": "變更 YouTube 自己的設定，會重新載入頁面。"
+  },
+  "youtubePlainTitles": {
+    "message": "標題使用一般字型"
+  },
+  "youtubeHideExplore": {
+    "message": "隱藏「探索」按鈕"
+  },
+  "youtubeShowChannel": {
+    "message": "顯示頻道"
+  },
+  "youtubeMiniplayer": {
+    "message": "迷你播放器"
   }
 }

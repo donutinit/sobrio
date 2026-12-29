@@ -540,6 +540,27 @@
   "mediaPauseAutoplay": {
     "message": "Metti in pausa video e audio che partono da soli"
   },
+  "magnetEnable": {
+    "message": "Invia i link magnet cliccati a qBittorrent"
+  },
+  "magnetServer": {
+    "message": "Indirizzo del server"
+  },
+  "magnetKey": {
+    "message": "Chiave API"
+  },
+  "magnetSave": {
+    "message": "Salva"
+  },
+  "magnetSaved": {
+    "message": "Impostazioni salvate"
+  },
+  "magnetSent": {
+    "message": "Link magnet inviato"
+  },
+  "magnetFailed": {
+    "message": "Impossibile inviare il link magnet"
+  },
   "toastSpeedOff": {
     "message": "La velocità dei media è disattivata nelle impostazioni"
   },
@@ -722,65 +743,8 @@
   "localLeftAlone": {
     "message": "Gli indirizzi locali vengono lasciati in pace: cambialo nelle impostazioni"
   },
-  "magnetEnable": {
-    "message": "Invia i link magnet cliccati a qBittorrent"
-  },
-  "magnetServer": {
-    "message": "Indirizzo del server"
-  },
-  "magnetKey": {
-    "message": "Chiave API"
-  },
-  "magnetSave": {
-    "message": "Salva"
-  },
-  "magnetSaved": {
-    "message": "Impostazioni salvate"
-  },
-  "magnetSent": {
-    "message": "Link magnet inviato"
-  },
-  "magnetFailed": {
-    "message": "Impossibile inviare il link magnet"
-  },
   "tab_blocking": {
     "message": "Blocco dei siti"
-  },
-  "blockSite": {
-    "message": "Sito bloccato"
-  },
-  "blockDomains": {
-    "message": "Domini e sottodomini"
-  },
-  "blockDays": {
-    "message": "Giorni"
-  },
-  "blockAllDay": {
-    "message": "Tutto il giorno"
-  },
-  "blockStart": {
-    "message": "Ora di inizio"
-  },
-  "blockEnd": {
-    "message": "Ora di fine"
-  },
-  "blockMax": {
-    "message": "Tempo massimo per sessione"
-  },
-  "blockHelp": {
-    "message": "Usa l'ora locale. Nello switcher, aggiungi $$5 o $$5' al titolo di un segnalibro per cinque minuti, oppure $$30\" per trenta secondi."
-  },
-  "blockInvalid": {
-    "message": "Controlla i domini, i giorni, gli orari e il tempo massimo. Ogni dominio può appartenere a una sola regola."
-  },
-  "blockPass": {
-    "message": "Pass temporaneo"
-  },
-  "blockNoRule": {
-    "message": "Questo segnalibro non ha una regola di blocco."
-  },
-  "blockLimit": {
-    "message": "Massimo per sessione"
   },
   "tab_youtube": {
     "message": "YouTube"
@@ -806,14 +770,11 @@
   "youtubeHideRelated": {
     "message": "Nascondi i video correlati"
   },
-  "youtubeHideEndScreen": {
-    "message": "Nascondi schermate finali e schede video"
-  },
   "youtubeCleanSearch": {
     "message": "Nascondi i suggerimenti extra nella ricerca"
   },
   "youtubeHidePrompts": {
-    "message": "Nascondi commenti, suggerimenti e chat"
+    "message": "Nascondi suggerimenti e sondaggi"
   },
   "youtubePausePreviews": {
     "message": "Nascondi le anteprime video in linea"
@@ -825,7 +786,7 @@
     "message": "Riordina la barra laterale e le Iscrizioni"
   },
   "youtubePrioritizeSubscriptions": {
-    "message": "Ripristina Iscrizioni nel menu principale"
+    "message": "Tieni aperte Tu e Iscrizioni nella barra laterale"
   },
   "youtubeCleanFeeds": {
     "message": "Nascondi suggerimenti e post nei feed"
@@ -870,10 +831,10 @@
     "message": "Rimuovi i video segnati come Non mi interessa"
   },
   "youtubeHideChannels": {
-    "message": "Mostra i controlli per nascondere o ripristinare i canali"
+    "message": "Aggiungi Nascondi canale al menu di ogni video"
   },
   "youtubeHiddenChannels": {
-    "message": "Percorsi dei canali nascosti, uno per riga"
+    "message": "Canali nascosti"
   },
   "youtubeListHome": {
     "message": "Usa la visualizzazione elenco in Home"
@@ -889,9 +850,6 @@
   },
   "youtubeMobileGrid": {
     "message": "Usa una griglia in Iscrizioni e nella ricerca su dispositivo mobile"
-  },
-  "youtubeSmallSearch": {
-    "message": "Usa miniature più piccole nella ricerca"
   },
   "youtubeHidePlaceholders": {
     "message": "Nascondi gli spazi vuoti nella griglia"
@@ -921,7 +879,7 @@
     "message": "Nascondi i riepiloghi generati dall’IA"
   },
   "youtubeHideAiChapters": {
-    "message": "Nascondi i capitoli generati automaticamente quando vengono riconosciuti"
+    "message": "Nascondi i capitoli generati automaticamente"
   },
   "youtubeHideGifs": {
     "message": "Nascondi le immagini animate nei commenti"
@@ -981,7 +939,7 @@
     "message": "Usa una barra di avanzamento uniforme"
   },
   "youtubeClassicControls": {
-    "message": "Usa i controlli compatti del player"
+    "message": "Usa i controlli del player precedenti di YouTube"
   },
   "youtubeFullscreenControls": {
     "message": "Nascondi i controlli extra a schermo intero"
@@ -997,9 +955,6 @@
   },
   "youtubeCompactPlay": {
     "message": "Usa un pulsante Riproduci compatto"
-  },
-  "youtubeControlsBackdrop": {
-    "message": "Scurisci lo sfondo dei controlli del player"
   },
   "youtubeFullscreenTitle": {
     "message": "Nascondi il titolo a schermo intero"
@@ -1093,5 +1048,191 @@
   },
   "youtubeHideChannel": {
     "message": "Nascondi canale"
+  },
+  "youtubeGroupPromos": {
+    "message": "Pubblicità e promozioni"
+  },
+  "youtubeGroupFilters": {
+    "message": "Filtri dei video"
+  },
+  "youtubeGroupShorts": {
+    "message": "Shorts"
+  },
+  "youtubeGroupPlayback": {
+    "message": "Riproduzione"
+  },
+  "youtubeGroupChannels": {
+    "message": "Canali"
+  },
+  "youtubeHideSponsored": {
+    "message": "Nascondi video sponsorizzati e banner"
+  },
+  "youtubeHideSponsoredHint": {
+    "message": "Non le pubblicità che passano dentro un video."
+  },
+  "youtubeHidePremium": {
+    "message": "Nascondi le offerte di YouTube Premium"
+  },
+  "youtubeHideMixesHint": {
+    "message": "Le canzoni che partono con un Mix restano visibili, e aprendole si riproduce solo quella canzone, senza il Mix dopo."
+  },
+  "youtubeNever": {
+    "message": "Mai"
+  },
+  "youtubeHiddenChannelsHelp": {
+    "message": "I loro video non compaiono in Home, nella ricerca o accanto a un video. Iscrizioni li mantiene."
+  },
+  "youtubeInvalidChannel": {
+    "message": "Scrivi il @nome di un canale o incolla il suo indirizzo."
+  },
+  "youtubeListChannelHeaders": {
+    "message": "Mostra il canale sopra ogni video"
+  },
+  "youtubeSearchSize": {
+    "message": "Dimensione delle miniature nella ricerca"
+  },
+  "youtubeSizeMedium": {
+    "message": "Media"
+  },
+  "youtubeSizeSmall": {
+    "message": "Piccola"
+  },
+  "youtubeSizeXsmall": {
+    "message": "Extra piccola"
+  },
+  "youtubeShortsNoScroll": {
+    "message": "Non passare allo Short successivo"
+  },
+  "youtubeVideoQuality": {
+    "message": "Qualità video"
+  },
+  "youtubeQualityHighest": {
+    "message": "Massima"
+  },
+  "youtubeReloadHint": {
+    "message": "Si applica quando la pagina viene caricata di nuovo."
+  },
+  "youtubeControlsBackground": {
+    "message": "Sfondo dei controlli del player"
+  },
+  "youtubeBackgroundDark": {
+    "message": "Scuro"
+  },
+  "youtubeBackgroundBlur": {
+    "message": "Sfocato"
+  },
+  "youtubeBackgroundTransparent": {
+    "message": "Trasparente"
+  },
+  "youtubeSeekControls": {
+    "message": "Tieni visibili i controlli mentre cerchi un punto del video"
+  },
+  "youtubeHideSeekIndicator": {
+    "message": "Nascondi i secondi mostrati sulla barra di avanzamento"
+  },
+  "youtubeHideEndCards": {
+    "message": "Nascondi le schede alla fine di un video"
+  },
+  "youtubeHideEndVideos": {
+    "message": "Nascondi i suggerimenti dopo la fine di un video"
+  },
+  "youtubeAlwaysTheater": {
+    "message": "Apri i video in modalità cinema di YouTube"
+  },
+  "youtubeRelatedBelow": {
+    "message": "Solo quando sono sotto il video"
+  },
+  "youtubeSmallRelated": {
+    "message": "Usa miniature più piccole nei video correlati"
+  },
+  "youtubeExpandDescription": {
+    "message": "Apri la descrizione di ogni video"
+  },
+  "youtubeHideShare": {
+    "message": "Nascondi Condividi, Grazie e Clip"
+  },
+  "youtubeHideComments": {
+    "message": "Nascondi i commenti"
+  },
+  "youtubeHideChat": {
+    "message": "Nascondi la chat dal vivo"
+  },
+  "youtubeSnapshotFormat": {
+    "message": "Formato dell'immagine"
+  },
+  "youtubeGuideYouFirst": {
+    "message": "Mostra Tu prima di Iscrizioni"
+  },
+  "youtubeGuideYouLinks": {
+    "message": "Mostra tutti i link in Tu"
+  },
+  "youtubeHideGuideSubscriptions": {
+    "message": "Nascondi i canali nella barra laterale"
+  },
+  "youtubeHideLatest": {
+    "message": "Nascondi la barra Ultimi in Iscrizioni"
+  },
+  "youtubeHideCreate": {
+    "message": "Nascondi il pulsante Crea"
+  },
+  "youtubeThemeDevice": {
+    "message": "Come il dispositivo"
+  },
+  "youtubeThemeLight": {
+    "message": "Chiaro"
+  },
+  "youtubeThemeDark": {
+    "message": "Scuro"
+  },
+  "youtubeNativeThemeHint": {
+    "message": "Cambia l'impostazione di YouTube, e la pagina si ricarica."
+  },
+  "youtubePlainTitles": {
+    "message": "Usa il carattere normale nei titoli"
+  },
+  "youtubeHideExplore": {
+    "message": "Nascondi il pulsante Esplora"
+  },
+  "youtubeShowChannel": {
+    "message": "Mostra canale"
+  },
+  "youtubeMiniplayer": {
+    "message": "Miniplayer"
+  },
+  "blockSite": {
+    "message": "Sito bloccato"
+  },
+  "blockDomains": {
+    "message": "Domini e sottodomini"
+  },
+  "blockDays": {
+    "message": "Giorni"
+  },
+  "blockAllDay": {
+    "message": "Tutto il giorno"
+  },
+  "blockStart": {
+    "message": "Ora di inizio"
+  },
+  "blockEnd": {
+    "message": "Ora di fine"
+  },
+  "blockMax": {
+    "message": "Tempo massimo per sessione"
+  },
+  "blockHelp": {
+    "message": "Usa l'ora locale. Nello switcher, aggiungi $$5 o $$5' al titolo di un segnalibro per cinque minuti, oppure $$30\" per trenta secondi."
+  },
+  "blockInvalid": {
+    "message": "Controlla i domini, i giorni, gli orari e il tempo massimo. Ogni dominio può appartenere a una sola regola."
+  },
+  "blockPass": {
+    "message": "Pass temporaneo"
+  },
+  "blockNoRule": {
+    "message": "Questo segnalibro non ha una regola di blocco."
+  },
+  "blockLimit": {
+    "message": "Massimo per sessione"
   }
 }

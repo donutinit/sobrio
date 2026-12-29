@@ -540,6 +540,27 @@
   "mediaPauseAutoplay": {
     "message": "Pausa video och ljud som startar av sig själva"
   },
+  "magnetEnable": {
+    "message": "Skicka klickade magnetlänkar till qBittorrent"
+  },
+  "magnetServer": {
+    "message": "Serveradress"
+  },
+  "magnetKey": {
+    "message": "API-nyckel"
+  },
+  "magnetSave": {
+    "message": "Spara"
+  },
+  "magnetSaved": {
+    "message": "Inställningarna har sparats"
+  },
+  "magnetSent": {
+    "message": "Magnetlänken har skickats"
+  },
+  "magnetFailed": {
+    "message": "Det gick inte att skicka magnetlänken"
+  },
   "toastSpeedOff": {
     "message": "Mediehastighet är av i inställningarna"
   },
@@ -722,27 +743,6 @@
   "localLeftAlone": {
     "message": "Lokala adresser lämnas ifred: ändra det i inställningarna"
   },
-  "magnetEnable": {
-    "message": "Skicka klickade magnetlänkar till qBittorrent"
-  },
-  "magnetServer": {
-    "message": "Serveradress"
-  },
-  "magnetKey": {
-    "message": "API-nyckel"
-  },
-  "magnetSave": {
-    "message": "Spara"
-  },
-  "magnetSaved": {
-    "message": "Inställningarna har sparats"
-  },
-  "magnetSent": {
-    "message": "Magnetlänken har skickats"
-  },
-  "magnetFailed": {
-    "message": "Det gick inte att skicka magnetlänken"
-  },
   "tab_blocking": {
     "message": "Blockering av webbplatser"
   },
@@ -806,14 +806,11 @@
   "youtubeHideRelated": {
     "message": "Dölj relaterade videor"
   },
-  "youtubeHideEndScreen": {
-    "message": "Dölj slutskärmar och videokort"
-  },
   "youtubeCleanSearch": {
     "message": "Dölj extra rekommendationer i sökresultaten"
   },
   "youtubeHidePrompts": {
-    "message": "Dölj kommentarer, frågor och chatt"
+    "message": "Dölj frågor och enkäter"
   },
   "youtubePausePreviews": {
     "message": "Dölj videoförhandsvisningar i flödet"
@@ -825,7 +822,7 @@
     "message": "Städa upp sidofältet och Prenumerationer"
   },
   "youtubePrioritizeSubscriptions": {
-    "message": "Visa Prenumerationer i huvudmenyn"
+    "message": "Håll «Du» och Prenumerationer öppna i sidofältet"
   },
   "youtubeCleanFeeds": {
     "message": "Dölj förslag och inlägg i flöden"
@@ -870,10 +867,10 @@
     "message": "Ta bort videor märkta Inte intresserad"
   },
   "youtubeHideChannels": {
-    "message": "Visa kontroller för att dölja eller återställa kanaler"
+    "message": "Lägg till Dölj kanal i menyn för varje video"
   },
   "youtubeHiddenChannels": {
-    "message": "Dolda kanalsökvägar, en per rad"
+    "message": "Dolda kanaler"
   },
   "youtubeListHome": {
     "message": "Använd listvy på startsidan"
@@ -889,9 +886,6 @@
   },
   "youtubeMobileGrid": {
     "message": "Använd rutnät i Prenumerationer och sök på mobilen"
-  },
-  "youtubeSmallSearch": {
-    "message": "Använd mindre miniatyrbilder i sökresultaten"
   },
   "youtubeHidePlaceholders": {
     "message": "Dölj tomma platshållare i rutnätet"
@@ -921,7 +915,7 @@
     "message": "Dölj sammanfattningar skapade med AI"
   },
   "youtubeHideAiChapters": {
-    "message": "Dölj kapitel som identifierats som automatiskt skapade"
+    "message": "Dölj automatiskt genererade kapitel"
   },
   "youtubeHideGifs": {
     "message": "Dölj animerade bilder i kommentarer"
@@ -981,7 +975,7 @@
     "message": "Använd en enfärgad förloppsindikator"
   },
   "youtubeClassicControls": {
-    "message": "Använd kompakta spelarkontroller"
+    "message": "Använd YouTubes tidigare spelarkontroller"
   },
   "youtubeFullscreenControls": {
     "message": "Dölj extra kontroller i helskärm"
@@ -997,9 +991,6 @@
   },
   "youtubeCompactPlay": {
     "message": "Använd en kompakt knapp för uppspelning"
-  },
-  "youtubeControlsBackdrop": {
-    "message": "Mörklägg spelarkontrollernas bakgrund"
   },
   "youtubeFullscreenTitle": {
     "message": "Dölj titeln i helskärm"
@@ -1093,5 +1084,155 @@
   },
   "youtubeHideChannel": {
     "message": "Dölj kanal"
+  },
+  "youtubeGroupPromos": {
+    "message": "Annonser och kampanjer"
+  },
+  "youtubeGroupFilters": {
+    "message": "Videofilter"
+  },
+  "youtubeGroupShorts": {
+    "message": "Shorts"
+  },
+  "youtubeGroupPlayback": {
+    "message": "Uppspelning"
+  },
+  "youtubeGroupChannels": {
+    "message": "Kanaler"
+  },
+  "youtubeHideSponsored": {
+    "message": "Dölj sponsrade videor och banderoller"
+  },
+  "youtubeHideSponsoredHint": {
+    "message": "Inte annonserna som spelas inne i en video."
+  },
+  "youtubeHidePremium": {
+    "message": "Dölj erbjudanden för YouTube Premium"
+  },
+  "youtubeHideMixesHint": {
+    "message": "Låtar som startar en mix visas kvar och öppnas utan den."
+  },
+  "youtubeNever": {
+    "message": "Aldrig"
+  },
+  "youtubeHiddenChannelsHelp": {
+    "message": "Deras videor visas inte på Startsidan, i sökningen eller bredvid en video. Prenumerationer visar dem fortfarande."
+  },
+  "youtubeInvalidChannel": {
+    "message": "Skriv @namnet på en kanal eller klistra in dess adress."
+  },
+  "youtubeListChannelHeaders": {
+    "message": "Visa kanalen ovanför varje video"
+  },
+  "youtubeSearchSize": {
+    "message": "Miniatyrstorlek i sökningen"
+  },
+  "youtubeSizeMedium": {
+    "message": "Medelstor"
+  },
+  "youtubeSizeSmall": {
+    "message": "Liten"
+  },
+  "youtubeSizeXsmall": {
+    "message": "Extra liten"
+  },
+  "youtubeShortsNoScroll": {
+    "message": "Rulla inte vidare till nästa Short"
+  },
+  "youtubeVideoQuality": {
+    "message": "Videokvalitet"
+  },
+  "youtubeQualityHighest": {
+    "message": "Högsta"
+  },
+  "youtubeReloadHint": {
+    "message": "Tillämpas när sidan laddas om."
+  },
+  "youtubeControlsBackground": {
+    "message": "Bakgrund för spelarkontrollerna"
+  },
+  "youtubeBackgroundDark": {
+    "message": "Mörk"
+  },
+  "youtubeBackgroundBlur": {
+    "message": "Suddig"
+  },
+  "youtubeBackgroundTransparent": {
+    "message": "Genomskinlig"
+  },
+  "youtubeSeekControls": {
+    "message": "Håll kontrollerna synliga vid spolning"
+  },
+  "youtubeHideSeekIndicator": {
+    "message": "Dölj sekunderna som visas på förloppsindikatorn"
+  },
+  "youtubeHideEndCards": {
+    "message": "Dölj kort i slutet av en video"
+  },
+  "youtubeHideEndVideos": {
+    "message": "Dölj förslag när en video är slut"
+  },
+  "youtubeAlwaysTheater": {
+    "message": "Öppna videor i YouTubes bioläge"
+  },
+  "youtubeRelatedBelow": {
+    "message": "Bara när de är under videon"
+  },
+  "youtubeSmallRelated": {
+    "message": "Använd mindre miniatyrer i relaterade videor"
+  },
+  "youtubeExpandDescription": {
+    "message": "Öppna beskrivningen av varje video"
+  },
+  "youtubeHideShare": {
+    "message": "Dölj «Dela», «Thanks» och «Klipp»"
+  },
+  "youtubeHideComments": {
+    "message": "Dölj kommentarer"
+  },
+  "youtubeHideChat": {
+    "message": "Dölj livechatt"
+  },
+  "youtubeSnapshotFormat": {
+    "message": "Bildformat"
+  },
+  "youtubeGuideYouFirst": {
+    "message": "Visa «Du» före Prenumerationer"
+  },
+  "youtubeGuideYouLinks": {
+    "message": "Visa alla länkar i «Du»"
+  },
+  "youtubeHideGuideSubscriptions": {
+    "message": "Dölj kanalerna i sidofältet"
+  },
+  "youtubeHideLatest": {
+    "message": "Dölj fältet Senaste i Prenumerationer"
+  },
+  "youtubeHideCreate": {
+    "message": "Dölj knappen Skapa"
+  },
+  "youtubeThemeDevice": {
+    "message": "Samma som enheten"
+  },
+  "youtubeThemeLight": {
+    "message": "Ljust"
+  },
+  "youtubeThemeDark": {
+    "message": "Mörkt"
+  },
+  "youtubeNativeThemeHint": {
+    "message": "Ändrar YouTubes egen inställning, vilket laddar om sidan."
+  },
+  "youtubePlainTitles": {
+    "message": "Använd det vanliga typsnittet i titlar"
+  },
+  "youtubeHideExplore": {
+    "message": "Dölj knappen «Utforska»"
+  },
+  "youtubeShowChannel": {
+    "message": "Visa kanal"
+  },
+  "youtubeMiniplayer": {
+    "message": "Minispelare"
   }
 }

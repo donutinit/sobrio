@@ -26,34 +26,48 @@
     },
     speed: { enabled: true, speed: 1, step: 0.1, shortcuts: true, rules: [] },
     media: { pauseAutoplay: false },
+    // Off is false, 0, 'auto' or an empty list: an excluded site gets these (excludedSettings).
     youtube: {
-      cleanFeeds: false, hideAsk: false, hideLive: false, hideStreamed: false, hideMixes: false,
-      hidePlaylists: false, hideMovies: false, hideUpcoming: false, hideMembers: false,
+      hideSponsored: false, hideMerch: false, hidePremium: false, hideInterruptions: false,
+      cleanFeeds: false, cleanSearch: false, hideMixes: false, hidePlaylists: false, hideMovies: false,
+      hideUpcoming: false, hideLive: false, hideStreamed: false, hideMembers: false,
       hideCollaborations: false, hideLowViews: false, hideDubbed: false, watchedPercent: 0,
-      hideDismissed: false, hideChannels: false, hiddenChannels: [], limitFeeds: false, listHome: false,
-      listSubscriptions: false, gridColumns: 0, smallSearch: false, hidePlaceholders: false,
-      hideShorts: false, watchShorts: false, fullTitles: false, subscriptionsLogo: false,
-      hideHome: false, tidyGuide: false, prioritizeSubscriptions: false, hideCategories: false,
-      hideBadges: false, hideViewsIcon: false, separateViews: false, hideVoice: false,
-      hideNotifications: false, nativeTheme: "auto", quietHover: false, hideChannelBanner: false,
-      channelVideos: false, wideChannel: false, pauseChannelTrailer: false, hideMerch: false,
-      hideRelated: false, hideEndScreen: false, cleanSearch: false, hidePrompts: false,
-      hideAiSummary: false, hideAiChapters: false, hideGifs: false, hideInfo: false, trimMetadata: false,
-      restoreWatch: false, collapseSidebar: false, fullscreenChat: false, snapshot: false,
-      transcript: false, pausePreviews: false, stopNext: false, stableVolumeOff: false,
-      ambientOff: false, originalAudio: false, hideNext: false, hideWatermark: false, theater: false,
-      wideTheater: false, theaterHeader: false, compactTheater: false, plainProgress: false,
-      classicControls: false, fullscreenControls: false, fullscreenMore: false, restoreMini: false,
-      cornerFullscreen: false, compactPlay: false, controlsBackdrop: false, fullscreenTitle: false,
-      fullscreenLikes: false, fullscreenActions: false, hideJumpAhead: false, noNumberSeek: false,
-      hideInterruptions: false, continuePlayback: false, shortsActions: false, shortsRelated: false,
-      shortsMusic: false, shortsNoLoop: false, shortsColumns: 0, shortsHover: false, shortsRemix: false,
-      mobileGrid: false, hideOpenApp: false, backgroundPlayback: false, embedShare: false,
-      embedPause: false,
+      hideDismissed: false, hideChannels: false, hiddenChannels: [],
+      limitFeeds: false, listHome: false, listSubscriptions: false, listChannelHeaders: false,
+      gridColumns: 0, searchSize: 'auto', fullTitles: false, separateViews: false, hideViewsIcon: false,
+      hideBadges: false, pausePreviews: false, hidePlaceholders: false,
+      hideShorts: false, watchShorts: false, shortsColumns: 0, shortsHover: false, shortsActions: false,
+      shortsRelated: false, shortsMusic: false, shortsRemix: false, shortsNoLoop: false, shortsNoScroll: false,
+      videoQuality: 'auto', stopNext: false, continuePlayback: false, originalAudio: false,
+      stableVolumeOff: false, hideAiChapters: false, noNumberSeek: false,
+      classicControls: false, controlsBackground: 'auto', compactPlay: false, ambientOff: false,
+      hideNext: false, hideJumpAhead: false, restoreMini: false, cornerFullscreen: false,
+      seekControls: false, hideSeekIndicator: false, hideWatermark: false, hideEndCards: false,
+      hideEndVideos: false, fullscreenControls: false, fullscreenLikes: false, fullscreenActions: false,
+      fullscreenTitle: false, fullscreenMore: false,
+      alwaysTheater: false, theater: false, wideTheater: false, theaterHeader: false, compactTheater: false,
+      restoreWatch: false, hideRelated: false, relatedBelow: false, smallRelated: false,
+      collapseSidebar: false, expandDescription: false, trimMetadata: false, hideInfo: false,
+      hideAiSummary: false, hideAsk: false, hideShare: false, hideComments: false, hideGifs: false,
+      hideChat: false, fullscreenChat: false, hidePrompts: false, snapshot: false, snapshotFormat: 0,
+      transcript: false,
+      hideHome: false, subscriptionsLogo: false, prioritizeSubscriptions: false, guideYouFirst: false,
+      guideYouLinks: false, tidyGuide: false, hideGuideSubscriptions: false, hideCategories: false,
+      hideLatest: false, hideVoice: false, hideCreate: false, hideNotifications: false,
+      nativeTheme: 'auto', plainTitles: false, quietHover: false, plainProgress: false,
+      channelVideos: false, wideChannel: false, hideChannelBanner: false, pauseChannelTrailer: false,
+      embedShare: false, embedPause: false, mobileGrid: false, hideOpenApp: false, hideExplore: false,
+      backgroundPlayback: false,
     },
     exceptions: { local: true },
     shortcuts: [],
   };
+
+  // What every frame reads as it starts, and follows. The background keeps them together as one JSON
+  // text too (storage.local.page): Firefox brings each key on a trip of its own, one after another,
+  // so the text gets there 6 ms before the twelve.
+  const PAGE_KEYS = ['excluded', 'darkOff', 'cssOff', 'animOff', 'settings', 'theme', 'darkPause', 'switcherKey',
+    'magnetEnabled', 'blockRules', 'blockPasses', 'youtubeCommentsUntil'];
 
   const ACTIONS = {
     switcher: null, toggleDark: null, toggleCss: null, toggleDarkEverywhere: null, copyCleanUrl: null,
@@ -63,6 +77,11 @@
 
   const HEX = /^#[0-9a-f]{6}$/i;
   const bool = (v) => typeof v === 'boolean';
+  const switches = (level) => {
+    const valid = {};
+    for (const key in level) valid[key] = bool;
+    return valid;
+  };
   const range = (low, high) => (v) => typeof v === 'number' && Number.isFinite(v) && v >= low && v <= high;
   const oneOf = (...options) => (v) => options.includes(v);
   const color = (v) => typeof v === 'string' && HEX.test(v);
@@ -82,7 +101,7 @@
   const isCommandWord = (v) => typeof v === 'string' && /^[\p{L}\p{N}]{1,16}$/u.test(v.trim());
 
   const VALID = {
-    css: { ...Object.fromEntries(Object.keys(DEFAULTS.css).map((key) => [key, bool])), custom: (v) => typeof v === 'string' },
+    css: { ...switches(DEFAULTS.css), custom: (v) => typeof v === 'string' },
     dark: {
       enabled: bool, detect: bool, brightness: range(50, 150), contrast: range(50, 150),
       sepia: range(0, 100), grayscale: range(0, 100), background: color, text: color,
@@ -90,7 +109,7 @@
     },
     switcher: {
       bookmarks: bool, autoSearch: bool, commands: bool, hints: bool,
-      engines: Object.fromEntries(Object.keys(DEFAULTS.switcher.engines).map((key) => [key, bool])),
+      engines: switches(DEFAULTS.switcher.engines),
       precision: oneOf('strict', 'normal', 'loose'),
       defaultEngine: (v) => typeof v === 'string',
       customEngines: Array.isArray,
@@ -108,12 +127,17 @@
     speed: { enabled: bool, speed: range(0.25, 4), step: oneOf(0.05, 0.1, 0.25), shortcuts: bool, rules: Array.isArray },
     media: { pauseAutoplay: bool },
     youtube: {
-      ...Object.fromEntries(Object.keys(DEFAULTS.youtube).map((key) => [key, bool])),
-      gridColumns: (value) => Number.isInteger(value) && value >= 0 && value !== 1 && value <= 8,
+      ...switches(DEFAULTS.youtube),
+      // From 101 to 103: that many more per row than YouTube puts by itself.
+      gridColumns: (value) => Number.isInteger(value) && value !== 1 && ((value >= 0 && value <= 8) || (value > 100 && value <= 103)),
       shortsColumns: (value) => Number.isInteger(value) && value >= 0 && value !== 1 && value <= 12,
-      watchedPercent: oneOf(0, 25, 50, 75, 90, 100),
+      watchedPercent: oneOf(0, 1, 25, 50, 75, 80, 85, 90, 95, 100),
       hiddenChannels: Array.isArray,
-      nativeTheme: oneOf('auto', 'dark', 'light'),
+      searchSize: oneOf('auto', 'medium', 'small', 'xsmall'),
+      videoQuality: oneOf('auto', 'highest', '2160', '1440', '1080', '720', '480', '360', '240', '144'),
+      controlsBackground: oneOf('auto', 'dark', 'blur', 'transparent'),
+      snapshotFormat: oneOf(0, 75, 85, 95), // PNG, or the quality of a JPEG
+      nativeTheme: oneOf('auto', 'device', 'dark', 'light'),
     },
     exceptions: { local: bool },
     shortcuts: Array.isArray,
@@ -167,7 +191,8 @@
   function mergeLevel(defaults, valid, stored) {
     const from = isObject(stored) ? stored : {};
     const out = {};
-    for (const [key, fallback] of Object.entries(defaults)) {
+    for (const key in defaults) {
+      const fallback = defaults[key];
       if (isObject(fallback)) out[key] = mergeLevel(fallback, valid[key], from[key]);
       // Defaults are booleans, numbers, strings or lists of them: a list is copied, the rest is kept.
       else out[key] = valid[key](from[key]) ? from[key] : Array.isArray(fallback) ? [...fallback] : fallback;
@@ -175,13 +200,66 @@
     return out;
   }
 
-  function mergeSettings(stored) {
-    const settings = mergeLevel(DEFAULTS, VALID, stored);
+  // The YouTube options an older version saved with another name or in one piece. What is already
+  // in today's form comes out the same.
+  function migrateYouTube(stored) {
+    if (!isObject(stored)) return stored;
+    const next = { ...stored };
+    const missing = (key) => !Object.hasOwn(stored, key);
+    if (stored.smallSearch === true && missing('searchSize')) next.searchSize = 'small';
+    if (stored.controlsBackdrop === true && missing('controlsBackground')) next.controlsBackground = 'dark';
+    if (stored.hideEndScreen === true && missing('hideEndCards')) next.hideEndCards = next.hideEndVideos = true;
+    // It hid the comments and the chat too.
+    if (stored.hidePrompts === true && missing('hideComments')) next.hideComments = true;
+    if (missing('hideChat') && (stored.hidePrompts === true || stored.fullscreenChat === true)) {
+      next.hideChat = true;
+      next.fullscreenChat = stored.hidePrompts !== true;
+    }
+    // Every description used to open by itself, with no option.
+    if (missing('expandDescription')) next.expandDescription = true;
+    return next;
+  }
+
+  // The YouTube options that only count while another one is on: the settings show them under it,
+  // and YouTube's pages get them off without it.
+  const YOUTUBE_UNDER = {
+    listChannelHeaders: ['listHome', 'listSubscriptions'],
+    hideSeekIndicator: ['seekControls'],
+    theaterHeader: ['theater', 'alwaysTheater', 'wideTheater', 'compactTheater'],
+    relatedBelow: ['hideRelated'],
+    fullscreenChat: ['hideChat'],
+    snapshotFormat: ['snapshot'],
+    guideYouFirst: ['prioritizeSubscriptions'],
+    guideYouLinks: ['prioritizeSubscriptions'],
+    hideGuideSubscriptions: ['tidyGuide'],
+  };
+  const youtubeCounts = (youtube, key) => !YOUTUBE_UNDER[key] || YOUTUBE_UNDER[key].some((other) => youtube[other]);
+  function youtubeInEffect(youtube) {
+    return Object.fromEntries(Object.entries(youtube)
+      .map(([key, value]) => [key, youtubeCounts(youtube, key) ? value : DEFAULTS.youtube[key]]));
+  }
+
+  // The path of a YouTube channel, from its address, that same path or its @name. '' for the rest.
+  function channelPath(text) {
+    const address = text.trim().replace(/^@/, '/@').replace(/^(?=(?:www\.|m\.)?youtube\.com\/)/i, 'https://');
+    const url = URL.parse(address, 'https://www.youtube.com');
+    if (!url || !/(^|\.)youtube\.com$/i.test(url.hostname) || !['http:', 'https:'].includes(url.protocol)) return '';
+    const path = /^\/(?:@[^/]+|(?:channel|user|c)\/[^/]+)/.exec(url.pathname)?.[0] ?? '';
+    return path.startsWith('/@') ? path.toLowerCase() : path;
+  }
+
+  // youtube: false leaves YouTube's own settings at their defaults, unread. They are half of what
+  // there is, and every frame of every other site merges the settings as it starts.
+  const { youtube: YOUTUBE_DEFAULTS, ...ELSEWHERE } = DEFAULTS;
+  function mergeSettings(stored, { youtube = true } = {}) {
+    const from = youtube && isObject(stored) ? { ...stored, youtube: migrateYouTube(stored.youtube) } : stored;
+    const settings = mergeLevel(youtube ? DEFAULTS : ELSEWHERE, VALID, from);
+    if (!youtube) settings.youtube = YOUTUBE_DEFAULTS;
     settings.css.custom = settings.css.custom.slice(0, 50000);
     settings.switcher.customEngines = mergeEngines(settings.switcher.customEngines);
     const engineIds = [...Object.keys(DEFAULTS.switcher.engines), ...settings.switcher.customEngines.map((e) => e.id)];
     if (!engineIds.includes(settings.switcher.defaultEngine)) settings.switcher.defaultEngine = 'google';
-    settings.youtube.hiddenChannels = [...new Set(settings.youtube.hiddenChannels.slice(0, 2000)
+    if (youtube) settings.youtube.hiddenChannels = [...new Set(settings.youtube.hiddenChannels.slice(0, 2000)
       .filter((path) => typeof path === 'string' && path.length <= 250 && /^\/(?:@[^/?#\s]+|(?:channel|c|user)\/[^/?#\s]+)$/u.test(path))
       .map((path) => path.startsWith('/@') ? path.toLowerCase() : path))].slice(0, 500);
     settings.newtab.name = settings.newtab.name.slice(0, 40);
@@ -396,9 +474,12 @@
   // localhost (and *.localhost), the loopback, private, link-local and shared (100.64/10, as
   // Tailscale uses) IPv4 ranges, IPv6 loopback, unique local and link-local, and .local names.
   function isLocalHost(host) {
-    const name = String(host ?? '').toLowerCase().replace(/^\[|\]$/g, '').replace(/\.$/, '');
-    if (!name) return false;
+    let name = String(host ?? '').toLowerCase();
+    if (name.startsWith('[')) name = name.slice(1, -1);
+    if (name.endsWith('.')) name = name.slice(0, -1);
     if (name === 'localhost' || name.endsWith('.localhost') || name.endsWith('.local')) return true;
+    // Every frame asks this four times as it starts: a name that ends in a letter is no address.
+    if (!/[\d:]/.test(name.slice(-1)) && !name.includes(':')) return false;
     const v4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(name);
     if (v4) {
       const [a, b, c, d] = v4.slice(1).map(Number);
@@ -666,9 +747,10 @@
   }
 
   const api = {
-    DEFAULTS, DEFAULT_ANIM_OFF, DEFAULT_EXCLUDED, excludedList, ACTIONS, PAUSE_MINUTES, PAUSE_MAX, pauseLeft, isCommandWord, mergeSettings, makeBackup, readBackup, backupDetails, hostMatches, normalizePattern, matchingPatterns, siteState, excludedSettings, excludedMatches, isLocalHost,
+    DEFAULTS, DEFAULT_ANIM_OFF, DEFAULT_EXCLUDED, excludedList, PAGE_KEYS, ACTIONS, PAUSE_MINUTES, PAUSE_MAX, pauseLeft, isCommandWord, mergeSettings, makeBackup, readBackup, backupDetails, hostMatches, normalizePattern, matchingPatterns, siteState, excludedSettings, excludedMatches, isLocalHost,
     parseThemeHook, storeThemeHook, roundCorners, squircleCorner, squircleBorder, squircleClip, darkTheme, desiredSpeed, stepSpeed, classifyRateChange, speedKey,
     normalizeKeys, commandKeys, isValidShortcutKeys, cleanUrl, toggledPatterns, snapSpeed,
+    YOUTUBE_UNDER, youtubeCounts, youtubeInEffect, channelPath,
   };
   globalThis.sobrio = globalThis.sobrio || {};
   globalThis.sobrio.settings = api;
