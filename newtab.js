@@ -107,9 +107,10 @@
 
   sobrio.newtab.stored.then(apply);
   // The text newtab-start.js reads (page) changes a moment after a setting does: a page that began in
-  // between hears of the change from it.
+  // between hears of the change from it. darkPause is heard of on its own too: the switcher's row turns
+  // into the one that ends the pause without waiting for the background to wake and write that text.
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === 'local' && (changes.settings || changes.theme || changes.page)) {
+    if (area === 'local' && (changes.settings || changes.theme || changes.darkPause || changes.page)) {
       chrome.storage.local.get(['settings', 'theme', 'darkPause']).then(apply);
     }
   });

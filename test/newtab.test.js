@@ -151,3 +151,46 @@ test('the first time, before the background has kept its text, the keys are read
   assert.deepEqual(calls, []);
   assert.deepEqual({ ...(await sobrio.newtab.stored) }, { settings: { newtab: { focusPage: false } }, theme: null });
 });
+
+test('the open page hears of settings, theme and pause by themselves, without the text of the background', async () => {
+  const node = () => new Proxy({ dataset: {}, style: { setProperty() {}, removeProperty() {} } }, {
+    get: (target, key) => (key in target ? target[key] : ['querySelector', 'attachShadow'].includes(key) ? node : () => {}),
+  });
+  const stored = { settings: {} };
+  const used = [];
+  let changed;
+  const context = vm.createContext({
+    setTimeout: () => 0,
+    clearTimeout() {},
+    document: { querySelector: node, documentElement: node(), createElement: node, addEventListener() {} },
+    chrome: {
+      i18n: { getMessage: (key) => key },
+      runtime: { onMessage: { addListener() {} } },
+      storage: {
+        local: { get: async (keys) => Object.fromEntries(keys.filter((key) => key in stored).map((key) => [key, stored[key]])) },
+        onChanged: { addListener: (listener) => { changed = listener; } },
+      },
+    },
+    sobrio: {
+      settings: { mergeSettings },
+      clock: require('../clock.js'),
+      newtab: { stored: Promise.resolve({ ...stored }), listeners: [] },
+      mountSwitcher: () => ({ onKey() {}, use: (answer) => used.push({ ...answer }) }),
+    },
+  });
+  vm.runInContext(read('newtab.js'), context);
+  await settled();
+  for (const [key, value] of Object.entries({ darkPause: 5, theme: { text: '#fff' }, settings: { newtab: { greeting: true } } })) {
+    stored[key] = value;
+    changed({ [key]: { newValue: value } }, 'local');
+    await settled();
+    assert.deepEqual(used.pop()?.[key], value, key);
+  }
+  delete stored.darkPause;
+  changed({ darkPause: { oldValue: 5 } }, 'local');
+  await settled();
+  assert.equal(used.pop()?.darkPause, undefined);
+  changed({ memory: {} }, 'local');
+  await settled();
+  assert.deepEqual(used, []);
+});
