@@ -721,13 +721,19 @@ Las cifras de esta sección corresponden a las pruebas en que se observó cada p
 
 ## Publicar
 
-Solo cuando se solicite publicar una versión, sube la versión en `manifest.json`, haz commit en `main` y empuja el tag `v<versión>`. El workflow
-`release` revisa que el tag coincida, corre los tests, arma el paquete y crea el release de GitHub
+Cada push a `main` lleva versión nueva: nada se queda en `main` sin publicar. Si los cambios ocupan
+varios commits, se empujan juntos con una sola versión. Sube el último número salvo que se pida otro:
+
+1. Sube la versión en `manifest.json` y haz el último commit, `release <versión>`. Empuja `main`.
+2. Corre `gh workflow run release.yml --ref main` y espera a que pase: valida contra AMO sin mandar nada.
+3. Empuja el tag `v<versión>`. La versión está publicada cuando ese workflow termina bien, no antes.
+
+El workflow `release` revisa que el tag coincida, corre los tests, arma el paquete y crea el release de GitHub
 con el zip y el xpi. Si la variable del repo `AMO_PUBLISH` vale `true`, además manda el xpi a
 addons.mozilla.org con los secretos `AMO_JWT_ISSUER` y `AMO_JWT_SECRET`, con las notas del release
 y las notas para revisores de `docs/amo.md`. Correrlo a mano (Actions › Release › Run workflow)
 solo valida el paquete y las llaves contra AMO, sin mandar nada. Cada versión que llega a AMO
-entra a revisión: no mandar varias seguidas. Se registró `AMO_PUBLISH=true` el 2026-11-24; revisa su valor antes de publicar.
+entra a revisión. Se registró `AMO_PUBLISH=true` el 2026-11-24; revisa su valor antes de publicar.
 
 - AMO bloquea algunas IPs de los runners de GitHub ("The IP address has been blocked", HTTP 403):
   "Re-run failed jobs" lo intenta desde otra máquina; el release de GitHub ya creado se queda.

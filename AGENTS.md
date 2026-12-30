@@ -16,5 +16,5 @@ Extensión MV3 para Firefox, LibreWolf y Chrome. El switcher busca solo marcador
 - Corre `node --test`. Si cambias lo que corre en páginas, mide CPU y latencia contra la versión anterior en Firefox y Chromium. Usa `loadlag.py` para cambios a Dark Reader y `keylag.py` para la apertura del switcher.
 - Consulta la [guía de desarrollo](docs/desarrollo.md) para pruebas de navegador, regresiones y publicación.
 - `_locales/en` es la fuente. Conserva claves, placeholders y `$TOKENS$` en todos los idiomas; si cambia el README en inglés, actualiza los traducidos según la guía.
-- Solo sube versión y empuja un tag cuando se solicite publicar. El tag puede enviar el XPI a revisión de AMO.
+- Cada push a `main` lleva versión nueva: sube `manifest.json`, valida contra AMO y empuja el tag, que envía el XPI a AMO. Sigue «Publicar» en la guía de desarrollo.
 - Commits cortos en inglés, en minúsculas y sin trailers.
