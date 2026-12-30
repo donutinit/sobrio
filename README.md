@@ -122,7 +122,7 @@ Record a key combination in the settings and pick what it does: open the switche
 
 A backup at the bottom of every tab saves everything (settings, exceptions, shortcuts and the switcher's memory) to a file, and restores it in another browser. The welcome guide, which opens once on install, is there too.
 
-Local addresses (`localhost`, `127.0.0.1`, `192.168.x`, `.local` names and the rest of your machine or network, on any port) are excluded by default, so your own work shows as it is; a switch at the top of the Exceptions tab changes that.
+Local addresses (`localhost`, `127.0.0.1`, `192.168.x`, `.local` names and the rest of your machine or network, on any port) are excluded by default, so your own work shows as it is. So are the files you open from your disk, and a PDF or an image opened on its own from any site. A switch at the top of the Exceptions tab changes that.
 
 Exceptions take sites as `example.com` (that site only) or `*.example.com` (the site and its subdomains). The first list, the one `pe` fills, excludes a site from everything sobrio does to a page: no dark mode, no stylesheet, no YouTube controls, no media speed, no shortcuts, no magnet links. Only the switcher, when you open it, and your blocked sites still work there. It starts with `*.songsterr.com` and `*.vondiego.com`; take them out if you want. Two more lists leave out only the stylesheet or only dark mode. The last one keeps a site's own animations and transitions while the rest of the stylesheet applies; it starts with `chatgpt.com`, whose view drifts while it writes if its animations are cut.
 

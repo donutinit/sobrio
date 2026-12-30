@@ -714,10 +714,10 @@
     "message": "Przycisk na pasku narzędzi"
   },
   "exceptionsLocal": {
-    "message": "Zostaw adresy lokalne w spokoju"
+    "message": "Zostaw adresy lokalne i pliki w spokoju"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, nazwy .local i pozostałe adresy twojego komputera lub sieci liczą się jako wykluczone, na dowolnym porcie: sobrio tam nic nie robi."
+    "message": "localhost, 127.0.0.1, 192.168.x, nazwy .local i pozostałe adresy twojego komputera lub sieci liczą się jako wykluczone, na dowolnym porcie. Tak samo pliki otwarte z dysku oraz PDF lub obraz otwarty samodzielnie z dowolnej strony: sobrio tam nic nie robi."
   },
   "localLeftAlone": {
     "message": "Adresy lokalne zostają w spokoju: zmień to w ustawieniach"

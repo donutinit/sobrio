@@ -735,10 +735,10 @@
     "message": "Araç çubuğundaki düğme"
   },
   "exceptionsLocal": {
-    "message": "Yerel adresleri olduğu gibi bırak"
+    "message": "Yerel adresleri ve dosyaları olduğu gibi bırak"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, .local adları ve makinenizin ya da ağınızın diğer adresleri her bağlantı noktasında hariç tutulmuş sayılır: bu adreslerde sobrio hiçbir şey yapmaz."
+    "message": "localhost, 127.0.0.1, 192.168.x, .local adları ve makinenizin ya da ağınızın diğer adresleri her bağlantı noktasında hariç tutulmuş sayılır. Diskinizden açtığınız dosyalar ve herhangi bir siteden tek başına açılan bir PDF ya da resim de öyle: bu adreslerde ve dosyalarda sobrio hiçbir şey yapmaz."
   },
   "localLeftAlone": {
     "message": "Yerel adresler olduğu gibi bırakılır: ayarlardan değiştirin"

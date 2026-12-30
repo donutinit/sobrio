@@ -120,7 +120,7 @@ Nagraj kombinację klawiszy w ustawieniach i wybierz, co robi: otwiera switcher,
 
 Kopia zapasowa na dole każdej karty zapisuje wszystko (ustawienia, wyjątki, skróty i pamięć switchera) do pliku i przywraca je w innej przeglądarce. Jest tu też przewodnik powitalny, który otwiera się raz po instalacji.
 
-Adresy lokalne (`localhost`, `127.0.0.1`, `192.168.x`, nazwy `.local` i reszta twojego komputera lub sieci, na dowolnym porcie) są domyślnie wykluczone, więc twoja własna praca wygląda tak, jak ma wyglądać; przełącznik na górze karty Wyjątki to zmienia.
+Adresy lokalne (`localhost`, `127.0.0.1`, `192.168.x`, nazwy `.local` i reszta twojego komputera lub sieci, na dowolnym porcie) są domyślnie wykluczone, więc twoja własna praca wygląda tak, jak ma wyglądać. Tak samo są wykluczone pliki otwarte z dysku oraz PDF lub obraz otwarty samodzielnie z dowolnej strony. Przełącznik na górze karty Wyjątki to zmienia.
 
 Wyjątki przyjmują witryny jako `example.com` (tylko ta witryna) albo `*.example.com` (witryna i jej subdomeny). Pierwsza lista, ta, którą wypełnia `pe`, wyklucza witrynę ze wszystkiego, co sobrio robi ze stroną: bez trybu ciemnego, bez arkusza stylów, bez elementów sterujących YouTube, bez szybkości mediów, bez skrótów, bez linków magnet. Nadal działają tam tylko switcher, gdy go otworzysz, i zablokowane przez ciebie strony. Zaczyna się od `*.songsterr.com` i `*.vondiego.com`; usuń je, jeśli chcesz. Dwie kolejne listy pomijają tylko arkusz stylów albo tylko tryb ciemny. Ostatnia zachowuje własne animacje i przejścia witryny, podczas gdy reszta arkusza stylów działa; zaczyna się od `chatgpt.com`, którego widok dryfuje podczas pisania, jeśli animacje zostaną wycięte.
 

@@ -122,7 +122,7 @@ Switcher'da `settings` yazarak ya da `about:addons` / `chrome://extensions` içi
 
 Her sekmenin altındaki yedekleme, her şeyi (ayarlar, istisnalar, kısayollar ve switcher'ın hafızası) bir dosyaya kaydeder ve başka bir tarayıcıda geri yükler. Eklenti yüklendiğinde bir kez açılan karşılama rehberi de buradadır.
 
-Yerel adresler (`localhost`, `127.0.0.1`, `192.168.x`, `.local` adları ve makinenizin ya da ağınızın geri kalanı, her bağlantı noktasında) varsayılan olarak hariç tutulur; böylece kendi işleriniz olduğu gibi görünür. İstisnalar sekmesinin en üstündeki anahtar bunu değiştirir.
+Yerel adresler (`localhost`, `127.0.0.1`, `192.168.x`, `.local` adları ve makinenizin ya da ağınızın geri kalanı, her bağlantı noktasında) varsayılan olarak hariç tutulur; böylece kendi işleriniz olduğu gibi görünür. Diskinizden açtığınız dosyalar ve herhangi bir siteden tek başına açılan bir PDF ya da resim de öyle. İstisnalar sekmesinin en üstündeki anahtar bunu değiştirir.
 
 İstisnalar siteleri `example.com` (yalnızca o site) ya da `*.example.com` (site ve alt alan adları) olarak alır. İlk liste, `pe`nin doldurduğu liste, bir siteyi sobrio'nun sayfaya yaptığı her şeyin dışında tutar: karanlık mod yok, stil sayfası yok, YouTube denetimleri yok, medya hızı yok, kısayollar yok, magnet bağlantıları yok. Yalnızca siz açtığınızda switcher ve engellenen siteleriniz orada çalışmaya devam eder. Liste `*.songsterr.com` ve `*.vondiego.com` ile başlar; isterseniz bunları çıkarın. İki liste daha yalnızca stil sayfasını ya da yalnızca karanlık modu dışarıda bırakır. Sonuncusu, geri kalan stil sayfası uygulanırken bir sitenin kendi animasyon ve geçişlerini korur; `chatgpt.com` ile başlar, çünkü animasyonları kesilirse yazarken görünümü kayar.
 

@@ -735,10 +735,10 @@
     "message": "Verktygsfältsknappen"
   },
   "exceptionsLocal": {
-    "message": "Lämna lokala adresser ifred"
+    "message": "Lämna lokala adresser och filer ifred"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, .local-namn och de andra adresserna på din dator eller ditt nätverk räknas som undantagna, på vilken port som helst: sobrio gör ingenting där."
+    "message": "localhost, 127.0.0.1, 192.168.x, .local-namn och de andra adresserna på din dator eller ditt nätverk räknas som undantagna, på vilken port som helst. Det gäller även filerna du öppnar från din disk, och en PDF eller bild som öppnas ensam från en sajt: sobrio gör ingenting där."
   },
   "localLeftAlone": {
     "message": "Lokala adresser lämnas ifred: ändra det i inställningarna"

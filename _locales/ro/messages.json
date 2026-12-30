@@ -735,10 +735,10 @@
     "message": "Butonul din bara de instrumente"
   },
   "exceptionsLocal": {
-    "message": "Lasă adresele locale neatinse"
+    "message": "Lasă adresele locale și fișierele neatinse"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, numele .local și celelalte adrese ale mașinii sau rețelei tale sunt considerate excluse, pe orice port: sobrio nu face nimic acolo."
+    "message": "localhost, 127.0.0.1, 192.168.x, numele .local și celelalte adrese ale mașinii sau rețelei tale sunt considerate excluse, pe orice port. La fel sunt și fișierele pe care le deschizi de pe disc, precum și un PDF sau o imagine deschisă singură de pe orice site: sobrio nu face nimic acolo."
   },
   "localLeftAlone": {
     "message": "Adresele locale sunt lăsate neatinse: schimbă în setări"

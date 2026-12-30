@@ -14,6 +14,8 @@ const {
   excludedMatches,
   excludedList,
   DEFAULT_EXCLUDED,
+  FILE,
+  isFile,
   isLocalHost,
   matchingPatterns,
   parseThemeHook,
@@ -661,6 +663,30 @@ test('isLocalHost: this machine and the local network', () => {
     '100.128.0.1', '8.8.8.8', '[2001:db8::1]', 'local', '1270.0.0.1', '999.168.1.1']) {
     assert.equal(isLocalHost(host), false, host);
   }
+});
+
+test('isFile: what comes from the disk, and the PDFs and images of any site', () => {
+  const at = (href, contentType = 'text/html') => isFile({ location: new URL(href), contentType });
+  for (const args of [['file:///home/a/notes.html'], ['file:///home/a/notes.txt', 'text/plain'], ['file:///home/a/song.mp3', 'audio/mpeg'],
+    ['https://a.com/b.pdf', 'application/pdf'], ['https://a.com/get?id=3', 'application/pdf'], ['https://a.com/b.png', 'image/png'], ['https://a.com/b.svg', 'image/svg+xml']]) {
+    assert.equal(at(...args), true, args.join());
+  }
+  // By what it is, not by its name: a page may end in .html or .pdf.
+  for (const args of [['https://a.com/b.html'], ['https://a.com/viewer/b.pdf'], ['https://a.com/b.xhtml', 'application/xhtml+xml'], ['https://a.com/b.txt', 'text/plain'],
+    ['https://a.com/b.json', 'application/json'], ['https://a.com/b.mp4', 'video/mp4'], ['about:blank']]) {
+    assert.equal(at(...args), false, args.join());
+  }
+});
+
+test('files go with the local addresses, and so does what they frame', () => {
+  const gone = { dark: false, css: false, animations: true, local: true, excluded: true };
+  assert.deepEqual(siteState(undefined, '', '', true), gone);
+  assert.deepEqual(siteState(undefined, 'a.com', 'a.com', true), gone);
+  assert.deepEqual(siteState(undefined, 'a.com', FILE), gone);
+  // Turned off, the exceptions of its site still count.
+  const off = { settings: { exceptions: { local: false } }, darkOff: ['a.com'] };
+  assert.deepEqual(siteState(off, 'a.com', 'a.com', true), { dark: false, css: true, animations: true, local: false, excluded: false });
+  assert.deepEqual(siteState(off, '', FILE, true), { dark: true, css: true, animations: true, local: false, excluded: false });
 });
 
 test('local addresses are excluded by default', () => {

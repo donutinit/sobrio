@@ -122,7 +122,7 @@ Fiecare video și audio se redă la viteza pe care o setezi sau la regula propri
 
 Jos, pe fiecare filă, o copie de rezervă salvează totul (setările, excepțiile, comenzile rapide și memoria switcher-ului) într-un fișier și îl restaurează în alt browser. Ghidul de bun venit, care se deschide o singură dată la instalare, este și el acolo.
 
-Adresele locale (`localhost`, `127.0.0.1`, `192.168.x`, numele `.local` și restul mașinii sau rețelei tale, pe orice port) sunt excluse implicit, ca lucrurile tale să arate așa cum sunt; un comutator din capul filei Excepții schimbă asta.
+Adresele locale (`localhost`, `127.0.0.1`, `192.168.x`, numele `.local` și restul mașinii sau rețelei tale, pe orice port) sunt excluse implicit, ca lucrurile tale să arate așa cum sunt. La fel sunt excluse fișierele pe care le deschizi de pe disc, precum și un PDF sau o imagine deschisă singură de pe orice site. Un comutator din capul filei Excepții schimbă asta.
 
 Excepțiile se scriu ca `example.com` (doar acel site) sau `*.example.com` (site-ul și subdomeniile lui). Prima listă, cea pe care o completează `pe`, exclude un site din tot ce face sobrio pe pagină: fără mod întunecat, fără foaie de stiluri, fără comenzi YouTube, fără viteză pentru media, fără comenzi rapide, fără linkuri magnet. Acolo continuă să funcționeze doar switcher-ul, când îl deschizi, și site-urile blocate. Lista începe cu `*.songsterr.com` și `*.vondiego.com`; scoate-le dacă vrei. Alte două liste lasă afară doar foaia de stiluri sau doar modul întunecat. Ultima păstrează animațiile și tranzițiile proprii ale unui site, în timp ce restul foii de stiluri se aplică; începe cu `chatgpt.com`, a cărui vedere se mișcă atunci când scrie dacă animațiile îi sunt tăiate.
 

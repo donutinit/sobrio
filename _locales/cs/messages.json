@@ -735,10 +735,10 @@
     "message": "Tlačítko na panelu nástrojů"
   },
   "exceptionsLocal": {
-    "message": "Místní adresy nechat být"
+    "message": "Místní adresy a soubory nechat být"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, názvy .local a další adresy vašeho počítače nebo sítě se počítají mezi vyjmuté, a to na libovolném portu: sobrio tam nedělá nic."
+    "message": "localhost, 127.0.0.1, 192.168.x, názvy .local a další adresy vašeho počítače nebo sítě se počítají mezi vyjmuté, a to na libovolném portu. Mezi vyjmuté se počítají i soubory, které otevřete z disku, a PDF nebo obrázek otevřený samostatně z libovolné stránky: sobrio tam nedělá nic."
   },
   "localLeftAlone": {
     "message": "Místní adresy zůstávají nedotčené: změníte to v nastavení"

@@ -120,7 +120,7 @@ V nastavení nahrajte kombinaci kláves a vyberte, co dělá: otevřít switcher
 
 Záloha na konci každé karty uloží vše (nastavení, výjimky, zkratky a paměť switcheru) do souboru a obnoví ji v jiném prohlížeči. Je tu i uvítací průvodce, který se jednou otevře při instalaci.
 
-Místní adresy (`localhost`, `127.0.0.1`, `192.168.x`, názvy `.local` a zbytek vašeho počítače nebo sítě, na libovolném portu) jsou ve výchozím stavu vyjmuté, takže vaše vlastní práce se zobrazí tak, jak je; přepínač nahoře na kartě Výjimky to změní.
+Místní adresy (`localhost`, `127.0.0.1`, `192.168.x`, názvy `.local` a zbytek vašeho počítače nebo sítě, na libovolném portu) jsou ve výchozím stavu vyjmuté, takže vaše vlastní práce se zobrazí tak, jak je. Stejně tak jsou vyjmuté soubory, které otevřete z disku, a PDF nebo obrázek otevřený samostatně z libovolné stránky. Přepínač nahoře na kartě Výjimky to změní.
 
 Výjimky přijímají weby jako `example.com` (jen ten web) nebo `*.example.com` (web a jeho subdomény). První seznam, ten, který plní `pe`, vyjímá web ze všeho, co sobrio na stránce dělá: bez tmavého režimu, bez stylu, bez ovládání YouTube, bez rychlosti médií, bez zkratek a bez magnetových odkazů. Na takovém webu fungují jen switcher, pokud jej otevřete, a vaše blokované weby. Začíná s `*.songsterr.com` a `*.vondiego.com`; odeberte je, pokud chcete. Dva další seznamy vynechávají jen styl nebo jen tmavý režim. Poslední si ponechá vlastní animace a přechody webu, zatímco zbytek stylu platí; začíná s `chatgpt.com`, jehož zobrazení se při psaní posouvá, pokud se jeho animace seříznou.
 

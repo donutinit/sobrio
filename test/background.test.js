@@ -4,6 +4,7 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const vm = require('node:vm');
 const guard = require('../guard.js');
+const match = require('../match.js');
 const settings = require('../settings.js');
 const stats = require('../stats.js');
 
@@ -36,7 +37,7 @@ function background(stored, session = {}) {
     remove: async (keys) => removed.push(...[keys].flat()),
   };
   vm.runInNewContext(source, {
-    sobrio: { guard, match: {}, settings, stats },
+    sobrio: { guard, match, settings, stats },
     console,
     chrome: {
       commands: { getAll: async () => [], onCommand: { addListener() {} }, onChanged: { addListener() {} } },
@@ -59,9 +60,16 @@ function background(stored, session = {}) {
       },
     },
   });
-  const send = (message) => new Promise((answer) => messages[0](message, { id: 'sobrio', tab: { id: 1 } }, answer));
+  const send = (message, tab = { id: 1 }) => new Promise((answer) => messages[0](message, { id: 'sobrio', tab }, answer));
   return { local, reads, writes, removed, send, install: (reason) => installed.forEach((listener) => listener({ reason })) };
 }
+
+test('top-host: the site in the address bar, or that it is a file', async () => {
+  const { send } = background({});
+  const answers = [];
+  for (const url of ['https://a.com/b.html', 'file:///home/a/notes.html', 'about:blank', undefined]) answers.push(await send({ sobrio: 'top-host' }, { id: 1, url }));
+  assert.deepEqual(answers, ['a.com', settings.FILE, '', '']);
+});
 
 test('storePage: the settings every page starts from, as one text, written only when it differs', async () => {
   const stored = { settings: { css: { grayscale: true } }, darkOff: ['a.com'], stats: { 'https://a.com/': {} }, qbit: { key: 'secret' } };

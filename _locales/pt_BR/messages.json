@@ -735,10 +735,10 @@
     "message": "O botão da barra de ferramentas"
   },
   "exceptionsLocal": {
-    "message": "Deixar os endereços locais em paz"
+    "message": "Deixar os endereços locais e os arquivos em paz"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, os nomes .local e os outros endereços da sua máquina ou rede contam como excluídos, em qualquer porta: o sobrio não faz nada ali."
+    "message": "localhost, 127.0.0.1, 192.168.x, os nomes .local e os outros endereços da sua máquina ou rede contam como excluídos, em qualquer porta. Também valem os arquivos que você abre do seu disco, e um PDF ou uma imagem abertos sozinhos em qualquer site: o sobrio não faz nada ali."
   },
   "localLeftAlone": {
     "message": "Os endereços locais são deixados em paz: altere isso nas configurações"

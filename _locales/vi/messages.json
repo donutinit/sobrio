@@ -1167,10 +1167,10 @@
     "message": "Nút trên thanh công cụ"
   },
   "exceptionsLocal": {
-    "message": "Để yên các địa chỉ cục bộ"
+    "message": "Để yên các địa chỉ cục bộ và tệp"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, tên .local và các địa chỉ khác của máy hoặc mạng của bạn được tính là đã loại trừ, trên mọi cổng: sobrio không làm gì ở đó."
+    "message": "localhost, 127.0.0.1, 192.168.x, tên .local và các địa chỉ khác của máy hoặc mạng của bạn được tính là đã loại trừ, trên mọi cổng. Các tệp bạn mở từ đĩa của mình, và một PDF hay ảnh được mở riêng từ bất kỳ trang nào, cũng được loại trừ như vậy: sobrio không làm gì ở đó."
   },
   "localLeftAlone": {
     "message": "Các địa chỉ cục bộ được để yên: thay đổi trong cài đặt"

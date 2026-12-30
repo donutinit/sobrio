@@ -735,10 +735,10 @@
     "message": "Az eszköztár gombja"
   },
   "exceptionsLocal": {
-    "message": "Hagyd érintetlenül a helyi címeket"
+    "message": "Hagyd érintetlenül a helyi címeket és fájlokat"
   },
   "exceptionsLocalHint": {
-    "message": "A localhost, a 127.0.0.1, a 192.168.x, a .local nevek és a géped vagy a hálózatod többi címe kizártnak számít, bármelyik porton: a sobrio nem csinál ott semmit."
+    "message": "A localhost, a 127.0.0.1, a 192.168.x, a .local nevek és a géped vagy a hálózatod többi címe kizártnak számít, bármelyik porton. Ugyanígy a lemezedről megnyitott fájlok is, és a bármelyik oldalról önmagukban megnyitott PDF-ek és képek: a sobrio ott nem csinál semmit."
   },
   "localLeftAlone": {
     "message": "A helyi címek érintetlenek maradnak: a beállításokban módosíthatod"

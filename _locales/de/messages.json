@@ -714,10 +714,10 @@
     "message": "Der Button in der Symbolleiste"
   },
   "exceptionsLocal": {
-    "message": "Lokale Adressen unberührt lassen"
+    "message": "Lokale Adressen und Dateien unberührt lassen"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, .local-Namen und die anderen Adressen deines Rechners oder Netzwerks zählen als ausgeschlossen, auf jedem Port: sobrio tut dort nichts."
+    "message": "localhost, 127.0.0.1, 192.168.x, .local-Namen und die anderen Adressen deines Rechners oder Netzwerks zählen als ausgeschlossen, auf jedem Port. Dasselbe gilt für Dateien, die du von deiner Festplatte öffnest, und für eine PDF oder ein Bild, das allein von einer beliebigen Seite aus geöffnet wird: sobrio tut dort nichts."
   },
   "localLeftAlone": {
     "message": "Lokale Adressen bleiben unberührt: Das ändert man in den Einstellungen"

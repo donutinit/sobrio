@@ -735,10 +735,10 @@
     "message": "El botón de la barra"
   },
   "exceptionsLocal": {
-    "message": "Dejar en paz las direcciones locales"
+    "message": "Dejar en paz las direcciones locales y los archivos"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, los nombres .local y las demás direcciones de tu máquina o tu red cuentan como excluidas, en cualquier puerto: sobrio no hace nada ahí."
+    "message": "localhost, 127.0.0.1, 192.168.x, los nombres .local y las demás direcciones de tu máquina o tu red cuentan como excluidas, en cualquier puerto. También cuentan los archivos que abres desde tu disco, y un PDF o una imagen abierta sola desde cualquier sitio: sobrio no hace nada ahí."
   },
   "localLeftAlone": {
     "message": "Las direcciones locales se dejan en paz: cámbialo en los ajustes"

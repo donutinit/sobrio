@@ -3,12 +3,12 @@
 (() => {
   const root = document.documentElement;
   const hostname = location.hostname;
+  const { detector, buildCss, customCss, youtubeHost } = sobrio;
+  const { DEFAULTS, PAGE_KEYS, mergeSettings, siteState, excludedSettings, darkTheme, FILE, isFile, isLocalHost, pauseLeft } = sobrio.settings;
   // The site in the address bar: a frame follows its exceptions too (settings.siteState).
   // Undefined while unknown: a browser without ancestorOrigins, or a referrer policy that hides
   // the top as "null". Then the background tells, from the tab.
   let topHost = window === window.top ? hostname : ancestorHost();
-  const { detector, buildCss, customCss, youtubeHost } = sobrio;
-  const { DEFAULTS, PAGE_KEYS, mergeSettings, siteState, excludedSettings, darkTheme, isLocalHost, pauseLeft } = sobrio.settings;
   // What this frame follows in storage. It starts from the text the background keeps of it all.
   const KEYS = PAGE_KEYS.filter((key) => key !== 'youtubeCommentsUntil' || youtubeHost(hostname));
   // What the detector's last look at this host found (detector.seenAs), read once, at the start. One
@@ -20,9 +20,10 @@
   const SEEN = detector.seenKey(place);
 
   // Both go in before storage answers, with the defaults: the usual case waits for nothing. A local
-  // address is left alone by default, so there neither goes in (no black blink on a dev server), nor
-  // on an excluded site, which excluded.js announces at the start.
-  const leftAlone = sobrio.excluded === true || (DEFAULTS.exceptions.local && (isLocalHost(hostname) || isLocalHost(topHost)));
+  // address or a file is left alone by default, so there neither goes in (no black blink on a dev
+  // server), nor on an excluded site, which excluded.js announces at the start.
+  const file = isFile(document);
+  const leftAlone = sobrio.excluded === true || (DEFAULTS.exceptions.local && (file || isLocalHost(hostname) || isLocalHost(topHost)));
   const css = leftAlone ? Object.assign(document.createElement('style'), { id: 'sobrio-css' }) : addStyle('sobrio-css', buildCss(DEFAULTS.css, null, hostname));
   // The person's CSS (settings.css.custom), right after sobrio's; in once storage answers.
   const custom = document.createElement('style');
@@ -177,7 +178,8 @@
     const origin = origins?.[origins.length - 1];
     if (!origin || origin === 'null') return undefined;
     try {
-      return new URL(origin).hostname;
+      const { protocol, hostname: host } = new URL(origin);
+      return protocol === FILE ? FILE : host;
     } catch {
       return undefined;
     }
@@ -195,7 +197,7 @@
     clearTimeout(late);
     const settings = mergeSettings(stored?.settings, { youtube: youtubeHost(hostname) });
     if (stored && window === window.top) sobrio.stored = stored; // for the switcher, which lives in the top frame
-    const state = siteState(stored, hostname, topHost);
+    const state = siteState(stored, hostname, topHost, file);
     // pe: an excluded site loads as if sobrio were not there. Its keys and clicks are its own too: the
     // switcher opens there only from the browser's shortcut or button. A blocked site stays blocked.
     const given = state.excluded ? excludedSettings(settings) : settings;

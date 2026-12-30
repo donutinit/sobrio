@@ -16,8 +16,9 @@ const STORED = {
 };
 
 // The scripts of a page, over one with a video that plays. script: excluded.js came before them.
+// type: what the browser took the address for.
 // use(): what sobrio took from the page as a person used it: keys, a magnet link, the video's speed.
-async function open(address, { stored = STORED, top = address, script = false } = {}) {
+async function open(address, { stored = STORED, top = address, script = false, type = 'text/html' } = {}) {
   const nodes = new Set();
   const added = [];
   const events = {};
@@ -40,9 +41,10 @@ async function open(address, { stored = STORED, top = address, script = false } 
   const reader = { setFetchMethod() {}, setRenderingListener() {}, isRendering: () => false, enable: () => added.push('dark mode'), disable() {} };
   const context = {
     console, setTimeout, clearTimeout, URL, structuredClone, HTMLMediaElement, performance, queueMicrotask,
-    location: { hostname: url.hostname, protocol: url.protocol, href: url.href, ancestorOrigins: [new URL(top).origin] },
+    location: { hostname: url.hostname, protocol: url.protocol, href: url.href, ancestorOrigins: [new URL(top).protocol === 'file:' ? 'file://' : new URL(top).origin] },
     navigator: { userActivation: { hasBeenActive: false } },
     document: {
+      location: { protocol: url.protocol }, contentType: type,
       documentElement: { append: (node) => { nodes.add(node); added.push(node.id); }, hasAttribute: () => false, offsetWidth: 1 },
       body: {}, readyState: 'complete', hidden: false, styleSheets: [], createElement: element,
       addEventListener: listen, removeEventListener: unlisten,
@@ -126,6 +128,13 @@ test('an excluded site gets nothing: no look, no playback, no keys, no clicks', 
     // What it frames too: a video of another site, or a local page inside one on the internet.
     ['https://player.example/', { top: 'http://192.168.1.20:8096/' }],
     ['http://127.0.0.1:8080/', { top: 'https://example.com/' }],
+    // The files from the disk, with what they frame, and those the browser shows by itself.
+    ['file:///home/a/notes.html'],
+    ['file:///home/a/film.mp4', { type: 'video/mp4' }],
+    ['https://player.example/', { top: 'file:///home/a/notes.html' }],
+    ['https://example.com/get?paper=3', { type: 'application/pdf' }],
+    ['https://example.com/paper.pdf', { type: 'application/pdf', top: 'https://example.com/' }],
+    ['https://example.com/photo', { type: 'image/webp' }],
   ];
   for (const [address, options] of pages) {
     const page = await open(address, options);
@@ -143,4 +152,12 @@ test('taken out of the list, or with the switch for local addresses off, it is a
   const local = await open('http://127.0.0.1:8080/', { stored: { ...STORED, settings: settingsOff } });
   assert.ok(local.on().includes('sobrio-css'));
   assert.equal(local.video.playbackRate, 1.5);
+  const paper = await open('https://example.com/paper.pdf', { type: 'application/pdf', stored: { ...STORED, settings: settingsOff } });
+  assert.ok(paper.on().includes('sobrio-css'));
+  // Its name says nothing, and a video on its own has a speed to set.
+  for (const [address, type] of [['https://example.com/notes.html'], ['https://example.com/paper.pdf'], ['https://example.com/film.mp4', 'video/mp4']]) {
+    const page = await open(address, { type });
+    assert.ok(page.on().includes('sobrio-css'), address);
+    assert.equal(page.video.playbackRate, 1.5, address);
+  }
 });

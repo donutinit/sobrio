@@ -122,7 +122,7 @@ Graba una combinación de teclas en los ajustes y elige qué hace: abrir el swit
 
 Un respaldo al final de cada pestaña guarda todo (ajustes, excepciones, atajos y la memoria del switcher) en un archivo, y lo restaura en otro navegador. La guía de bienvenida, que se abre una vez al instalar, también está ahí.
 
-Las direcciones locales (`localhost`, `127.0.0.1`, `192.168.x`, los nombres `.local` y el resto de tu máquina o tu red, en cualquier puerto) quedan excluidas por defecto, así que tu trabajo local se ve tal cual; un interruptor arriba de la pestaña Excepciones cambia eso.
+Las direcciones locales (`localhost`, `127.0.0.1`, `192.168.x`, los nombres `.local` y el resto de tu máquina o tu red, en cualquier puerto) quedan excluidas por defecto, así que tu trabajo local se ve tal cual. También quedan excluidos los archivos que abres desde tu disco, y un PDF o una imagen abierta sola desde cualquier sitio. Un interruptor arriba de la pestaña Excepciones cambia eso.
 
 Las excepciones aceptan sitios como `example.com` (solo ese sitio) o `*.example.com` (el sitio y sus subdominios). La primera lista, la que llena `pe`, excluye un sitio de todo lo que sobrio hace en una página: sin modo oscuro, sin hoja de estilo, sin controles de YouTube, sin velocidad de medios, sin atajos y sin enlaces magnet. Solo el switcher, si lo abres, y tus sitios bloqueados siguen funcionando ahí. Empieza con `*.songsterr.com` y `*.vondiego.com`; quítalos si quieres. Dos listas más dejan fuera solo la hoja de estilo o solo el modo oscuro. La última conserva las animaciones y transiciones de un sitio mientras el resto de la hoja de estilo se aplica; empieza con `chatgpt.com`, cuya vista se mueve mientras escribe si se le cortan las animaciones.
 

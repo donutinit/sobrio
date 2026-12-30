@@ -121,7 +121,7 @@ Ghi một tổ hợp phím trong cài đặt và chọn nó làm gì: mở switc
 
 Một bản sao lưu ở cuối mỗi thẻ lưu mọi thứ (cài đặt, ngoại lệ, phím tắt và bộ nhớ của switcher) vào một tệp, và khôi phục nó trên trình duyệt khác. Hướng dẫn bắt đầu, mở một lần khi cài đặt, cũng nằm ở đó.
 
-Địa chỉ cục bộ (`localhost`, `127.0.0.1`, `192.168.x`, các tên `.local` và phần còn lại của máy hoặc mạng của bạn, trên mọi cổng) mặc định được loại trừ, để công việc của bạn hiện đúng như vốn có; một công tắc ở đầu thẻ Ngoại lệ thay đổi điều đó.
+Địa chỉ cục bộ (`localhost`, `127.0.0.1`, `192.168.x`, các tên `.local` và phần còn lại của máy hoặc mạng của bạn, trên mọi cổng) mặc định được loại trừ, để công việc của bạn hiện đúng như vốn có. Các tệp bạn mở từ đĩa của mình, và một PDF hay ảnh được mở riêng từ bất kỳ trang nào, cũng được loại trừ như vậy. Một công tắc ở đầu thẻ Ngoại lệ thay đổi điều đó.
 
 Ngoại lệ nhận các trang dạng `example.com` (chỉ trang đó) hoặc `*.example.com` (trang và các tên miền phụ của nó). Danh sách đầu tiên, danh sách mà `pe` điền vào, loại trừ một trang khỏi mọi thứ sobrio làm với trang: không có chế độ tối, không có kiểu CSS, không có điều khiển YouTube, không đổi tốc độ phương tiện, không có phím tắt, không có liên kết magnet. Chỉ switcher, khi bạn mở nó, và các trang bị chặn của bạn vẫn hoạt động ở đó. Danh sách này bắt đầu với `*.songsterr.com` và `*.vondiego.com`; bỏ chúng đi nếu bạn muốn. Hai danh sách khác chỉ bỏ qua kiểu CSS hoặc chỉ bỏ qua chế độ tối. Danh sách cuối cùng giữ hoạt ảnh và chuyển động riêng của trang trong khi phần còn lại của kiểu CSS vẫn áp dụng; nó bắt đầu với `chatgpt.com`, nơi khung hiển thị sẽ trôi khi đang viết nếu hoạt ảnh bị cắt.
 

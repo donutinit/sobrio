@@ -735,10 +735,10 @@
     "message": "Le bouton de la barre d'outils"
   },
   "exceptionsLocal": {
-    "message": "Ne pas toucher aux adresses locales"
+    "message": "Ne pas toucher aux adresses locales ni aux fichiers"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, les noms .local et les autres adresses de votre machine ou de votre réseau comptent comme exclus, sur n’importe quel port : sobrio n’y fait rien."
+    "message": "localhost, 127.0.0.1, 192.168.x, les noms .local et les autres adresses de votre machine ou de votre réseau comptent comme exclus, sur n’importe quel port. Les fichiers ouverts depuis votre disque comptent aussi, de même qu’un PDF ou une image ouverts seuls depuis n’importe quel site : sobrio n’y fait rien."
   },
   "localLeftAlone": {
     "message": "Les adresses locales ne sont pas touchées : modifiez-le dans les paramètres"

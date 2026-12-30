@@ -735,10 +735,10 @@
     "message": "Il pulsante nella barra degli strumenti"
   },
   "exceptionsLocal": {
-    "message": "Lascia in pace gli indirizzi locali"
+    "message": "Lascia in pace gli indirizzi locali e i file"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, i nomi .local e gli altri indirizzi della tua macchina o della tua rete contano come esclusi, su qualsiasi porta: sobrio non fa nulla lì."
+    "message": "localhost, 127.0.0.1, 192.168.x, i nomi .local e gli altri indirizzi della tua macchina o della tua rete contano come esclusi, su qualsiasi porta. Lo stesso vale per i file che apri dal disco e per un PDF o un'immagine aperti da soli da qualsiasi sito: sobrio non fa nulla lì."
   },
   "localLeftAlone": {
     "message": "Gli indirizzi locali vengono lasciati in pace: cambialo nelle impostazioni"

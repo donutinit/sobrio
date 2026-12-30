@@ -735,10 +735,10 @@
     "message": "工具栏按钮"
   },
   "exceptionsLocal": {
-    "message": "不处理本地地址"
+    "message": "不处理本地地址和文件"
   },
   "exceptionsLocalHint": {
-    "message": "localhost、127.0.0.1、192.168.x、.local 名称以及你的设备或网络的其他地址都视为已排除，无论哪个端口：sobrio 在这些地址上完全不做处理。"
+    "message": "localhost、127.0.0.1、192.168.x、.local 名称以及你的设备或网络的其他地址都视为已排除，无论哪个端口。你从磁盘打开的文件，以及任何网站上单独打开的 PDF 或图片也都算在内：sobrio 在这些地方完全不做处理。"
   },
   "localLeftAlone": {
     "message": "本地地址不做处理：可在设置中更改"

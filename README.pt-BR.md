@@ -122,7 +122,7 @@ Grave uma combinação de teclas nas configurações e escolha o que ela faz: ab
 
 Um backup no fim de cada aba salva tudo (configurações, exceções, atalhos e a memória do switcher) em um arquivo, e o restaura em outro navegador. O guia de boas-vindas, que abre uma vez ao instalar, também está aqui.
 
-Endereços locais (`localhost`, `127.0.0.1`, `192.168.x`, nomes `.local` e o restante da sua máquina ou rede, em qualquer porta) são excluídos por padrão, para que o seu próprio trabalho apareça como é; um interruptor no topo da aba Exceções muda isso.
+Endereços locais (`localhost`, `127.0.0.1`, `192.168.x`, nomes `.local` e o restante da sua máquina ou rede, em qualquer porta) são excluídos por padrão, para que o seu próprio trabalho apareça como é. Também ficam de fora os arquivos que você abre do seu disco, e um PDF ou uma imagem abertos sozinhos em qualquer site. Um interruptor no topo da aba Exceções muda isso.
 
 As exceções aceitam sites como `example.com` (só esse site) ou `*.example.com` (o site e os subdomínios dele). A primeira lista, a que o `pe` preenche, exclui um site de tudo o que o sobrio faz numa página: sem modo escuro, sem folha de estilo, sem controles do YouTube, sem velocidade de mídia, sem atalhos, sem links magnet. Só o switcher, quando você o abrir, e os seus sites bloqueados continuam funcionando ali. Ela começa com `*.songsterr.com` e `*.vondiego.com`; pode tirá-los da lista se quiser. Mais duas listas deixam de fora só a folha de estilo ou só o modo escuro. A última mantém as animações e transições próprias de um site enquanto o resto da folha de estilo se aplica; ela começa com `chatgpt.com`, cuja tela se desloca enquanto ele escreve se as animações forem cortadas.
 

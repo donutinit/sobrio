@@ -714,10 +714,10 @@
     "message": "The toolbar button"
   },
   "exceptionsLocal": {
-    "message": "Leave local addresses alone"
+    "message": "Leave local addresses and files alone"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, .local names and the other addresses of your machine or network count as excluded, on any port: sobrio does nothing there."
+    "message": "localhost, 127.0.0.1, 192.168.x, .local names and the other addresses of your machine or network count as excluded, on any port. So do the files you open from your disk, and a PDF or an image opened on its own from any site: sobrio does nothing there."
   },
   "localLeftAlone": {
     "message": "Local addresses are left alone: change it in the settings"

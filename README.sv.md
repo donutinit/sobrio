@@ -120,7 +120,7 @@ Spela in en tangentkombination i inställningarna och välj vad den gör: öppna
 
 En säkerhetskopia längst ned på varje flik sparar allt (inställningar, undantag, genvägar och switcherns minne) till en fil, och återställer den i en annan webbläsare. Välkomstguiden, som öppnas en gång vid installation, finns också där.
 
-Lokala adresser (`localhost`, `127.0.0.1`, `192.168.x`, `.local`-namn och resten av din dator eller ditt nätverk, på vilken port som helst) är undantagna som standard, så att ditt eget arbete visas som det är; en brytare överst på fliken Undantag ändrar det.
+Lokala adresser (`localhost`, `127.0.0.1`, `192.168.x`, `.local`-namn och resten av din dator eller ditt nätverk, på vilken port som helst) är undantagna som standard, så att ditt eget arbete visas som det är. Även filerna du öppnar från din disk, och en PDF eller bild som öppnas ensam från en sajt, är undantagna som standard. En brytare överst på fliken Undantag ändrar det.
 
 Undantag anges som `example.com` (bara den webbplatsen) eller `*.example.com` (webbplatsen och dess underdomäner). Den första listan, den som `pe` fyller, undantar en webbplats från allt sobrio gör på en sida: inget mörkt läge, ingen stilmall, inga YouTube-kontroller, ingen mediehastighet, inga genvägar, inga magnetlänkar. Bara switcher, när du öppnar den, och dina blockerade webbplatser fortsätter att fungera där. Den börjar med `*.songsterr.com` och `*.vondiego.com`; ta bort dem om du vill. Två listor till utelämnar bara stilmallen eller bara mörkt läge. Den sista behåller en webbplats egna animationer och övergångar medan resten av stilmallen gäller; den börjar med `chatgpt.com`, vars vy glider medan den skriver om dess animationer klipps bort.
 

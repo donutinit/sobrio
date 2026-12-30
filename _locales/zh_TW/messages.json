@@ -714,10 +714,10 @@
     "message": "工具列按鈕"
   },
   "exceptionsLocal": {
-    "message": "不處理本機網址"
+    "message": "不處理本機網址和檔案"
   },
   "exceptionsLocalHint": {
-    "message": "localhost、127.0.0.1、192.168.x、.local 名稱，以及你電腦或網路上的其他位址，不論哪個連接埠，都算作已排除：sobrio 在這些位址上完全不作用。"
+    "message": "localhost、127.0.0.1、192.168.x、.local 名稱，以及你電腦或網路上的其他位址，不論哪個連接埠，都算作已排除。從你電腦開啟的檔案，以及任何網站上單獨開啟的 PDF 或圖片，也都算作已排除：sobrio 在這些地方完全不作用。"
   },
   "localLeftAlone": {
     "message": "本機網址不會被處理：請在設定中變更"

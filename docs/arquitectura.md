@@ -56,7 +56,12 @@ en `cdp.py`: sobrio también corre en `file://` en el Chromium de pruebas.
   (`['chatgpt.com']`). `excluded` es la lista de `pe`; sin guardar vale
   `DEFAULT_EXCLUDED` (`*.songsterr.com` y `*.vondiego.com`) y se lee siempre con `excludedList`. Las
   direcciones locales, con cualquier puerto, cuentan como excluidas mientras `exceptions.local` esté
-  prendido, sin estar en la lista. En un sitio excluido, y en lo que muestra en
+  prendido, sin estar en la lista. También los archivos (`isFile`): todo lo que se abre del disco
+  (`file:`) y, de cualquier sitio, un PDF o una imagen abiertos solos, según lo que dice el navegador que
+  son (`document.contentType`) y no por su nombre. Un video o un audio no, que ahí sirve la velocidad, ni
+  el texto o el JSON, que se leen como una página. A un iframe dentro de un archivo del disco le toca
+  igual: `FILE` hace de host de esa pestaña. Firefox no deja entrar a sus PDFs, y a los archivos del disco,
+  solo si alguien le da el permiso. En un sitio excluido, y en lo que muestra en
   iframes, sobrio no hace nada: `siteState` apaga el modo oscuro y la hoja de estilo, y `page.js` les da a los demás
   scripts los ajustes de `excludedSettings`: YouTube en sus defaults (por eso todos tienen que
   significar apagado), sin velocidad, sin pausa del autoplay y sin atajos propios; tampoco les pasa

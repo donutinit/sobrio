@@ -424,13 +424,14 @@
   // (exceptions.local, on by default): what runs there is the person's own work, to be seen as it is.
   // top: the site in the address bar, for a frame inside it. Its exceptions count too, so a site
   // turned off is off in everything it shows (a claude.ai artifact, a video from another site).
-  function siteState(stored, host, top = host) {
+  // file: the frame shows a file (isFile), which goes with the local addresses.
+  function siteState(stored, host, top = host, file = false) {
     const hosts = top && top !== host ? [host, top] : [host];
     const off = (list) => hosts.some((h) => matchingPatterns(list, h).length > 0);
     const animOff = Array.isArray(stored?.animOff) ? stored.animOff : DEFAULT_ANIM_OFF;
     // settings.exceptions.local as mergeSettings would read it, without merging everything else.
     const keepLocal = stored?.settings?.exceptions?.local;
-    const local = (typeof keepLocal === 'boolean' ? keepLocal : DEFAULTS.exceptions.local) && hosts.some(isLocalHost);
+    const local = (typeof keepLocal === 'boolean' ? keepLocal : DEFAULTS.exceptions.local) && (file || hosts.some(isLocalHost));
     const excluded = local || off(excludedList(stored));
     return {
       dark: !excluded && !off(stored?.darkOff),
@@ -471,13 +472,20 @@
     return left > 0 && left <= PAUSE_MAX * 60000 ? left : 0;
   }
 
+  // A file and not a page of a site: whatever is opened from the disk, and what the browser shows by
+  // itself, from anywhere: a PDF or an image. Not a video or a sound, which have their speed to set, nor
+  // text and JSON, which are read as a page is.
+  // FILE stands for the host of a tab with a file from the disk (page.js, background.js).
+  const FILE = 'file:';
+  const isFile = ({ location, contentType }) => location?.protocol === FILE || /^(?:application\/pdf|image\/)/.test(contentType);
+
   // localhost (and *.localhost), the loopback, private, link-local and shared (100.64/10, as
   // Tailscale uses) IPv4 ranges, IPv6 loopback, unique local and link-local, and .local names.
   function isLocalHost(host) {
     let name = String(host ?? '').toLowerCase();
     if (name.startsWith('[')) name = name.slice(1, -1);
     if (name.endsWith('.')) name = name.slice(0, -1);
-    if (name === 'localhost' || name.endsWith('.localhost') || name.endsWith('.local')) return true;
+    if (name === FILE || name === 'localhost' || name.endsWith('.localhost') || name.endsWith('.local')) return true;
     // Every frame asks this four times as it starts: a name that ends in a letter is no address.
     if (!/[\d:]/.test(name.slice(-1)) && !name.includes(':')) return false;
     const v4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(name);
@@ -747,7 +755,7 @@
   }
 
   const api = {
-    DEFAULTS, DEFAULT_ANIM_OFF, DEFAULT_EXCLUDED, excludedList, PAGE_KEYS, ACTIONS, PAUSE_MINUTES, PAUSE_MAX, pauseLeft, isCommandWord, mergeSettings, makeBackup, readBackup, backupDetails, hostMatches, normalizePattern, matchingPatterns, siteState, excludedSettings, excludedMatches, isLocalHost,
+    DEFAULTS, DEFAULT_ANIM_OFF, DEFAULT_EXCLUDED, excludedList, PAGE_KEYS, ACTIONS, PAUSE_MINUTES, PAUSE_MAX, pauseLeft, isCommandWord, mergeSettings, makeBackup, readBackup, backupDetails, hostMatches, normalizePattern, matchingPatterns, siteState, excludedSettings, excludedMatches, FILE, isFile, isLocalHost,
     parseThemeHook, storeThemeHook, roundCorners, squircleCorner, squircleBorder, squircleClip, darkTheme, desiredSpeed, stepSpeed, classifyRateChange, speedKey,
     normalizeKeys, commandKeys, isValidShortcutKeys, cleanUrl, toggledPatterns, snapSpeed,
     YOUTUBE_UNDER, youtubeCounts, youtubeInEffect, channelPath,

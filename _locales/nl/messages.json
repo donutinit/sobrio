@@ -735,10 +735,10 @@
     "message": "De knop in de werkbalk"
   },
   "exceptionsLocal": {
-    "message": "Lokale adressen met rust laten"
+    "message": "Lokale adressen en bestanden met rust laten"
   },
   "exceptionsLocalHint": {
-    "message": "localhost, 127.0.0.1, 192.168.x, .local-namen en de andere adressen van je computer of netwerk tellen als uitgesloten, op elke poort: sobrio doet daar niets."
+    "message": "localhost, 127.0.0.1, 192.168.x, .local-namen en de andere adressen van je computer of netwerk tellen als uitgesloten, op elke poort. Hetzelfde geldt voor de bestanden die je van je schijf opent, en voor een PDF of afbeelding die op zichzelf wordt geopend vanaf een willekeurige site: sobrio doet daar niets."
   },
   "localLeftAlone": {
     "message": "Lokale adressen blijven met rust: wijzig dat in de instellingen"
