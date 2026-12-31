@@ -633,6 +633,7 @@
     // the engines that would get what is typed, the addresses shortcuts would open.
     const describe = (backup) => {
       const { cssLength, cssHosts, engines, addresses } = backupDetails(backup);
+      const { magnet } = backup;
       const lines = [];
       if (cssLength) {
         lines.push(t('backupCss', new Intl.NumberFormat().format(cssLength))
@@ -640,13 +641,16 @@
       }
       for (const engine of engines) lines.push(t('backupEngine', engine.name, engine.host) + (engine.isDefault ? ` ${t('backupDefault')}` : ''));
       for (const address of addresses) lines.push(t('backupAddress', address.keys, address.host));
+      if (magnet) lines.push(`${t(magnet.enabled ? 'magnetEnable' : 'magnetServer')}: ${new URL(magnet.qbit.address).host}`);
       details.replaceChildren(...lines.map((line) => el('li', { textContent: line })));
     };
     guide.addEventListener('click', () => chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') }));
     save.addEventListener('click', async () => {
-      const stored = await chrome.storage.local.get(['settings', 'excluded', 'cssOff', 'darkOff', 'animOff', 'memory', 'stats', 'blockRules']);
+      const stored = await chrome.storage.local.get(['settings', 'excluded', 'cssOff', 'darkOff', 'animOff', 'memory', 'stats', 'blockRules', 'qbit', 'magnetEnabled']);
       const backup = makeBackup({ ...stored, stats: readStats(stored) }, chrome.runtime.getManifest().version);
       backup.blockRules = sobrio.blocking.rules(stored.blockRules);
+      // Where magnet links go, without the server's API key: the file is plain text.
+      if (stored.qbit?.address) backup.magnet = { enabled: stored.magnetEnabled === true, address: stored.qbit.address };
       const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
       // Named by the local date (sv writes it as YYYY-MM-DD).
       const link = el('a', { href: url, download: `sobrio-${new Date().toLocaleDateString('sv')}.json` });
@@ -661,11 +665,18 @@
         file.click();
         return;
       }
-      const { excluded, animOff, stats: remembered, ...values } = pending;
+      const { excluded, animOff, stats: remembered, magnet, ...values } = pending;
       values.memory = JSON.stringify(remembered);
       if (values.blockRules) values.blockPasses = {};
       disarm();
       try {
+        if (magnet) {
+          // Firefox asks before links leave for the server, and only right after the click: this goes
+          // first. Without a yes the rest comes in all the same.
+          const allowed = magnet.enabled && (!magnet.asks || await chrome.permissions
+            .request({ data_collection: sobrio.guard.magnetData(magnet.qbit.key) }).catch(() => false));
+          Object.assign(values, { qbit: magnet.qbit, magnetEnabled: allowed });
+        }
         // Everything in one write, so every tab sees the restored state at once (a file with no
         // excluded or animOff list clears it first: the default comes back).
         for (const [key, list] of Object.entries({ excluded, animOff })) {
@@ -692,6 +703,15 @@
       }
       const raw = JSON.parse(text);
       if (Array.isArray(raw.blockRules)) backup.blockRules = sobrio.blocking.rules(raw.blockRules);
+      const magnet = sobrio.guard.qbitConfig(raw.magnet?.address, '');
+      if (magnet) {
+        const [{ qbit }, permissions] = await Promise.all([chrome.storage.local.get('qbit'), chrome.permissions.getAll()]);
+        // The file has no key: the one saved here stays, if it is for the same server.
+        if (qbit?.address === magnet.address) magnet.key = qbit.key;
+        const asks = Array.isArray(permissions.data_collection);
+        // Older Firefox cannot ask, and sends none (background.js).
+        backup.magnet = { qbit: magnet, asks, enabled: raw.magnet.enabled === true && (asks || !chrome.runtime.getBrowserInfo) };
+      }
       pending = backup;
       restore.textContent = t('backupConfirm');
       const exceptions = (backup.excluded?.length ?? 0) + backup.cssOff.length + backup.darkOff.length + (backup.animOff?.length ?? 0);
@@ -730,7 +750,7 @@
 
     let consentSupported = false;
     let savedEnabled = false;
-    Promise.all([chrome.storage.local.get(['qbit', 'magnetEnabled']), chrome.permissions.getAll()])
+    const load = () => Promise.all([chrome.storage.local.get(['qbit', 'magnetEnabled']), chrome.permissions.getAll()])
       .then(([stored, permissions]) => {
         consentSupported = Array.isArray(permissions.data_collection);
         // Older Firefox has no built-in data consent for this optional feature.
@@ -746,6 +766,11 @@
         form.hidden = false;
         flash(status, t('magnetFailed'));
       });
+    load();
+    // A backup brings another server, or the consent is taken back.
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if (area === 'local' && (changes.qbit || changes.magnetEnabled)) load();
+    });
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
