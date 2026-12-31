@@ -88,7 +88,7 @@ Tarayıcılar yeni bir sekmede odağı adres çubuğunda tutar ve hiçbir eklent
 
 ### Daha sakin bir YouTube
 
-Ayarlar › YouTube altında on grup seçenek var ve hepsi kapalı başlar: siz biri açana kadar YouTube olduğu gibi kalır.
+Ayarlar › YouTube altında on grup seçenek var ve birçoğu açık başlar: Shorts yok, akışlarda reklam yok, siyahın ortasında sinema modu, 1440p. İstemediklerinizi kapatın.
 
 Shorts videolarını gizleyin ya da normal oynatıcıda açın. Shorts videolarını gizle açıkken Shorts akışı Abonelikler'i açar; tek bir Short'u doğrudan bağlantıdan izlemek için normal oynatıcı seçeneğini de açın. Ana Sayfa akışını gizle açıkken YouTube'u açtığınızda Abonelikler gelir, ama Ana Sayfa düğmesi yine tam akışı açar. Logo da Abonelikler'i açabilir.
 

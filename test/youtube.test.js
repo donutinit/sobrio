@@ -3,24 +3,25 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { DEFAULTS, YOUTUBE_UNDER, channelPath, mergeSettings, makeBackup, readBackup, youtubeInEffect } = require('../settings.js');
+const { DEFAULTS, YOUTUBE_OFF, YOUTUBE_UNDER, channelPath, mergeSettings, makeBackup, readBackup, youtubeInEffect } = require('../settings.js');
 const { watchUrl, stylesheet } = require('../youtube.js');
 const { badges, reads } = require('../youtube-ui.js');
 
 const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
-const youtube = (options) => mergeSettings({ youtube: { ...DEFAULTS.youtube, ...options } }).youtube;
+// Only these on: many of the defaults are too.
+const youtube = (options) => mergeSettings({ youtube: { ...YOUTUBE_OFF, ...options } }).youtube;
 // A value for each option that is not a switch, everything on, and the other way some rules are written.
 const VALUES = { hiddenChannels: ['/@a'], gridColumns: 102, shortsColumns: 6, watchedPercent: 50, searchSize: 'small',
   videoQuality: '1080', controlsBackground: 'dark', snapshotFormat: 85, nativeTheme: 'dark' };
 const all = Object.fromEntries(Object.keys(DEFAULTS.youtube).map((key) => [key, VALUES[key] ?? true]));
 const EVERYTHING = [all, { ...all, listHome: false, listSubscriptions: false, relatedBelow: false, theater: false, fullscreenChat: false }];
 
-test('YouTube options are opt-in, validated independently and travel with backups', () => {
-  const settings = mergeSettings({ youtube: { watchShorts: true, hideShorts: 'yes', fullTitles: true } });
-  assert.equal(settings.youtube.hideShorts, false);
+test('YouTube options are validated independently and travel with backups', () => {
+  const settings = mergeSettings({ youtube: { ...YOUTUBE_OFF, watchShorts: true, hideLive: 'yes', fullTitles: true } });
+  assert.equal(settings.youtube.hideLive, false);
   assert.equal(settings.youtube.watchShorts, true);
   assert.equal(settings.youtube.fullTitles, true);
-  assert.equal(stylesheet(mergeSettings().youtube), '');
+  assert.equal(stylesheet(YOUTUBE_OFF), '');
   assert.match(stylesheet(settings.youtube), /line-clamp/);
   assert.doesNotMatch(stylesheet(settings.youtube), /ytd-reel-shelf-renderer/);
   assert.deepEqual(readBackup(JSON.stringify(makeBackup({ settings }, '0.6.0'))).settings.youtube, settings.youtube);
@@ -50,11 +51,11 @@ test('every YouTube option has its text, does something and leaves nothing while
   const strings = JSON.parse(read('_locales/en/messages.json'));
   const code = ['youtube-ui.js', 'youtube-tools.js', 'youtube-player.js', 'youtube.js'].map(read).join('\n');
   const panel = read('options.js');
-  for (const [key, off] of Object.entries(DEFAULTS.youtube)) {
+  for (const [key, off] of Object.entries(YOUTUBE_OFF)) {
     assert.ok(strings[`youtube${key[0].toUpperCase()}${key.slice(1)}`], `${key}: no text`);
     assert.match(code, new RegExp(`\\b${key}\\b`), `${key}: nothing uses it`);
     assert.match(panel, new RegExp(`[ ']${key}[ ']`), `${key}: not in the settings page`);
-    assert.equal(stylesheet({ ...DEFAULTS.youtube, [key]: off }), '');
+    assert.ok(off === false || off === 0 || off === 'auto' || (Array.isArray(off) && !off.length), `${key}: not off`);
   }
   for (const key of Object.keys(DEFAULTS.youtube)) {
     const css = stylesheet(youtube({ [key]: all[key] }));
@@ -74,9 +75,9 @@ test('what the options that went or changed meaning did is kept', () => {
   assert.deepEqual([prompts.hidePrompts, prompts.hideComments, prompts.hideChat, prompts.fullscreenChat], [true, true, true, false]);
   const chat = old({ fullscreenChat: true });
   assert.deepEqual([chat.hideChat, chat.fullscreenChat], [true, true]);
-  // Descriptions used to open with no option: they go on for who had settings, and stay off elsewhere.
+  // Descriptions used to open with no option: they go on for who had settings, as they are for anyone new.
   assert.equal(old({ hideShorts: true }).expandDescription, true);
-  assert.equal(mergeSettings().youtube.expandDescription, false);
+  assert.equal(mergeSettings().youtube.expandDescription, true);
   // Once saved, what the person chooses is what stays.
   const saved = { ...prompts, hideComments: false, hideChat: false, expandDescription: false };
   assert.deepEqual(mergeSettings({ youtube: saved }).youtube, saved);
@@ -225,8 +226,8 @@ test('every rule ends in an element the browser can look it up by', () => {
 
 test('embed styling is isolated from watch, navigation and feed styling', () => {
   const ui = require('../youtube-ui.js');
-  const settings = mergeSettings({ youtube: { embedShare: true, hideNotifications: true, gridColumns: 5 } }).youtube;
-  assert.equal(ui.stylesheet(mergeSettings().youtube, 'embed'), '');
+  const settings = youtube({ embedShare: true, hideNotifications: true, gridColumns: 5 });
+  assert.equal(ui.stylesheet(youtube({}), 'embed'), '');
   assert.match(ui.stylesheet(settings, true), /ytp-share-button/);
   assert.doesNotMatch(ui.stylesheet(settings, true), /notification|items-per-row/);
   assert.match(ui.stylesheet(settings), /--ytd-rich-grid-items-per-row: 5/);
@@ -250,14 +251,14 @@ test('each option of an embed knows both players another site can get', () => {
 
 test('theater mode leaves only the video over black and the search bar', () => {
   const ui = require('../youtube-ui.js');
-  const css = ui.stylesheet(mergeSettings({ youtube: { theater: true } }).youtube);
+  const css = ui.stylesheet(youtube({ theater: true }));
   assert.match(css, /ytd-watch-flexy\[theater\]:not\(\[fullscreen\], \[hidden\]\) #columns \{ display: none/);
   assert.match(css, /ytd-masthead #start, [^{]* ytd-masthead #end \{ visibility: hidden/);
   assert.match(css, /html\[data-sobrio-yt-theater\], html\[data-sobrio-yt-theater\] body, html\[data-sobrio-yt-theater\] ytd-app \{ background: #000 !important; overflow: hidden/);
-  assert.doesNotMatch(ui.stylesheet(mergeSettings({}).youtube), /theater/);
+  assert.doesNotMatch(ui.stylesheet(youtube({})), /theater/);
   // A video left in YouTube stays in the page, hidden but still [theater]: Home must not inherit its theater.
   assert.equal(css.match(/ytd-watch-flexy\[theater\]/g).length, css.match(/ytd-watch-flexy\[theater\]:not\(\[fullscreen\], \[hidden\]\)/g).length);
-  const header = ui.stylesheet(mergeSettings({ youtube: { theaterHeader: true } }).youtube);
+  const header = ui.stylesheet(youtube({ theaterHeader: true }));
   assert.match(header, /html\[data-sobrio-yt-theater\] #masthead-container[^{]* #masthead \{ opacity: 0/);
 });
 

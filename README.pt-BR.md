@@ -88,7 +88,7 @@ Os navegadores mantêm o foco na barra de endereços em uma nova aba, e nenhuma 
 
 ### Um YouTube mais calmo
 
-Configurações › YouTube tem dez grupos de opções, e todos começam desligados: enquanto você não liga uma, o YouTube continua como está.
+Configurações › YouTube tem dez grupos de opções, e muitos deles começam ligados: sem Shorts, sem anúncios nos feeds, um modo cinema sobre o preto, 1440p. Desligue as que você não quiser.
 
 Esconda os Shorts ou abra-os no player normal. Com Esconder os Shorts ligado, o feed de Shorts abre as Inscrições; ligue também a opção do player normal para assistir a um único Short por um link direto. Com Esconder o feed da página inicial ligado, abrir o YouTube leva às Inscrições, e o botão Início continua abrindo o feed completo. O logo também pode abrir as Inscrições.
 

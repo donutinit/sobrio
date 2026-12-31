@@ -88,7 +88,7 @@ Przeglądarki zostawiają fokus na pasku adresu w nowej karcie i żadne rozszerz
 
 ### Spokojniejszy YouTube
 
-Ustawienia › YouTube ma dziesięć grup opcji i wszystkie są domyślnie wyłączone: dopóki nie włączysz którejś, YouTube zostaje taki, jaki jest.
+Ustawienia › YouTube ma dziesięć grup opcji, a wiele z nich jest domyślnie włączonych: bez Shorts, bez reklam w listach filmów, tryb kinowy na czerni, 1440p. Wyłącz te, których nie chcesz.
 
 Ukryj Shorts albo otwieraj je w zwykłym odtwarzaczu. Przy włączonym Ukryj Shorts kanał Shorts otwiera Subskrypcje; włącz też opcję zwykłego odtwarzacza, by obejrzeć pojedynczego Shorta z bezpośredniego linku. Przy włączonym Ukryj kanał główny otwarcie YouTube prowadzi do Subskrypcji, a przycisk Główna nadal otwiera pełny kanał. Logo też może otwierać Subskrypcje.
 

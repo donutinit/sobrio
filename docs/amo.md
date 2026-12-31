@@ -156,7 +156,7 @@ A real install (not temporary, per management.getSelf()) opens welcome.html once
 scripts/pack.sh adds chrome_settings_overrides.homepage (the new tab as home page), the only
 difference from the repository's manifest.json.
 
-youtube-player.js runs in the page's world on youtube.com, for opt-in settings named in an
+youtube-player.js runs in the page's world on youtube.com, for the settings that are on, in an
 attribute of <html>. Through YouTube's own objects it sets the quality, audio track, stable
 volume and theme, drops automatic chapters from the page's data, asks for the previous player
 controls, changes where some clicks lead (a Short, a Mix, a channel) and keeps m.youtube.com

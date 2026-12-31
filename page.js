@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const hostname = location.hostname;
   const { detector, buildCss, customCss, youtubeHost } = sobrio;
-  const { DEFAULTS, PAGE_KEYS, mergeSettings, siteState, excludedSettings, darkTheme, FILE, isFile, isLocalHost, pauseLeft } = sobrio.settings;
+  const { DEFAULTS, YOUTUBE_OFF, PAGE_KEYS, mergeSettings, siteState, excludedSettings, darkTheme, FILE, isFile, isLocalHost, pauseLeft } = sobrio.settings;
   // The site in the address bar: a frame follows its exceptions too (settings.siteState).
   // Undefined while unknown: a browser without ancestorOrigins, or a referrer policy that hides
   // the top as "null". Then the background tells, from the tab.
@@ -134,7 +134,7 @@
   const topAnswer = topHost ?? sobrio.send({ sobrio: 'top-host' }).catch(() => '');
   let heard = false; // a change has reached this frame, which reads the keys themselves from then on
   const readKeys = () => chrome.storage.local.get(KEYS);
-  const noAnswer = () => apply(undefined); // the defaults
+  const noAnswer = () => apply(undefined); // the defaults, but for YouTube's
   // Storage waits for the disk, and with it busy, as when the browser starts, that can take seconds.
   // The page does not stay covered for all of them: the defaults go first, and what storage says after.
   const late = setTimeout(() => cover?.isConnected && noAnswer(), 1000);
@@ -196,6 +196,9 @@
   function apply(stored) {
     clearTimeout(late);
     const settings = mergeSettings(stored?.settings, { youtube: youtubeHost(hostname) });
+    // Not known yet: YouTube's options wait. Some send a Short elsewhere or change the player for good,
+    // and the person may have them off.
+    if (!stored) settings.youtube = YOUTUBE_OFF;
     if (stored && window === window.top) sobrio.stored = stored; // for the switcher, which lives in the top frame
     const state = siteState(stored, hostname, topHost, file);
     // pe: an excluded site loads as if sobrio were not there. Its keys and clicks are its own too: the

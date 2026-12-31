@@ -88,7 +88,7 @@ Browsers keep the focus in the address bar on a new tab, and no extension can ta
 
 ### A quieter YouTube
 
-Settings › YouTube has ten groups of options, and all of them start off: until you turn one on, YouTube stays as it is.
+Settings › YouTube has ten groups of options, and many of them start on: no Shorts, no ads in the feeds, a theater mode over black, 1440p. Turn off the ones you do not want.
 
 Hide Shorts, or open them in the regular player. With Hide Shorts on, the Shorts feed opens Subscriptions; turn on the regular player option as well to watch a single Short from a direct link. With Hide the Home feed on, opening YouTube lands on Subscriptions, and the Home button still opens the full feed. The logo can open Subscriptions too.
 

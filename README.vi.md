@@ -87,7 +87,7 @@ Trình duyệt giữ tiêu điểm ở thanh địa chỉ trên thẻ mới, và
 
 ### YouTube yên tĩnh hơn
 
-Cài đặt › YouTube có mười nhóm tùy chọn, và tất cả đều bắt đầu ở trạng thái tắt: cho đến khi bạn bật một mục, YouTube vẫn giữ nguyên.
+Cài đặt › YouTube có mười nhóm tùy chọn, và nhiều nhóm trong số đó bật sẵn: không có Shorts, không có quảng cáo trong bảng tin, chế độ rạp phim trên nền đen, 1440p. Tắt những mục bạn không muốn.
 
 Ẩn Shorts, hoặc mở chúng trong trình phát thông thường. Khi bật Ẩn Shorts, bảng tin Shorts sẽ mở Đăng ký; bật cả tùy chọn trình phát thông thường để xem một Short riêng lẻ từ liên kết trực tiếp. Khi bật Ẩn bảng tin Trang chủ, mở YouTube sẽ vào Đăng ký, và nút Trang chủ vẫn mở toàn bộ bảng tin. Logo cũng có thể mở Đăng ký.
 

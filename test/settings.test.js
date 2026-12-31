@@ -4,6 +4,7 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const {
   DEFAULTS,
+  YOUTUBE_OFF,
   DEFAULT_ANIM_OFF,
   PAGE_KEYS,
   mergeSettings,
@@ -322,7 +323,8 @@ test('stepSpeed adds steps, rounds and stays within 0.25 and 4', () => {
 
 test('newtab locales: invalid entries drop out one by one', () => {
   assert.deepEqual(mergeSettings({ newtab: { locales: ['es-MX', 'not a locale!!', 3, '', 'EN-us'] } }).newtab.locales, ['es-MX', 'en-US']);
-  assert.deepEqual(DEFAULTS.newtab.locales, []);
+  assert.deepEqual(DEFAULTS.newtab.locales, ['en', 'de', 'es', 'fr']);
+  assert.deepEqual(mergeSettings({ newtab: { locales: [] } }).newtab.locales, []); // emptied by the person: the browser's
 });
 
 test('classifyRateChange: our own write', () => {
@@ -360,14 +362,15 @@ test('speedKey: modifiers are not shortcuts, AltGr is (Spanish layouts)', () => 
   assert.equal(speedKey(key(']', { ctrlKey: true, altKey: true, altGraph: true })), 1);
 });
 
-test('v0.3 defaults: Google first, normal precision, the rest of the new things off', () => {
+test('defaults: Google first, normal precision, a greeting and a clock of 24 hours', () => {
   assert.equal(DEFAULTS.switcher.precision, 'normal');
   assert.equal(DEFAULTS.switcher.defaultEngine, 'google');
   assert.deepEqual(DEFAULTS.switcher.customEngines, []);
   assert.deepEqual(
     [DEFAULTS.newtab.layout, DEFAULTS.newtab.greeting, DEFAULTS.newtab.name, DEFAULTS.newtab.focusPage,
       DEFAULTS.newtab.customTimeFont, DEFAULTS.newtab.customDateFont, DEFAULTS.newtab.customTimeWeight],
-    ['clasico', false, '', true, '', '', 300]);
+    ['clasico', true, 'Patrón', true, '', '', 300]);
+  assert.deepEqual([DEFAULTS.newtab.style, DEFAULTS.newtab.clock, DEFAULTS.speed.step], ['editorial', '24', 0.05]);
   assert.deepEqual(DEFAULTS.media, { pauseAutoplay: false });
   assert.deepEqual(DEFAULTS.shortcuts, []);
 });
@@ -586,7 +589,7 @@ test('excludedSettings: what reaches a page is off, the rest stays as it was', (
     shortcuts: [{ keys: 'Ctrl+Shift+U', action: 'copyCleanUrl' }],
   });
   const given = excludedSettings(settings);
-  assert.deepEqual(given.youtube, DEFAULTS.youtube);
+  assert.deepEqual(given.youtube, YOUTUBE_OFF);
   assert.equal(given.speed.enabled, false);
   assert.equal(given.media.pauseAutoplay, false);
   assert.deepEqual(given.shortcuts, []);
@@ -596,8 +599,11 @@ test('excludedSettings: what reaches a page is off, the rest stays as it was', (
   assert.equal(settings.speed.enabled, true);
   assert.equal(settings.media.pauseAutoplay, true);
   assert.equal(settings.shortcuts.length, 1);
-  // The YouTube defaults are how an excluded site turns every control off: none may start on.
-  for (const [key, value] of Object.entries(DEFAULTS.youtube)) {
+  // Nothing of the defaults either, where most are on.
+  assert.deepEqual(excludedSettings(mergeSettings(undefined)).youtube, YOUTUBE_OFF);
+  assert.deepEqual(Object.keys(DEFAULTS.youtube), Object.keys(YOUTUBE_OFF));
+  assert.equal(DEFAULTS.youtube.hideShorts, true);
+  for (const [key, value] of Object.entries(YOUTUBE_OFF)) {
     assert.ok(value === false || value === 0 || value === 'auto' || (Array.isArray(value) && !value.length), key);
   }
 });

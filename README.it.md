@@ -88,7 +88,7 @@ I browser mantengono il fuoco nella barra degli indirizzi su una nuova scheda, e
 
 ### Un YouTube più silenzioso
 
-Impostazioni › YouTube ha dieci gruppi di opzioni, e all'inizio sono tutti spenti: finché non ne accendi una, YouTube resta com'è.
+Impostazioni › YouTube ha dieci gruppi di opzioni, e molti partono accesi: niente Shorts, niente pubblicità nei feed, una modalità cinema su nero, 1440p. Spegni quelli che non vuoi.
 
 Nascondi Shorts, oppure aprili nel player normale. Con Nascondi Shorts attivo, il feed degli Shorts apre Iscrizioni; attiva anche l'opzione del player normale per guardare un singolo Short da un link diretto. Con Nascondi il feed Home attivo, aprire YouTube porta a Iscrizioni, e il pulsante Home apre comunque il feed completo. Anche il logo può aprire Iscrizioni.
 

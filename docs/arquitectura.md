@@ -31,7 +31,9 @@ en `cdp.py`: sobrio también corre en `file://` en el Chromium de pruebas.
   default. Los defaults son los que Diego pidió: los de v0.1, más precisión `normal`, Google
   primero y comandos en inglés (v0.3), y desde 0.3.2 todos los interruptores de estilo menos
   escala de grises y contorno de foco, y `focusPage`, y desde el 2026-11-24 los comandos `pz`
-  (modo oscuro en el sitio), `px` (la hoja de estilo) y `pd` (pausa). Guardar en ajustes escribe el objeto
+  (modo oscuro en el sitio), `px` (la hoja de estilo) y `pd` (pausa). Desde el 2026-12-31 son los ajustes que
+  usa Diego: YouTube con casi todo prendido, saludo a «Patrón», fecha en cuatro idiomas, reloj de 24 horas y
+  pasos de 0.05 en la velocidad. Guardar en ajustes escribe el objeto
   entero, así que un default nuevo no le llega a quien ya guardó: hay que avisarlo. Por eso mismo
   `options.js` no deja tocar los paneles (`inert`) hasta que llega lo guardado, y no aplica lo que
   pidió leer antes de su último cambio: con el disco lento guardaba valores viejos encima
@@ -63,8 +65,7 @@ en `cdp.py`: sobrio también corre en `file://` en el Chromium de pruebas.
   igual: `FILE` hace de host de esa pestaña. Firefox no deja entrar a sus PDFs, y a los archivos del disco,
   solo si alguien le da el permiso. En un sitio excluido, y en lo que muestra en
   iframes, sobrio no hace nada: `siteState` apaga el modo oscuro y la hoja de estilo, y `page.js` les da a los demás
-  scripts los ajustes de `excludedSettings`: YouTube en sus defaults (por eso todos tienen que
-  significar apagado), sin velocidad, sin pausa del autoplay y sin atajos propios; tampoco les pasa
+  scripts los ajustes de `excludedSettings`: YouTube apagado (`YOUTUBE_OFF`, no sus defaults), sin velocidad, sin pausa del autoplay y sin atajos propios; tampoco les pasa
   los enlaces magnet ni la tecla del switcher, así que cada tecla llega primero a la página. Quedan
   dos cosas: el switcher, que abre el atajo o el botón del navegador (sin él no se podría deshacer
   `pe`), y el bloqueo de sitios, que es otra regla. Para que no salga ni la tapa negra, el
@@ -78,6 +79,9 @@ en `cdp.py`: sobrio también corre en `file://` en el Chromium de pruebas.
   respaldo. `switcherKey` son las teclas del atajo del navegador que abre el switcher
   (`"Ctrl+Space"`, como las da `normalizeKeys`; `commandKeys` las convierte): el background las
   escribe al arrancar y cuando Firefox avisa que cambiaron, y tampoco va en el respaldo.
+  El respaldo lleva `settings` entero (YouTube incluido), las listas, la memoria, `blockRules` y `magnet`, a
+  dónde van los enlaces magnet, sin la clave API, porque el archivo es texto plano. Al importarlo se conserva
+  la clave que ya estaba solo si es el mismo servidor, y Firefox pide permiso antes de prenderlo.
 - Atajos, velocidad, aviso y pausa del autoplay solo actúan con eventos `isTrusted`: una página
   no debe poder disparar acciones de la extensión.
 - `proxy.js`, `fonts/` y `fonts.css` no se editan: se regeneran con `tools/vendor-*.py`, que
@@ -260,9 +264,11 @@ en `cdp.py`: sobrio también corre en `file://` en el Chromium de pruebas.
 ## YouTube
 
 Las opciones de `settings.youtube` cubren lo que hace Control Panel for YouTube, con código propio.
-Todas empiezan apagadas, y apagado es `false`, `0`, `'auto'` o una lista vacía: en un sitio excluido
-con `pe`, `page.js` entrega `DEFAULTS.youtube` y la página tiene que quedar como la hizo YouTube
-(`test/settings.test.js` lo revisa).
+Apagado es `false`, `0`, `'auto'` o una lista vacía, y así están todas en `YOUTUBE_OFF`: en un sitio excluido
+con `pe`, `page.js` entrega eso y la página tiene que quedar como la hizo YouTube
+(`test/settings.test.js` lo revisa). Los defaults son otra cosa: `DEFAULTS.youtube` parte de ahí y prende
+muchas. Mientras `storage` no contesta (`noAnswer`), YouTube también recibe `YOUTUBE_OFF`: quien las
+apagó no debe ver un Short mandado a otra página porque el disco tardó.
 
 - Hay cuatro archivos. `youtube.js` es la entrada: recibe los ajustes, pone la hoja de estilo, le
   dice al mundo de la página qué está prendido y sigue los cambios de página de YouTube, que no

@@ -88,7 +88,7 @@ Webbläsare behåller fokus i adressfältet på en ny flik, och inget tillägg k
 
 ### En lugnare YouTube
 
-Inställningar › YouTube har tio grupper med alternativ, och alla startar avstängda: tills du slår på ett lämnas YouTube som det är.
+Inställningar › YouTube har tio grupper med alternativ, många av dem startar påslagna: inga Shorts, inga annonser i flödena, ett bioläge över svart och 1440p. Stäng av de du inte vill ha.
 
 Dölj Shorts, eller öppna dem i den vanliga spelaren. Med Dölj Shorts på öppnas Shorts-flödet Prenumerationer; slå på alternativet för den vanliga spelaren också för att se en enskild Short från en direktlänk. Med Dölj startsidans flöde på öppnas YouTube på Prenumerationer, och knappen Startsida visar fortfarande hela flödet. Logotypen kan också öppna Prenumerationer.
 

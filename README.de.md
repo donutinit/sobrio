@@ -88,7 +88,7 @@ Browser lassen den Fokus in einem neuen Tab in der Adressleiste, und keine Erwei
 
 ### Ein ruhigeres YouTube
 
-Unter Einstellungen › YouTube gibt es zehn Gruppen von Optionen, und alle sind zunächst ausgeschaltet: Solange du keine einschaltest, bleibt YouTube, wie es ist.
+Unter Einstellungen › YouTube gibt es zehn Gruppen von Optionen, und viele davon sind zunächst eingeschaltet: keine Shorts, keine Werbung in den Feeds, ein Kinomodus über Schwarz, 1440p. Schalte die aus, die du nicht willst.
 
 Shorts ausblenden oder sie im regulären Player öffnen. Ist Shorts ausblenden eingeschaltet, öffnet der Shorts-Feed die Abos; schalte zusätzlich die Option für den regulären Player ein, um einen einzelnen Short über einen direkten Link zu sehen. Ist Startseiten-Feed ausblenden eingeschaltet, öffnet YouTube auf den Abos, und die Schaltfläche Startseite öffnet weiterhin den ganzen Feed. Auch das Logo kann die Abos öffnen.
 

@@ -88,7 +88,7 @@ Browsers houden de focus op een nieuw tabblad in de adresbalk, en een extensie k
 
 ### Een rustiger YouTube
 
-Instellingen › YouTube heeft tien groepen opties, en ze staan allemaal uit: zolang je er geen aanzet, blijft YouTube zoals het is.
+Instellingen › YouTube heeft tien groepen opties, en veel daarvan staan aan: geen Shorts, geen advertenties in de feeds, een theatermodus over zwart, 1440p. Zet uit wat je niet wilt.
 
 Shorts verbergen, of ze openen in de gewone speler. Met Shorts verbergen aan, opent de Shorts-feed Abonnementen; zet ook de optie voor de gewone speler aan om één Short via een directe link te bekijken. Met De startfeed verbergen aan, opent YouTube op Abonnementen, en de knop Home opent nog steeds de volledige feed. Het logo kan ook Abonnementen openen.
 

@@ -88,7 +88,7 @@ Prohlížeče drží zaměření v adresním řádku na nové kartě a žádné 
 
 ### Tišší YouTube
 
-Nastavení › YouTube má deset skupin voleb a všechny jsou ve výchozím stavu vypnuté: dokud některou nezapnete, YouTube zůstane takový, jaký je.
+Nastavení › YouTube má deset skupin voleb, a mnohé z nich jsou zapnuté od začátku: bez Shorts, bez reklam v feedech, režim kina přes černé pozadí, 1440p. Vypněte ty, které nechcete.
 
 Skrýt Shorts, nebo je otevírat v běžném přehrávači. Když je zapnuté Skrýt Shorts, feed Shorts otevře Odběry; zapněte i možnost běžného přehrávače, chcete-li sledovat jeden Short z přímého odkazu. Když je zapnuté Skrýt domovskou stránku, YouTube se po otevření rovnou ukáže na Odběrech a tlačítko Domů stále otevírá celý feed. Logo může otevírat také Odběry.
 

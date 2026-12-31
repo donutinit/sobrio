@@ -88,7 +88,7 @@ Browserele păstrează focusul în bara de adrese pe o filă nouă, iar nicio ex
 
 ### Un YouTube mai liniștit
 
-Setări › YouTube are zece grupuri de opțiuni, iar toate sunt dezactivate la început: până nu pornești una, YouTube rămâne cum este.
+Setări › YouTube are zece grupuri de opțiuni, iar multe dintre ele sunt activate de la început: fără Shorts, fără reclame în fluxuri, modul teatru peste negru, 1440p. Dezactivează-le pe cele pe care nu le vrei.
 
 Ascunde Shorts sau deschide-le în playerul obișnuit. Cu Ascunde Shorts pornit, fluxul de Shorts deschide Abonamente; activează și opțiunea playerului obișnuit ca să vezi un singur Short dintr-un link direct. Cu Ascunde fluxul Acasă pornit, deschiderea YouTube ajunge la Abonamente, iar butonul Acasă tot deschide fluxul complet. Logo-ul poate deschide și el Abonamente.
 

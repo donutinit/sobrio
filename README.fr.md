@@ -88,7 +88,7 @@ Les navigateurs gardent le focus dans la barre d'adresse sur un nouvel onglet, e
 
 ### Un YouTube plus calme
 
-Paramètres › YouTube compte dix groupes d'options, et tous commencent désactivés : tant que vous n'en activez pas un, YouTube reste tel quel.
+Paramètres › YouTube compte dix groupes d'options, et beaucoup sont activés dès le départ : pas de Shorts, pas de publicités dans les fils, un mode cinéma sur fond noir, 1440p. Désactivez ceux que vous ne voulez pas.
 
 Masquez les Shorts, ou ouvrez-les dans le lecteur classique. Avec *Masquer les Shorts* activé, le fil des Shorts ouvre les abonnements ; activez aussi l'option du lecteur classique pour regarder un seul Short depuis un lien direct. Avec *Masquer le fil d’accueil* activé, ouvrir YouTube mène aux abonnements, et le bouton Accueil ouvre toujours le fil complet. Le logo peut aussi ouvrir les abonnements.
 

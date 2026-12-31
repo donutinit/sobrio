@@ -88,7 +88,7 @@ Peramban menyimpan fokus di bilah alamat pada tab baru, dan ekstensi tidak bisa 
 
 ### YouTube yang lebih tenang
 
-Pengaturan › YouTube memiliki sepuluh grup opsi, dan semuanya mati di awal: sampai kamu menyalakan satu, YouTube tetap seperti adanya.
+Pengaturan › YouTube memiliki sepuluh grup opsi, dan banyak di antaranya sudah menyala: tanpa Shorts, tanpa iklan di feed, mode teater di atas latar hitam, 1440p. Matikan yang tidak kamu inginkan.
 
 Sembunyikan Shorts, atau buka di pemutar biasa. Dengan Sembunyikan Shorts menyala, feed Shorts membuka Subscription; nyalakan juga opsi pemutar biasa untuk menonton satu Short dari tautan langsung. Dengan Sembunyikan feed Beranda menyala, membuka YouTube langsung ke Subscription, dan tombol Beranda tetap membuka feed lengkap. Logo juga bisa membuka Subscription.
 

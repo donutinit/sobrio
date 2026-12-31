@@ -2,6 +2,41 @@
 // theme hook, Dark Reader's theme and media speed. Loaded by content scripts, extension
 // pages and the background; node --test gets the same functions through module.exports.
 (() => {
+  // Every YouTube option off: false, 0, 'auto' or an empty list. YouTube as it comes, which is what an
+  // excluded site gets (excludedSettings), and an option whose parent is off (youtubeInEffect).
+  const YOUTUBE_OFF = {
+    hideSponsored: false, hideMerch: false, hidePremium: false, hideInterruptions: false,
+    cleanFeeds: false, cleanSearch: false, hideMixes: false, hidePlaylists: false, hideMovies: false,
+    hideUpcoming: false, hideLive: false, hideStreamed: false, hideMembers: false,
+    hideCollaborations: false, hideLowViews: false, hideDubbed: false, watchedPercent: 0,
+    hideDismissed: false, hideChannels: false, hiddenChannels: [],
+    limitFeeds: false, listHome: false, listSubscriptions: false, listChannelHeaders: false,
+    gridColumns: 0, searchSize: 'auto', fullTitles: false, separateViews: false, hideViewsIcon: false,
+    hideBadges: false, pausePreviews: false, hidePlaceholders: false,
+    hideShorts: false, watchShorts: false, shortsColumns: 0, shortsHover: false, shortsActions: false,
+    shortsRelated: false, shortsMusic: false, shortsRemix: false, shortsNoLoop: false, shortsNoScroll: false,
+    videoQuality: 'auto', stopNext: false, continuePlayback: false, originalAudio: false,
+    stableVolumeOff: false, hideAiChapters: false, noNumberSeek: false,
+    classicControls: false, controlsBackground: 'auto', compactPlay: false, ambientOff: false,
+    hideNext: false, hideJumpAhead: false, restoreMini: false, cornerFullscreen: false,
+    seekControls: false, hideSeekIndicator: false, hideWatermark: false, hideEndCards: false,
+    hideEndVideos: false, fullscreenControls: false, fullscreenLikes: false, fullscreenActions: false,
+    fullscreenTitle: false, fullscreenMore: false,
+    alwaysTheater: false, theater: false, wideTheater: false, theaterHeader: false, compactTheater: false,
+    restoreWatch: false, hideRelated: false, relatedBelow: false, smallRelated: false,
+    collapseSidebar: false, expandDescription: false, trimMetadata: false, hideInfo: false,
+    hideAiSummary: false, hideAsk: false, hideShare: false, hideComments: false, hideGifs: false,
+    hideChat: false, fullscreenChat: false, hidePrompts: false, snapshot: false, snapshotFormat: 0,
+    transcript: false,
+    hideHome: false, subscriptionsLogo: false, prioritizeSubscriptions: false, guideYouFirst: false,
+    guideYouLinks: false, tidyGuide: false, hideGuideSubscriptions: false, hideCategories: false,
+    hideLatest: false, hideVoice: false, hideCreate: false, hideNotifications: false,
+    nativeTheme: 'auto', plainTitles: false, quietHover: false, plainProgress: false,
+    channelVideos: false, wideChannel: false, hideChannelBanner: false, pauseChannelTrailer: false,
+    embedShare: false, embedPause: false, mobileGrid: false, hideOpenApp: false, hideExplore: false,
+    backgroundPlayback: false,
+  };
+
   const DEFAULTS = {
     css: {
       corners: true, shadows: true, blur: true, animations: true, youtubePlayer: true,
@@ -20,44 +55,27 @@
       commandNames: { dark: 'pz', css: 'px', exclude: 'pe', pause: 'pd', settings: 'settings' },
     },
     newtab: {
-      style: 'editorial', locales: [], clock: 'auto', date: true, time: true, switcher: true,
-      layout: 'clasico', greeting: false, name: '', focusPage: true,
+      style: 'editorial', locales: ['en', 'de', 'es', 'fr'], clock: '24', date: true, time: true, switcher: true,
+      layout: 'clasico', greeting: true, name: 'Patrón', focusPage: true,
       customTimeFont: '', customDateFont: '', customTimeWeight: 300,
     },
-    speed: { enabled: true, speed: 1, step: 0.1, shortcuts: true, rules: [] },
+    speed: { enabled: true, speed: 1, step: 0.05, shortcuts: true, rules: [] },
     media: { pauseAutoplay: false },
-    // Off is false, 0, 'auto' or an empty list: an excluded site gets these (excludedSettings).
     youtube: {
-      hideSponsored: false, hideMerch: false, hidePremium: false, hideInterruptions: false,
-      cleanFeeds: false, cleanSearch: false, hideMixes: false, hidePlaylists: false, hideMovies: false,
-      hideUpcoming: false, hideLive: false, hideStreamed: false, hideMembers: false,
-      hideCollaborations: false, hideLowViews: false, hideDubbed: false, watchedPercent: 0,
-      hideDismissed: false, hideChannels: false, hiddenChannels: [],
-      limitFeeds: false, listHome: false, listSubscriptions: false, listChannelHeaders: false,
-      gridColumns: 0, searchSize: 'auto', fullTitles: false, separateViews: false, hideViewsIcon: false,
-      hideBadges: false, pausePreviews: false, hidePlaceholders: false,
-      hideShorts: false, watchShorts: false, shortsColumns: 0, shortsHover: false, shortsActions: false,
-      shortsRelated: false, shortsMusic: false, shortsRemix: false, shortsNoLoop: false, shortsNoScroll: false,
-      videoQuality: 'auto', stopNext: false, continuePlayback: false, originalAudio: false,
-      stableVolumeOff: false, hideAiChapters: false, noNumberSeek: false,
-      classicControls: false, controlsBackground: 'auto', compactPlay: false, ambientOff: false,
-      hideNext: false, hideJumpAhead: false, restoreMini: false, cornerFullscreen: false,
-      seekControls: false, hideSeekIndicator: false, hideWatermark: false, hideEndCards: false,
-      hideEndVideos: false, fullscreenControls: false, fullscreenLikes: false, fullscreenActions: false,
-      fullscreenTitle: false, fullscreenMore: false,
-      alwaysTheater: false, theater: false, wideTheater: false, theaterHeader: false, compactTheater: false,
-      restoreWatch: false, hideRelated: false, relatedBelow: false, smallRelated: false,
-      collapseSidebar: false, expandDescription: false, trimMetadata: false, hideInfo: false,
-      hideAiSummary: false, hideAsk: false, hideShare: false, hideComments: false, hideGifs: false,
-      hideChat: false, fullscreenChat: false, hidePrompts: false, snapshot: false, snapshotFormat: 0,
-      transcript: false,
-      hideHome: false, subscriptionsLogo: false, prioritizeSubscriptions: false, guideYouFirst: false,
-      guideYouLinks: false, tidyGuide: false, hideGuideSubscriptions: false, hideCategories: false,
-      hideLatest: false, hideVoice: false, hideCreate: false, hideNotifications: false,
-      nativeTheme: 'auto', plainTitles: false, quietHover: false, plainProgress: false,
-      channelVideos: false, wideChannel: false, hideChannelBanner: false, pauseChannelTrailer: false,
-      embedShare: false, embedPause: false, mobileGrid: false, hideOpenApp: false, hideExplore: false,
-      backgroundPlayback: false,
+      ...YOUTUBE_OFF,
+      hideSponsored: true, hideMerch: true, hidePremium: true, hideInterruptions: true,
+      cleanFeeds: true, cleanSearch: true, hideMovies: true, hideMembers: true,
+      gridColumns: 4, fullTitles: true, separateViews: true, pausePreviews: true,
+      hideShorts: true, watchShorts: true, shortsActions: true, shortsRelated: true, shortsMusic: true,
+      shortsRemix: true, shortsNoLoop: true, shortsNoScroll: true,
+      videoQuality: '1440', continuePlayback: true, originalAudio: true, stableVolumeOff: true, hideAiChapters: true,
+      classicControls: true, compactPlay: true, ambientOff: true, hideNext: true, hideJumpAhead: true,
+      hideWatermark: true, hideEndCards: true, hideEndVideos: true, plainProgress: true,
+      fullscreenControls: true, fullscreenLikes: true, fullscreenActions: true, fullscreenTitle: true, fullscreenMore: true,
+      alwaysTheater: true, theater: true, smallRelated: true, expandDescription: true, trimMetadata: true,
+      hideInfo: true, hideAiSummary: true, hideAsk: true, hideShare: true,
+      subscriptionsLogo: true, prioritizeSubscriptions: true, hideGuideSubscriptions: true, hideLatest: true,
+      hideVoice: true, hideNotifications: true, plainTitles: true, quietHover: true,
     },
     exceptions: { local: true },
     shortcuts: [],
@@ -236,7 +254,7 @@
   const youtubeCounts = (youtube, key) => !YOUTUBE_UNDER[key] || YOUTUBE_UNDER[key].some((other) => youtube[other]);
   function youtubeInEffect(youtube) {
     return Object.fromEntries(Object.entries(youtube)
-      .map(([key, value]) => [key, youtubeCounts(youtube, key) ? value : DEFAULTS.youtube[key]]));
+      .map(([key, value]) => [key, youtubeCounts(youtube, key) ? value : YOUTUBE_OFF[key]]));
   }
 
   // The path of a YouTube channel, from its address, that same path or its @name. '' for the rest.
@@ -447,7 +465,7 @@
   function excludedSettings(settings) {
     return {
       ...settings,
-      youtube: structuredClone(DEFAULTS.youtube),
+      youtube: structuredClone(YOUTUBE_OFF),
       speed: { ...settings.speed, enabled: false },
       media: { ...settings.media, pauseAutoplay: false },
       shortcuts: [],
@@ -755,7 +773,7 @@
   }
 
   const api = {
-    DEFAULTS, DEFAULT_ANIM_OFF, DEFAULT_EXCLUDED, excludedList, PAGE_KEYS, ACTIONS, PAUSE_MINUTES, PAUSE_MAX, pauseLeft, isCommandWord, mergeSettings, makeBackup, readBackup, backupDetails, hostMatches, normalizePattern, matchingPatterns, siteState, excludedSettings, excludedMatches, FILE, isFile, isLocalHost,
+    DEFAULTS, YOUTUBE_OFF, DEFAULT_ANIM_OFF, DEFAULT_EXCLUDED, excludedList, PAGE_KEYS, ACTIONS, PAUSE_MINUTES, PAUSE_MAX, pauseLeft, isCommandWord, mergeSettings, makeBackup, readBackup, backupDetails, hostMatches, normalizePattern, matchingPatterns, siteState, excludedSettings, excludedMatches, FILE, isFile, isLocalHost,
     parseThemeHook, storeThemeHook, roundCorners, squircleCorner, squircleBorder, squircleClip, darkTheme, desiredSpeed, stepSpeed, classifyRateChange, speedKey,
     normalizeKeys, commandKeys, isValidShortcutKeys, cleanUrl, toggledPatterns, snapSpeed,
     YOUTUBE_UNDER, youtubeCounts, youtubeInEffect, channelPath,

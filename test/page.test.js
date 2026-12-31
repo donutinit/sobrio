@@ -149,10 +149,12 @@ async function open({
   context.window = context.top = context;
   if (frame) Object.assign(context, { top: {}, innerWidth: 300, innerHeight: 200 });
   vm.runInNewContext(source, context);
+  const given = [];
+  context.sobrio.onSettings((next) => given.push(next));
   if (early) events[early[0]].forEach((listener) => listener({ type: early[0], target: early[1] }));
   await settled();
   return {
-    calls, asked, places, document, links, observers,
+    calls, asked, given, places, document, links, observers,
     waits: () => observers.size + ['load', 'readystatechange', 'visibilitychange'].flatMap((type) => [...(events[type] ?? [])]).filter((listener) => !once.has(listener)).length,
     pass: (ms) => { now += ms; },
     paint: () => { painted = true; },
@@ -518,6 +520,20 @@ test('storage that takes long: the defaults go first, and what it says after', a
   const paper = await slow({ light: true });
   await moment();
   assert.deepEqual([paper.calls, paper.covered()], [[], false], 'with nothing covered there is no hurry');
+});
+
+test('storage that takes long: the options of YouTube wait for it', async () => {
+  const { YOUTUBE_OFF, DEFAULTS } = settings;
+  let arrive;
+  const hostname = 'www.youtube.com';
+  const page = await open({ hostname, stored: { settings: { youtube: { watchShorts: false } } }, answer: new Promise((resolve) => { arrive = resolve; }) });
+  await moment();
+  assert.deepEqual(page.given.map(({ youtube }) => youtube), [YOUTUBE_OFF], 'the person may have them off');
+  arrive();
+  await settled();
+  assert.deepEqual([page.given.at(-1).youtube.watchShorts, page.given.at(-1).youtube.hideShorts], [false, true]);
+  // Nothing saved yet, which storage says at once: the defaults.
+  assert.deepEqual((await open({ hostname })).given.at(-1).youtube, DEFAULTS.youtube);
 });
 
 test('in Firefox a page that goes away for good lets go of what Dark Reader knew of it', async () => {

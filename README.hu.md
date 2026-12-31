@@ -88,7 +88,7 @@ A böngészők új lapon a címsorban tartják a fókuszt, és egy kiterjesztés
 
 ### Nyugodtabb YouTube
 
-A Beállítások › YouTube menüpontban tíz csoport beállítás található, és mindegyik ki van kapcsolva: amíg be nem kapcsolsz egyet, a YouTube változatlan marad.
+A Beállítások › YouTube menüpontban tíz csoport beállítás található, és sok közülük alapból be van kapcsolva: nincsenek Shorts-videók, nincsenek hirdetések a feedekben, mozi mód fekete háttéren, 1440p. Kapcsold ki azokat, amelyekre nincs szükséged.
 
 Elrejtheted a Shorts-videókat, vagy megnyithatod őket a normál lejátszóban. A Shorts-videók elrejtése mellett a Shorts-feed a Feliratkozásokra visz; ha egy Shorts-videót közvetlen hivatkozásból szeretnél megnézni, a normál lejátszó beállítását is be kell kapcsolnod. A kezdőlap feedjének elrejtése bekapcsolása mellett a YouTube megnyitásakor a Feliratkozások jelennek meg, a Kezdőlap gomb pedig továbbra is a teljes feedet nyitja meg. A logó is megnyithatja a Feliratkozásokat.
 

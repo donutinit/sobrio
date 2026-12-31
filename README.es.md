@@ -88,7 +88,7 @@ Los navegadores mantienen el foco en la barra de direcciones en una pestaña nue
 
 ### Un YouTube más tranquilo
 
-Ajustes › YouTube tiene diez grupos de opciones, y todas empiezan apagadas: mientras no las prendas, YouTube queda como está.
+Ajustes › YouTube tiene diez grupos de opciones, y muchas empiezan prendidas: sin Shorts, sin anuncios en los feeds, un modo cine sobre negro y 1440p. Apaga las que no quieras.
 
 Oculta los Shorts, o ábrelos en el reproductor normal. Con Ocultar Shorts prendido, el feed de Shorts abre Suscripciones; prende también la opción Abrir Shorts en el reproductor normal para ver un solo Short desde un enlace directo. Con Ocultar el feed de Inicio prendido, al abrir YouTube llegas a Suscripciones, y el botón Inicio sigue abriendo el feed completo. El logo también puede abrir Suscripciones.
 
