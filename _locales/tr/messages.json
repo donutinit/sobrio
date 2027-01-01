@@ -144,6 +144,12 @@
   "fromTheme": {
     "message": "temadan (userContent.css)"
   },
+  "liveTheme": {
+    "message": "Temayı anında değiştir"
+  },
+  "liveThemeHint": {
+    "message": "Bu bilgisayardaki bir program (native messaging sunucusu sobrio.theme) tema değiştiğinde sobrio'ya haber verir: siteler, sobrio'nun sayfaları ve tarayıcının kendisi yeniden başlatmadan yeni renkleri alır. sobrio bu programa hiçbir şey göndermez. Bu program yoksa bu ayar bir şey yapmaz."
+  },
   "darkEnabled": {
     "message": "Siteleri karart"
   },

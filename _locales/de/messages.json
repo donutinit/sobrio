@@ -144,6 +144,12 @@
   "fromTheme": {
     "message": "aus dem Design (userContent.css)"
   },
+  "liveTheme": {
+    "message": "Design sofort ändern"
+  },
+  "liveThemeHint": {
+    "message": "Ein Programm auf diesem Rechner (der native messaging host sobrio.theme) meldet sobrio, wenn sich das Design ändert: Websites, die Seiten von sobrio und der Browser selbst übernehmen die neuen Farben ohne Neustart. sobrio schickt ihm nichts. Ohne dieses Programm bewirkt das nichts."
+  },
   "darkEnabled": {
     "message": "Websites dunkel machen"
   },

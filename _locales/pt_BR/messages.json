@@ -144,6 +144,12 @@
   "fromTheme": {
     "message": "do tema (userContent.css)"
   },
+  "liveTheme": {
+    "message": "Trocar o tema ao vivo"
+  },
+  "liveThemeHint": {
+    "message": "Um programa neste computador (o host de native messaging sobrio.theme) avisa o sobrio quando o tema muda: os sites, as páginas do sobrio e o próprio navegador pegam as cores novas sem reiniciar. O sobrio não envia nada para ele. Sem esse programa, isso não faz nada."
+  },
   "darkEnabled": {
     "message": "Escurecer os sites"
   },

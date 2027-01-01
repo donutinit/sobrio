@@ -144,6 +144,12 @@
   "fromTheme": {
     "message": "테마에서 가져옴 (userContent.css)"
   },
+  "liveTheme": {
+    "message": "테마를 실시간으로 바꾸기"
+  },
+  "liveThemeHint": {
+    "message": "이 컴퓨터에서 실행되는 프로그램(native messaging 호스트 sobrio.theme)이 테마가 바뀌면 sobrio에 알려 줍니다. 그러면 사이트, sobrio의 페이지, 브라우저 자체가 브라우저를 껐다 켜지 않고도 곧바로 새 색을 받습니다. sobrio는 그 프로그램에 아무것도 보내지 않습니다. 그 프로그램이 없으면 이 기능은 아무 일도 하지 않습니다."
+  },
   "darkEnabled": {
     "message": "사이트를 어둡게 표시"
   },

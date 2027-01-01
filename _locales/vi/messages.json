@@ -144,6 +144,12 @@
   "fromTheme": {
     "message": "từ giao diện (userContent.css)"
   },
+  "liveTheme": {
+    "message": "Đổi giao diện trực tiếp"
+  },
+  "liveThemeHint": {
+    "message": "Một chương trình trên máy tính này (máy chủ native messaging sobrio.theme) báo cho sobrio biết khi giao diện thay đổi. Khi đó các trang web, các trang của sobrio và chính trình duyệt nhận màu mới ngay, không cần khởi động lại. sobrio không gửi gì cho chương trình đó. Nếu không có chương trình này thì tính năng không làm gì cả."
+  },
   "darkEnabled": {
     "message": "Làm tối các trang web"
   },

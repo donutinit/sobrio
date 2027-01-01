@@ -144,6 +144,12 @@
   "fromTheme": {
     "message": "来自主题（userContent.css）"
   },
+  "liveTheme": {
+    "message": "实时更改主题"
+  },
+  "liveThemeHint": {
+    "message": "电脑上的一个 native messaging 程序（sobrio.theme）会在主题变化时通知 sobrio：网站、sobrio 的页面和浏览器本身无需重启，就会换上新颜色。sobrio 不向它发送任何内容。没有这个程序，此选项不起作用。"
+  },
   "darkEnabled": {
     "message": "让网站变为深色"
   },

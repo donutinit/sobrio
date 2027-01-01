@@ -11,7 +11,7 @@ rm -f "$out"
 zip -q -r "$out" LICENSE THIRD_PARTY_NOTICES.md manifest.json _locales icons/icon-*.png popup.html \
   boot.js settings.js style.js darkreader.js proxy.js detector.js page.js light.js excluded.js toast.js speed.js shortcuts.js magnet.js \
   youtube.js youtube-ui.js youtube-tools.js youtube-player.js blocking.js blocking-background.js blocking-page.js blocked.html blocked.js blocked.css \
-  background.js guard.js match.js icons.js switcher-css.js switcher.js popup.js options.html options.css options.js \
+  background.js theme-live.js theme-page.js guard.js match.js icons.js switcher-css.js switcher.js popup.js options.html options.css options.js \
   newtab.html newtab.css newtab-start.js newtab.js clock.js fonts.css fonts stats.js welcome.html welcome.css welcome.js
 cp "$out" "dist/sobrio-$version.xpi"
 # Firefox and LibreWolf open the home page on start and in new windows, not the new tab: the xpi

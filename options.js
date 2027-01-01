@@ -1,6 +1,6 @@
 // The settings page. Saved changes apply live in open tabs.
 (() => {
-  const { mergeSettings, normalizePattern, storeThemeHook, DEFAULT_ANIM_OFF, DEFAULT_EXCLUDED, excludedList, isCommandWord, makeBackup, readBackup, backupDetails, ACTIONS, normalizeKeys, isValidShortcutKeys, roundCorners, squircleBorder, squircleClip, YOUTUBE_UNDER, youtubeCounts, channelPath } = sobrio.settings;
+  const { mergeSettings, normalizePattern, DEFAULT_ANIM_OFF, DEFAULT_EXCLUDED, excludedList, isCommandWord, makeBackup, readBackup, backupDetails, ACTIONS, normalizeKeys, isValidShortcutKeys, roundCorners, squircleBorder, squircleClip, YOUTUBE_UNDER, youtubeCounts, channelPath } = sobrio.settings;
   const { ENGINES, allEngines, shortUrl } = sobrio.match;
   const { weightOf, fromStorage: readStats } = sobrio.stats;
   const t = (key, ...substitutions) => chrome.i18n.getMessage(key, substitutions) || key;
@@ -161,6 +161,31 @@
       value.textContent = current || t('auto');
       node.classList.toggle('off', Boolean(dependsOn) && !get(dependsOn));
     });
+    return node;
+  }
+
+  // The live theme (theme-live.js). The switch is the permission itself, which the browser's own page of
+  // the extension gives and takes too.
+  function liveThemeRow() {
+    const native = { permissions: ['nativeMessaging'] };
+    const input = el('input', { id: 'live-theme', type: 'checkbox', className: 'switch' });
+    const node = row(input.id, 'liveTheme', [input]);
+    node.querySelector('label').append(el('span', { className: 'hint', textContent: t('liveThemeHint') }));
+    const show = async () => {
+      input.checked = await chrome.permissions.contains(native);
+    };
+    input.addEventListener('change', async () => {
+      try {
+        // Firefox only asks inside the click: nothing may be awaited before this.
+        await (input.checked ? chrome.permissions.request(native) : chrome.permissions.remove(native));
+      } catch (error) {
+        console.warn('sobrio: cannot change the permission of the live theme', error);
+      }
+      show();
+    });
+    chrome.permissions.onAdded.addListener(show);
+    chrome.permissions.onRemoved.addListener(show);
+    show();
     return node;
   }
 
@@ -996,6 +1021,7 @@
         colorRow('dark.background', 'darkBackground', 'background', { dependsOn: 'dark.enabled' }),
         colorRow('dark.text', 'darkText', 'text', { dependsOn: 'dark.enabled' }),
         colorRow('dark.selection', 'darkSelection', 'selection', { auto: true, dependsOn: 'dark.enabled' }),
+        ...(chrome.theme ? [liveThemeRow()] : []), // Chrome has no theme API
       ]),
       panel('exceptions', () => [
         switchRow('exceptions.local', 'exceptionsLocal', { hint: 'exceptionsLocalHint' }),
@@ -1157,9 +1183,6 @@
   document.title = `sobrio · ${t('settingsTitle')}`;
   const stored = chrome.storage.local.get(KEYS); // asked for first: it comes while the page is built
   build();
-  const style = getComputedStyle(document.documentElement);
-  // A theme hook that changed since the background read it: the listener below hears of it.
-  storeThemeHook((name) => style.getPropertyValue(name)).catch(() => {});
   stored.then(apply);
   // Every change comes back here, the ones made here too. An answer asked for before the last of those
   // would undo it on the page, and the next one would save that: it is asked for again.

@@ -117,7 +117,7 @@ Código y documentación: https://github.com/donutinit/sobrio
 ## Notes for reviewers
 
 ```
-sobrio has no build step: every file in the package is the source as written, except:
+No build step: every file in the package is the source as written, except:
 
 1. darkreader.js is the "darkreader" npm package, version 4.9.135, file package/darkreader.js,
    not minified, plus tools/darkreader.patch (its changes are marked "sobrio:"): it reads
@@ -125,8 +125,8 @@ sobrio has no build step: every file in the package is the source as written, ex
    tints grays lightly in light mode.
    Tarball: https://registry.npmjs.org/darkreader/-/darkreader-4.9.135.tgz
    sha256 of the npm file: 6bc5cb7bc3dd4014902a73898cfad95e07474755d64abbfe9e7bac02c2f59937
-   tools/vendor-darkreader.py downloads it, checks its integrity and patches it;
-   test/darkreader.test.js undoes the patch and checks that sha256. License: MIT
+   tools/vendor-darkreader.py downloads, checks and patches it; test/darkreader.test.js
+   undoes the patch and checks that sha256. License: MIT
    (THIRD_PARTY_NOTICES.md). boot.js gives the bundle an AMD define; page.js runs its code
    when dark mode first turns on.
 
@@ -135,26 +135,28 @@ sobrio has no build step: every file in the package is the source as written, ex
    "MAIN"); without it Dark Reader polls every stylesheet on every frame.
 
 3. fonts/*.woff2 and fonts.css are Instrument Serif, Inter, IBM Plex Mono and EB Garamond from
-   Fontsource, unchanged (SIL Open Font License, in fonts/).
+   Fontsource, unchanged (SIL OFL, in fonts/).
 
 Permissions:
-- <all_urls> and the content scripts: the stylesheet and dark mode apply to every site; the
+- <all_urls> and the content scripts: styles and dark mode apply to every site; the
   switcher waits in each top frame for Ctrl+Space.
-- scripting: opens the switcher from the address bar, iframes and tabs older than the
-  install; registers light.js for a light theme and excluded.js on excluded sites.
-- bookmarks: the switcher searches the person's bookmarks.
-- storage: settings, exceptions, the switcher's memory and which hosts were seen dark or light
+- scripting: opens the switcher where its content script cannot; registers light.js for a light
+  theme and excluded.js on excluded sites.
+- bookmarks: the switcher searches them.
+- storage: settings, exceptions, the switcher's memory and hosts seen dark or light
   (storage.local); the bookmark list (storage.session).
+- theme, nativeMessaging (optional, Settings > Dark mode): sobrio.theme, a program the person
+  installs, sends colors for theme.update() and the pages. It is sent nothing.
 
 Network: guard.js limits Dark Reader fetches to CSS and images over HTTP(S), 5 MB, no cookies,
 and redirects to public HTTPS hosts. User CSS can request URLs. Opt-in magnet forwarding
 (Settings > Media) sends a clicked link and optional key to the user's HTTPS qBittorrent server.
 No cookies or redirects.
 
-A real install (not temporary, per management.getSelf()) opens welcome.html once.
+A real install (management.getSelf()) opens welcome.html once.
 
-scripts/pack.sh adds chrome_settings_overrides.homepage (the new tab as home page), the only
-difference from the repository's manifest.json.
+scripts/pack.sh only adds chrome_settings_overrides.homepage (the new tab as home page) to
+the repository's manifest.json.
 
 youtube-player.js runs in the page's world on youtube.com, for the settings that are on, in an
 attribute of <html>. Through YouTube's own objects it sets the quality, audio track, stable
@@ -162,7 +164,7 @@ volume and theme, drops automatic chapters from the page's data, asks for the pr
 controls, changes where some clicks lead (a Short, a Mix, a channel) and keeps m.youtube.com
 playing when hidden. No requests of its own.
 
-Site shortcuts pressed in an iframe run in the top frame (tabs.sendMessage, frameId 0).
+Site shortcuts in an iframe run in the top frame (tabs.sendMessage).
 
 To try it: open any site (it turns black), press Ctrl+Space, type a bookmark's name or pz.
 Source and tests: https://github.com/donutinit/sobrio (node --test).

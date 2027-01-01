@@ -144,6 +144,12 @@
   "fromTheme": {
     "message": "from the theme (userContent.css)"
   },
+  "liveTheme": {
+    "message": "Change the theme live"
+  },
+  "liveThemeHint": {
+    "message": "A program on this computer (the native messaging host sobrio.theme) tells sobrio when the theme changes: websites, sobrio's pages and the browser itself take the new colors without a restart. sobrio sends it nothing. Without that program, this does nothing."
+  },
   "darkEnabled": {
     "message": "Turn sites dark"
   },

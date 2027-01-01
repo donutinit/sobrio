@@ -144,6 +144,12 @@
   "fromTheme": {
     "message": "a témából (userContent.css)"
   },
+  "liveTheme": {
+    "message": "Téma váltása élőben"
+  },
+  "liveThemeHint": {
+    "message": "Egy program ezen a gépen (a sobrio.theme nevű native messaging gazdaprogram) értesíti a sobriót, ha a téma változik: a webhelyek, a sobrio oldalai és maga a böngésző újraindítás nélkül veszik át az új színeket. A sobrio semmit sem küld neki. E nélkül a program nélkül nem történik semmi."
+  },
   "darkEnabled": {
     "message": "Sötétítse a webhelyeket"
   },

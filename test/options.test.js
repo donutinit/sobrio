@@ -31,13 +31,16 @@ function element(tag) {
 
 // The settings page over storage that answers when told, as it does with the disk busy: answer(1) lets go
 // the first thing asked for, and answer() everything until nothing more is asked.
-async function open({ stored = {}, hash = '', consent, allow = true } = {}) {
+// theme: the browser has a theme API, as Firefox does; given: the optional permissions it has.
+async function open({ stored = {}, hash = '', consent, allow = true, theme, given = [] } = {}) {
   const saved = structuredClone(stored);
   const heard = [];
   const waiting = [];
   const main = element('main');
   const files = [];
   const requests = [];
+  const changed = [];
+  const change = (list) => { given = list; for (const listener of changed) listener({}); };
   const context = vm.createContext({
     console, setTimeout, clearTimeout, location: { hash },
     URL: Object.assign(class extends URL {}, { createObjectURL: () => 'blob:', revokeObjectURL() {} }),
@@ -53,8 +56,17 @@ async function open({ stored = {}, hash = '', consent, allow = true } = {}) {
       runtime: { getManifest: () => ({ version: '1' }) },
       permissions: {
         getAll: async () => ({ origins: [], ...(consent && { data_collection: consent }) }),
-        request: async (what) => { requests.push(JSON.parse(JSON.stringify(what))); return allow; },
+        request: async (what) => {
+          requests.push(JSON.parse(JSON.stringify(what)));
+          if (allow && what.permissions) change([...given, ...what.permissions]);
+          return allow;
+        },
+        remove: async ({ permissions }) => change(given.filter((one) => !permissions.includes(one))),
+        contains: async ({ permissions }) => permissions.every((one) => given.includes(one)),
+        onAdded: { addListener: (listener) => changed.push(listener) },
+        onRemoved: { addListener: (listener) => changed.push(listener) },
       },
+      ...(theme && { theme: {} }),
       storage: {
         onChanged: { addListener: (listener) => heard.push(listener) },
         local: {
@@ -74,7 +86,8 @@ async function open({ stored = {}, hash = '', consent, allow = true } = {}) {
   for (const [filename, text] of code) vm.runInContext(text, context, { filename });
   await wait(5);
   return {
-    saved, files, requests,
+    saved, files, requests, change,
+    live: () => main.all().find((node) => node.id === 'live-theme'),
     named: (text) => main.all().find((node) => node.textContent === text),
     picker: () => main.all().find((node) => node.type === 'file'),
     details: () => main.all().find((node) => node.className === 'backup-details').children.map((node) => node.textContent),
@@ -211,4 +224,34 @@ test('a backup keeps the key saved here for the same server only, and nothing is
     const { saved, requests } = await into(magnet);
     assert.deepEqual([saved.qbit.address, saved.magnetEnabled, requests.length], ['https://qbit.example', true, 0]);
   }
+});
+
+test('the live theme: the switch is the permission, asked for in the click itself', async () => {
+  const page = await open({ theme: true, hash: '#dark' });
+  await page.answer();
+  assert.equal(page.live().checked, false);
+  click(page.live());
+  assert.deepEqual(page.requests, [{ permissions: ['nativeMessaging'] }], 'nothing was waited for first');
+  await wait(1);
+  assert.equal(page.live().checked, true);
+  page.change([]); // taken back in the browser's own page
+  await wait(1);
+  assert.equal(page.live().checked, false);
+  page.change(['nativeMessaging']);
+  await wait(1);
+  click(page.live());
+  await wait(1);
+  assert.deepEqual([page.live().checked, page.requests.length], [false, 1], 'turned off, it is given back');
+  assert.equal('theme' in page.saved, false, 'opening the settings does not write the theme');
+});
+
+test('the live theme: refused, the switch goes back; without a theme API there is none', async () => {
+  const refused = await open({ theme: true, hash: '#dark', allow: false });
+  await refused.answer();
+  click(refused.live());
+  await wait(1);
+  assert.equal(refused.live().checked, false);
+  const chrome = await open({ hash: '#dark' });
+  await chrome.answer();
+  assert.equal(chrome.live(), undefined);
 });

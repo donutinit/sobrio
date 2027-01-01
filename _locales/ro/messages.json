@@ -144,6 +144,12 @@
   "fromTheme": {
     "message": "din temă (userContent.css)"
   },
+  "liveTheme": {
+    "message": "Schimbă tema imediat"
+  },
+  "liveThemeHint": {
+    "message": "Un program de pe acest calculator (programul de native messaging sobrio.theme) îi spune lui sobrio când se schimbă tema: site-urile, paginile lui sobrio și chiar browserul preiau culorile noi fără repornire. sobrio nu îi trimite nimic. Fără programul acesta, opțiunea nu face nimic."
+  },
   "darkEnabled": {
     "message": "Transformă site-urile în mod întunecat"
   },

@@ -236,12 +236,31 @@ en `cdp.py`: sobrio también corre en `file://` en el Chromium de pruebas.
   `storage.session`. `match.js` guarda por id los marcadores ya normalizados. Su CSS es un string.
   Sus colores son variables `--s-*`.
 - El gancho de tema son variables `--sobrio-*` en `userContent.css` dentro de
-  `@-moz-document url-prefix("moz-extension://")`. Solo el background de Firefox (y la página de
-  ajustes) las lee; `storeThemeHook` escribe `theme` solo si cambió. En dot, la plantilla
+  `@-moz-document url-prefix("moz-extension://")`. Solo el background de Firefox las lee, una vez por
+  sesión: la página de ajustes también lo hacía y, con el tema en vivo, guardaba el del arranque encima
+  del actual. `storeThemeHook` escribe `theme` solo si cambió. En dot, la plantilla
   `theme/templates/librewolf/userContent.css` las genera. A Dark Reader, `--sobrio-text` le llega
   como el gris de su misma luz (`darkTheme`): Dark Reader le pone a todo texto gris de la página el
   tono y la saturación de ese color con menos luz, y el `#edf1ff` del tema travesti dejaba lila el
   texto de Wikipedia (`#b6c6ff`).
+- **Tema en vivo** (`theme-live.js`, solo Firefox: Chrome no tiene API de temas y su worker no lo importa).
+  Firefox lee `userContent.css` solo al arrancar, así que un programa de dot manda el tema por native
+  messaging: `connectNative('sobrio.theme')`, un mensaje al conectar y otro en cada cambio, y sobrio no le
+  manda nada. Nombres fijos, acordados con dot: `{ hook: { "--sobrio-background": "#0c0611", ... },
+  browser: { colors: {...}, properties: {...} } }`. `hook` lleva los nombres y valores de `userContent.css` y
+  pasa por `followTheme` (`background.js`): una cola que guarda `theme`, que es lo que siguen las páginas,
+  una copia en `liveTheme` de `storage.session`, y registra o quita `light.js`. `browser` va como llega a
+  `theme.update()`: sobrio no elige colores de la interfaz. Cada parte va por su cuenta: Firefox rechaza el
+  tema entero si un valor es de otro tipo, y los sitios cambian igual. Un texto que no es un color no lo
+  rechaza: pone uno por defecto en ese lugar.
+  - El interruptor de los ajustes (Modo oscuro) es el permiso opcional `nativeMessaging`, sin copia en los
+    ajustes. `permissions.request()` va en el clic mismo: con un `await` antes, Firefox ya no lo toma como un
+    gesto. Al quitarlo se cierra el puerto, el navegador vuelve a su tema y se relee `userContent.css`.
+  - Un puerto nativo abierto mantiene despierto el background en Firefox (`hasActiveNativeAppPorts`), sin
+    temporizadores. Si el programa termina, el tema se queda, el background se duerme como siempre y lo
+    vuelve a abrir la siguiente vez que despierta.
+  - Las páginas de sobrio leen las `--sobrio-*` de `userContent.css` desde el primer cuadro, y ahí siguen
+    las del arranque: `theme-page.js`, en el `<head>`, pone encima las de `liveTheme`.
 - `--sobrio-scheme: light` (dot lo saca de `theme mode`; sin él, lo decide la luz de
   `--sobrio-background`) pasa los sitios al papel: Dark Reader en su modo claro (`mode: 0`), que
   lleva cada luz de la página entre la tinta y el papel del tema sin invertir nada. Un sitio claro

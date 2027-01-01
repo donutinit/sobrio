@@ -144,6 +144,12 @@
   "fromTheme": {
     "message": "uit het thema (userContent.css)"
   },
+  "liveTheme": {
+    "message": "Thema meteen aanpassen"
+  },
+  "liveThemeHint": {
+    "message": "Een programma op deze computer (de native messaging-host sobrio.theme) laat sobrio weten wanneer het thema verandert: sites, de pagina's van sobrio en de browser zelf krijgen de nieuwe kleuren meteen, zonder herstart. sobrio stuurt het programma niets. Zonder dat programma gebeurt er niets."
+  },
   "darkEnabled": {
     "message": "Sites donker maken"
   },

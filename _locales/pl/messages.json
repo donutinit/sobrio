@@ -144,6 +144,12 @@
   "fromTheme": {
     "message": "z motywu (userContent.css)"
   },
+  "liveTheme": {
+    "message": "Zmieniaj motyw na żywo"
+  },
+  "liveThemeHint": {
+    "message": "Program na tym komputerze, czyli host native messaging sobrio.theme, informuje sobrio o każdej zmianie motywu: witryny, strony sobrio i sama przeglądarka od razu przyjmują nowe kolory, bez ponownego uruchamiania. sobrio nic mu nie wysyła. Bez tego programu ta opcja nic nie robi."
+  },
   "darkEnabled": {
     "message": "Przyciemniaj witryny"
   },

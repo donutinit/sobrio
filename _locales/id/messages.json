@@ -144,6 +144,12 @@
   "fromTheme": {
     "message": "dari tema (userContent.css)"
   },
+  "liveTheme": {
+    "message": "Ubah tema seketika"
+  },
+  "liveThemeHint": {
+    "message": "Sebuah program di komputer ini, lewat native messaging (sobrio.theme), memberi tahu sobrio setiap kali tema berubah: situs, halaman sobrio, dan peramban langsung memakai warna baru tanpa perlu dibuka ulang. sobrio tidak mengirim apa pun ke program itu. Tanpa program itu, fitur ini tidak melakukan apa-apa."
+  },
   "darkEnabled": {
     "message": "Ubah situs menjadi gelap"
   },

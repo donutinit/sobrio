@@ -144,6 +144,12 @@
   "fromTheme": {
     "message": "från temat (userContent.css)"
   },
+  "liveTheme": {
+    "message": "Byt temat direkt"
+  },
+  "liveThemeHint": {
+    "message": "Ett program på din dator (native messaging-värden sobrio.theme) säger till sobrio när temat byts: webbplatser, sobrios egna sidor och webbläsaren själv får de nya färgerna utan omstart. sobrio skickar inget till programmet. Utan det programmet händer inget."
+  },
   "darkEnabled": {
     "message": "Gör webbplatser mörka"
   },

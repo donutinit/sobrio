@@ -144,6 +144,12 @@
   "fromTheme": {
     "message": "dal tema (userContent.css)"
   },
+  "liveTheme": {
+    "message": "Cambia il tema all'istante"
+  },
+  "liveThemeHint": {
+    "message": "Un programma su questo computer che usa native messaging (sobrio.theme) dice a sobrio quando cambia il tema: i siti, le pagine di sobrio e lo stesso browser prendono i nuovi colori senza riavviare. sobrio non gli manda niente. Senza quel programma, questa opzione non fa nulla."
+  },
   "darkEnabled": {
     "message": "Oscura i siti"
   },

@@ -12,9 +12,10 @@
   },
   "background": {
     "service_worker": "background.js",
-    "scripts": ["guard.js", "match.js", "settings.js", "stats.js", "blocking.js", "blocking-background.js", "background.js"]
+    "scripts": ["guard.js", "match.js", "settings.js", "stats.js", "blocking.js", "blocking-background.js", "background.js", "theme-live.js"]
   },
-  "permissions": ["bookmarks", "storage", "scripting", "alarms", "declarativeNetRequestWithHostAccess"],
+  "permissions": ["bookmarks", "storage", "scripting", "alarms", "declarativeNetRequestWithHostAccess", "theme"],
+  "optional_permissions": ["nativeMessaging"],
   "host_permissions": ["<all_urls>"],
   "content_scripts": [
     {

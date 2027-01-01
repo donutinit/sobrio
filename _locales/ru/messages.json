@@ -144,6 +144,12 @@
   "fromTheme": {
     "message": "из темы (userContent.css)"
   },
+  "liveTheme": {
+    "message": "Менять тему на лету"
+  },
+  "liveThemeHint": {
+    "message": "Программа на этом компьютере (native messaging host sobrio.theme) сообщает sobrio, когда меняется тема. Сайты, страницы sobrio и сам браузер сразу берут новые цвета, без перезапуска. sobrio ей ничего не отправляет. Без этой программы ничего не происходит."
+  },
   "darkEnabled": {
     "message": "Затемнять сайты"
   },

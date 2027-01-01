@@ -144,6 +144,12 @@
   "fromTheme": {
     "message": "z motivu (userContent.css)"
   },
+  "liveTheme": {
+    "message": "Měnit motiv ihned"
+  },
+  "liveThemeHint": {
+    "message": "Program v tomto počítači (hostitel native messaging sobrio.theme) řekne sobrio, když se motiv změní: weby, stránky sobrio i samotný prohlížeč přejmou nové barvy bez restartu. sobrio mu nic neposílá. Bez tohoto programu to nedělá nic."
+  },
   "darkEnabled": {
     "message": "Ztmavit weby"
   },

@@ -54,10 +54,10 @@ async function open({ focus = false, state = focus ? 'loading' : 'complete', set
 }
 const ALL = [['settings.js', false], ['newtab.js', false]];
 
-test('newtab-start.js goes first, and the other scripts wait in the <template>', () => {
+test('newtab-start.js goes first, then the live theme, and the other scripts wait in the <template>', () => {
   const html = read('newtab.html');
-  const [first, ...rest] = scripts(html);
-  assert.equal(first, 'newtab-start.js');
+  const [first, second, ...rest] = scripts(html);
+  assert.deepEqual([first, second], ['newtab-start.js', 'theme-page.js']);
   assert.ok(html.indexOf(first) < html.indexOf('rel="stylesheet"'));
   assert.deepEqual(scripts(/<template>[^]+<\/template>/.exec(html)[0]), rest);
 });

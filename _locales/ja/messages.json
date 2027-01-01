@@ -144,6 +144,12 @@
   "fromTheme": {
     "message": "テーマから (userContent.css)"
   },
+  "liveTheme": {
+    "message": "テーマをリアルタイムで変える"
+  },
+  "liveThemeHint": {
+    "message": "このコンピューター上のプログラム（native messaging のホスト sobrio.theme）が、テーマが変わるたびに sobrio に知らせます。サイト、sobrio のページ、ブラウザー自体が、再起動なしで新しい色に変わります。sobrio からプログラムには何も送りません。そのプログラムがなければ、この設定は何もしません。"
+  },
   "darkEnabled": {
     "message": "サイトをダークにする"
   },

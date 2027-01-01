@@ -8,9 +8,20 @@ const { guard, match } = sobrio;
 function readTheme() {
   if (typeof document === 'undefined') return;
   const style = getComputedStyle(document.documentElement);
-  sobrio.settings.storeThemeHook((name) => style.getPropertyValue(name))
-    .then((theme) => lightScript(theme?.scheme === 'light'))
-    .catch((error) => console.warn('sobrio: cannot read the theme', error));
+  followTheme((name) => style.getPropertyValue(name));
+}
+
+// A theme hook into storage, for the pages. live: one that came while the browser runs (theme-live.js),
+// kept in storage.session too, for sobrio's own pages (theme-page.js). One at a time, so the last one
+// stays and two quick ones do not register light.js twice.
+let theming = Promise.resolve();
+function followTheme(get, live = false) {
+  theming = theming.then(async () => {
+    const theme = await sobrio.settings.storeThemeHook(get);
+    if (live) await chrome.storage.session.set({ liveTheme: theme });
+    await lightScript(theme?.scheme === 'light');
+  }).catch((error) => console.warn('sobrio: cannot follow the theme', error));
+  return theming;
 }
 
 // With a light theme, light.js goes into every frame at document_start, before page.js reads
